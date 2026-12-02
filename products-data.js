@@ -1967,7 +1967,7 @@ window.GATACA_PRODUCTS = {
  "clear-creatine-taurine": {
   "handle": "clear-creatine-taurine",
   "name": "Clear Creatine + Taurine",
-  "subtitle": "More Strength | More Power",
+  "subtitle": "More Strength | More Power | Faster Recovery",
   "title_full": "Clear Creatine + Taurine | More Strength | More Power |  Faster Recovery",
   "images": [
    "https://cdn.shopify.com/s/files/1/0796/1532/8561/files/First.png?v=1771398240",

@@ -122,13 +122,19 @@ section{margin-top:44px}
 .sec-head button.arrow[disabled]{opacity:.25;cursor:default}
 .product{position:relative;background:var(--card);border-radius:var(--radius-lg);padding:34px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .product .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:3px 11px;border-radius:999px}
-.product h3{font-size:clamp(15px,4.2vw,20px);font-weight:600;line-height:1.05;letter-spacing:-.02em;min-height:2.1em}
+/* Card title block: same three rows on every card, whatever the store title looks like (rule in _build/titles.py).
+   Name: always a 2-line box, bottom-aligned so short names sit on the spec row. Spec: 1 row, blank when none.
+   Tagline: always 2 rows. */
+.product h3{font-size:clamp(15px,4.2vw,20px);font-weight:600;line-height:1.1;letter-spacing:-.02em;height:2.2em;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;text-wrap:balance}
+.product__spec{margin-top:5px;height:1.5em;font-size:10.5px;line-height:1.5;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .product img{width:72%;margin:10px 0 14px;mix-blend-mode:multiply}   /* photos are on pure white: multiply melts it into the card grey */
 .product.soldout img{opacity:.55}
 .product .shop{background:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:600}
 .product .price{font-size:12px;margin-top:14px;color:var(--muted)}
 /* rating + USP list (as on gataca.in product cards) */
-.product .rating{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+/* store tagline under the product name (from the gataca.in product title), max 2 lines */
+.product__tagline{margin-top:2px;font-size:11.5px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.6em;text-wrap:balance}
+.product .rating{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);margin-top:6px;height:18px}   /* same height with stars or the New pill, so bottles line up */
 .product .rating i{color:#f58b3b;font-size:13px}
 .product .rating b{color:var(--ink);font-weight:600}
 .product .rating .sep{color:#bbb}
@@ -359,6 +365,8 @@ section{margin-top:44px}
   .product{padding:56px 20px 32px}
   .product .tag{top:18px;left:18px;font-size:13px;padding:5px 14px}
   .product h3{font-size:24px}
+  .product__spec{font-size:12px;margin-top:6px}
+  .product__tagline{font-size:14px}
   .product img{width:62%;margin:18px 0 22px}
   .product .shop{font-size:15px;padding:10px 26px}
   .product .price{font-size:14px;margin-top:18px}
@@ -526,7 +534,7 @@ body.menu-open{overflow:hidden}
 .drawer__product{flex:none;width:136px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;
      background:var(--card);border-radius:var(--radius-md);padding:14px 10px 14px}
 .drawer__product img{width:64%;mix-blend-mode:multiply;margin-bottom:8px}
-.drawer__product b{font-size:13.5px;font-weight:600;line-height:1.15;letter-spacing:-.01em;min-height:2.3em;display:grid;place-items:center}
+.drawer__product b{font-size:13.5px;font-weight:600;line-height:1.15;letter-spacing:-.01em;height:2.3em;overflow:hidden;display:grid;place-items:center;text-wrap:balance}
 .drawer__product small{margin-top:4px;font-size:12px;color:var(--muted)}
 .drawer__product--all{justify-content:center;gap:10px;background:var(--ink);color:#fff}
 .drawer__product--all i{font-size:26px}
@@ -1615,7 +1623,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
       <div class="drawer__head"><h2><b>Supplements</b></h2><div class="drawer__arrows"><button class="prev" aria-label="Previous supplements"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More supplements"><i class="ph ph-arrow-right"></i></button></div></div>
       <div class="drawer__products">
         <a class="drawer__product" href="pdp.html?p=biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><small>From ₹899</small></a>
-        <a class="drawer__product" href="pdp.html?p=tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>TMG</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="pdp.html?p=tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>Trimethylglycine</b><small>From ₹899</small></a>
         <a class="drawer__product" href="pdp.html?p=super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><small>From ₹1999</small></a>
         <a class="drawer__product" href="pdp.html?p=iron-bisglycinate-not-all-iron-supplements-are-created-equal"><img src="images/product-iron-bisglycinate.jpg" alt=""><b>Iron Bisglycinate</b><small>From ₹999</small></a>
         <a class="drawer__product" href="pdp.html?p=liposomal-vitamin-c"><img src="images/product-liposomal-vitamin-c.jpg" alt=""><b>Liposomal Vitamin C</b><small>From ₹599</small></a>

@@ -60,7 +60,7 @@ for h in HANDLES:
     title_full = pj['title'].strip()
     parts = [x.strip() for x in title_full.split('|') if x.strip()]
     name = parts[0]
-    subtitle = ' | '.join(parts[1:3])
+    subtitle = ' | '.join(parts[1:])
 
     opts = [o['name'] for o in pj['options']]
     variants = []
