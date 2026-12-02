@@ -1209,6 +1209,13 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
 .vs .feat{gap:0}
 [hidden]{display:none !important}
 @media (min-width:1024px){ .pdp .faq-more{grid-column:2;justify-self:start;margin-left:0} .use-icons img{width:64px;height:64px} .use-icons li{font-size:14px} }
+
+/* 8th thumbnail when a product has more than 8 photos: black see-through cover with "+N" */
+.gallery__thumbs button{position:relative}
+.gallery__thumbs .gallery__more{position:absolute;inset:2px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;letter-spacing:-.01em;pointer-events:none}
+@media (min-width:1024px){ .gallery__thumbs .gallery__more{font-size:17px} }
+/* phones: all 8 thumbnails fit the row, so the "+N" tile is always on screen */
+@media (max-width:1023px){ .gallery__thumbs button{flex:1 1 0;min-width:0;width:auto;max-width:50px} }
 </style>
 <script>
 /* --vw = page width without the scrollbar. Full-bleed parts (banner, hero, footer) use it so they
@@ -1763,13 +1770,15 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
     var crumbs = $$('.crumbs li'); if (crumbs[2]) crumbs[2].remove();
     $('.crumbs [aria-current]').textContent = P.name;
 
-    /* gallery (max 8 photos); first is the product shot, the rest are shown whole */
-    var imgs = P.images.slice(0, 8);
+    /* gallery: every photo can be swiped; only 8 thumbnails, and when there are more the 8th is a
+       black see-through tile saying "+N" (N = photos after it) that steps through the rest */
+    var imgs = P.images, MAXT = 8, more = Math.max(0, imgs.length - MAXT);
     $('#galTrack').innerHTML = imgs.map(function(s, i){
       return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
     }).join('');
-    $('#galThumbs').innerHTML = imgs.map(function(s, i){
-      return '<button aria-label="Show photo ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt=""></button>';
+    $('#galThumbs').innerHTML = imgs.slice(0, MAXT).map(function(s, i){
+      var last = more && i === MAXT - 1;
+      return '<button' + (last ? ' class="has-more" aria-label="Show ' + (more + 1) + ' more photos"' : ' aria-label="Show photo ' + (i + 1) + '"') + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt="">' + (last ? '<span class="gallery__more" aria-hidden="true">+' + more + '</span>' : '') + '</button>';
     }).join('');
 
     $('.buy__head h1').textContent = P.name;
@@ -1868,9 +1877,16 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   /* ---------- gallery: thumbnails follow the swipe; tapping a thumbnail shows that photo ---------- */
   var track = $('#galTrack'), thumbs = $$('#galThumbs button');
   if (track) {
-    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){ track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+    var lastT = thumbs.length - 1, galTotal = track.children.length;
+    var galPos = function(){ return Math.round(track.scrollLeft / track.clientWidth); };
+    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){
+      /* the "+N" tile: first tap opens its own photo, each next tap shows the following one, then wraps back */
+      var to = i;
+      if (i === lastT && galTotal > thumbs.length) { var c = galPos(); to = c < lastT || c >= galTotal - 1 ? lastT : c + 1; }
+      track.scrollTo({ left: to * track.clientWidth, behavior: 'smooth' });
+    }); });
     track.addEventListener('scroll', function(){
-      var i = Math.round(track.scrollLeft / track.clientWidth);
+      var i = Math.min(galPos(), lastT);
       thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     }, { passive: true });
   }

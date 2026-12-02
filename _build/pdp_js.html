@@ -35,13 +35,15 @@
     var crumbs = $$('.crumbs li'); if (crumbs[2]) crumbs[2].remove();
     $('.crumbs [aria-current]').textContent = P.name;
 
-    /* gallery (max 8 photos); first is the product shot, the rest are shown whole */
-    var imgs = P.images.slice(0, 8);
+    /* gallery: every photo can be swiped; only 8 thumbnails, and when there are more the 8th is a
+       black see-through tile saying "+N" (N = photos after it) that steps through the rest */
+    var imgs = P.images, MAXT = 8, more = Math.max(0, imgs.length - MAXT);
     $('#galTrack').innerHTML = imgs.map(function(s, i){
       return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
     }).join('');
-    $('#galThumbs').innerHTML = imgs.map(function(s, i){
-      return '<button aria-label="Show photo ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt=""></button>';
+    $('#galThumbs').innerHTML = imgs.slice(0, MAXT).map(function(s, i){
+      var last = more && i === MAXT - 1;
+      return '<button' + (last ? ' class="has-more" aria-label="Show ' + (more + 1) + ' more photos"' : ' aria-label="Show photo ' + (i + 1) + '"') + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt="">' + (last ? '<span class="gallery__more" aria-hidden="true">+' + more + '</span>' : '') + '</button>';
     }).join('');
 
     $('.buy__head h1').textContent = P.name;
@@ -140,9 +142,16 @@
   /* ---------- gallery: thumbnails follow the swipe; tapping a thumbnail shows that photo ---------- */
   var track = $('#galTrack'), thumbs = $$('#galThumbs button');
   if (track) {
-    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){ track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+    var lastT = thumbs.length - 1, galTotal = track.children.length;
+    var galPos = function(){ return Math.round(track.scrollLeft / track.clientWidth); };
+    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){
+      /* the "+N" tile: first tap opens its own photo, each next tap shows the following one, then wraps back */
+      var to = i;
+      if (i === lastT && galTotal > thumbs.length) { var c = galPos(); to = c < lastT || c >= galTotal - 1 ? lastT : c + 1; }
+      track.scrollTo({ left: to * track.clientWidth, behavior: 'smooth' });
+    }); });
     track.addEventListener('scroll', function(){
-      var i = Math.round(track.scrollLeft / track.clientWidth);
+      var i = Math.min(galPos(), lastT);
       thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     }, { passive: true });
   }
