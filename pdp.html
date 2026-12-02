@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioSolve Berberine – Gataca</title>
+<meta name="description" content="BioSolve Berberine: next-gen berberine with 9x better absorption, plus Chromium, ALA, Green Tea Extract and Milk Thistle.">
+
+<!-- Fonts + icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+<style>
+/* =========================================================
+   DESIGN TOKENS – change colours / fonts / radii here
+   ========================================================= */
+:root{
+  --font: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --ink: #0a0a0a;
+  --muted: #3a3a3a;
+  --page: #ffffff;
+  --card: #f2f2f2;          /* product + story cards (matches product photo bg) */
+  --label: #e6ddd3;         /* goal card labels */
+  --dark: #000000;          /* PM stack card */
+  --blue: #175e8c;        /* standards card */
+  --hero-top: #f3eadb;      /* hero gradient */
+  --hero-bottom: #9fb1ad;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --pad: 24px;              /* side gutter */
+  --maxw: 1120px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--page);line-height:1.35;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 12px}
+section{margin-top:44px}
+
+/* Section heading row: "Explore by goal  →" */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad) 0 calc(var(--pad) + 4px);margin-bottom:18px}
+.sec-head h2{font-size:clamp(26px,7vw,40px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.sec-head h2 b{font-weight:600}
+.sec-head .arrow{font-size:22px;flex:none}
+
+/* ---------- HEADER – MOBILE (hidden from 1024px) ---------- */
+/* The tortoise banner belongs to the header, not the hero. The header is pinned to the top of the
+   screen; as you scroll, the banner eases up (slowly, it trails the scroll) and folds into the glass
+   bar (card--glass style) until only the bar is left, with the banner still showing through its
+   frosted glass. The hero scrolls up underneath.
+   .hdr-mobile is an in-page spacer the size of the full banner, so nothing below jumps.
+   JS sets on .hdr-mobile__shell: --h (current height, px), --full (full banner height, px), --p (0 open → 1 folded). */
+:root{--hm-x:12px}                              /* side gap = page gutter; folded height = the bar (52px, in JS) */
+/* banner = the art's natural 942:401 height minus 26px (--crop): 12px off the top sky (--crop-top) and 14px off the
+   bottom edge, so the tortoise's head sits below the glass bar and the whole GATACA wordmark clears the bottom corners */
+.hdr-mobile{--crop:26px;--crop-top:12px;position:relative;margin-top:8px;z-index:40;
+     height:calc((var(--vw,100vw) - 2 * var(--hm-x)) * 401 / 942 - var(--crop))}
+.hdr-mobile__shell{--h:100%;--full:100%;--p:0;
+     position:fixed;top:8px;left:var(--hm-x);right:var(--hm-x);height:var(--h);overflow:hidden;background:#14253a;
+     border-radius:var(--radius-md) var(--radius-md) calc(var(--radius-md) * var(--p)) calc(var(--radius-md) * var(--p));
+     box-shadow:0 14px 32px -16px rgba(0,0,0,calc(.55 * var(--p)))}
+/* banner art: drifts up a little slower than it shrinks, so the GATACA wordmark ends up behind the bar */
+.hdr-mobile__art{position:absolute;left:0;width:100%;height:calc(var(--full) + var(--crop));top:calc((var(--h) - var(--full)) * .78 - var(--crop-top));
+     object-fit:cover;transform:scale(calc(1 + .08 * var(--p)));transform-origin:50% 75%}
+/* the art darkens slightly as it tucks in, so white icons stay crisp on the glass */
+.hdr-mobile__shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(10,20,34,calc(.28 * var(--p)))}
+.hdr-mobile__bar{position:absolute;z-index:1;
+     top:calc(8px * (1 - var(--p)));left:calc(11px * (1 - var(--p)));right:calc(9px * (1 - var(--p)));
+     height:calc(44px + 8px * var(--p));
+     display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:22px;color:#fff;
+     border-radius:calc(14px + 6px * var(--p));
+     background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+     /* frost eases off as the banner tucks in, so the tortoise + wordmark still read through the bar */
+     -webkit-backdrop-filter:blur(calc(14px - 10px * var(--p))) saturate(160%);backdrop-filter:blur(calc(14px - 10px * var(--p))) saturate(160%);
+     border:1px solid rgba(255,255,255,.36);
+     box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -14px rgba(0,0,0,.35)}
+.hdr-mobile__menu,.hdr-mobile__right a{display:grid;place-items:center;width:32px;height:32px}
+.hdr-mobile__right{display:flex;gap:6px}
+/* no backdrop-filter support: a solid navy bar so the icons stay readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .hdr-mobile__bar{background:rgba(20,37,58,.88)}
+}
+
+/* ---------- HEADER – DESKTOP (shown from 1024px; styles in the desktop block) ---------- */
+.hdr-desktop{display:none}
+
+.hero{background:linear-gradient(180deg,var(--hero-top) 0%,#d9d2c4 55%,var(--hero-bottom) 100%);
+      border-radius:0 0 var(--radius-md) var(--radius-md);overflow:hidden;padding-bottom:28px}
+.hero img{width:100%;aspect-ratio:942/560;object-fit:cover}
+.hero .copy{padding:0 var(--pad) 0 calc(var(--pad) + 2px);margin-top:-8px}
+.hero h1{font-size:clamp(30px,8.4vw,52px);font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.hero p{font-size:clamp(14px,3.6vw,18px);margin:12px 0 18px;max-width:30ch;color:var(--muted)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-weight:500;font-size:16px;letter-spacing:-.01em}
+
+/* ---------- Horizontal scrollers (goals, testimonials, blog) ---------- */
+.scroller{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px 0;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller > *{scroll-snap-align:start;flex:none}
+
+.goal{position:relative;width:min(160px,44vw);border-radius:var(--radius-md);overflow:hidden}
+.goal img{width:100%;aspect-ratio:480/638;object-fit:cover}
+/* label sits exactly over the label baked into the mockup photo – swap photos and it still works */
+.goal span{position:absolute;left:12%;right:12%;top:71%;bottom:7.5%;display:grid;place-items:center;text-align:center;
+           background:var(--label);border-radius:10px;font-size:14px;line-height:1.1;padding:4px 8px}
+.goal:nth-child(2) span{left:14%;right:1%}
+
+/* ---------- Products ---------- */
+/* one swipeable row (also driven by the ← → arrows); ~2.2 cards visible on phones so the next one peeks */
+.products{gap:9px;padding:0 2px 8px}
+.products .product{width:calc((100% - 2 * 9px) / 2.2)}
+/* ← → arrow pair in a section heading; an arrow fades when there is nothing more that way */
+.sec-head .arrows{display:flex;gap:14px;flex:none}
+.sec-head button.arrow{display:grid;place-items:center;padding:2px}
+.sec-head button.arrow[disabled]{opacity:.25;cursor:default}
+.product{position:relative;background:var(--card);border-radius:var(--radius-lg);padding:34px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.product .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:3px 11px;border-radius:999px}
+.product h3{font-size:clamp(15px,4.2vw,20px);font-weight:600;line-height:1.05;letter-spacing:-.02em;min-height:2.1em}
+.product img{width:72%;margin:10px 0 14px;mix-blend-mode:multiply}   /* photos are on pure white: multiply melts it into the card grey */
+.product.soldout img{opacity:.55}
+.product .shop{background:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:600}
+.product .price{font-size:12px;margin-top:14px;color:var(--muted)}
+/* rating + USP list (as on gataca.in product cards) */
+.product .rating{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+.product .rating i{color:#f58b3b;font-size:13px}
+.product .rating b{color:var(--ink);font-weight:600}
+.product .rating .sep{color:#bbb}
+.product .rating .new{background:#fff;border-radius:999px;padding:1px 8px;font-weight:500;color:var(--ink)}
+.product .usps{list-style:none;text-align:left;width:100%;max-height:7.4em;overflow-y:auto;margin:0 0 14px;padding-right:4px;
+  font-size:11px;line-height:1.3;color:#222;scrollbar-width:thin;scrollbar-color:#bbb transparent}
+.product .usps li{display:flex;gap:5px;align-items:flex-start;padding:2px 0}
+.product .usps i{font-size:12px;flex:none;margin-top:1px}
+.product .shop{margin-top:auto}
+/* whole product card opens its product page (Shop Now link stretched over the card); the benefits list stays scrollable on top */
+.product .shop::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.product .usps{position:relative;z-index:1}
+
+/* ---------- Sam's stacks ---------- */
+.stacks h2{font-size:clamp(26px,7vw,40px);font-weight:400;line-height:1.05;letter-spacing:-.02em;padding:0 var(--pad) 0 calc(var(--pad) + 4px);margin-bottom:8px}
+.stacks h2 em{font-style:italic}
+.stacks h2 b{font-weight:600}
+.sam{width:100%;padding:0 2px}
+.sam-pic{display:block}
+.stack-bg{display:none}
+.stack-card{border-radius:var(--radius-lg);text-align:center;padding:34px 20px 22px;margin-top:20px;overflow:hidden}
+.stack-card.am{background:#fff;box-shadow:0 10px 40px -18px rgba(0,0,0,.18)}
+.stack-card.pm{background:var(--dark);color:#fff}
+.stack-card .icon{font-size:44px;line-height:1}
+.stack-card h3{font-size:clamp(30px,8vw,44px);font-weight:400;letter-spacing:-.02em;margin:4px 0 6px}
+.stack-card .outline{display:inline-block;border:1.5px solid currentColor;border-radius:12px;padding:5px 16px;font-weight:600;font-size:17px}
+.stack-card img{margin:12px auto 0;width:78%}
+.stack-card.pm img{width:62%}
+
+/* ---------- Testimonials ---------- */
+.testi{position:relative;width:min(156px,44vw);border-radius:var(--radius-md);overflow:hidden}
+.testi img{width:100%;aspect-ratio:468/775;object-fit:cover}
+.testi span{position:absolute;top:10px;left:13px;background:#000;color:#fff;font-size:11px;font-weight:500;padding:3px 9px}
+
+/* ---------- Our goal / story ---------- */
+.eyebrow{font-size:16px;padding:0 0 4px calc(var(--pad) + 4px)}
+.eyebrow b{font-weight:600}
+/* Same design on every screen (per Home-page Desktop.pdf): bold one-line-ish heading, off-white card,
+   runner photo with the tab's words on it, beige tab bar, copy. Phones stack photo → tabs → copy;
+   desktop puts the photo left and tabs + copy right (see the desktop block). */
+.podcast picture{display:block}
+.our-goal .eyebrow,.our-goal .sec-head .arrow{display:none}
+.our-goal .sec-head h2{font-weight:700;letter-spacing:-.03em}
+.our-goal .sec-head h2 br{display:none}
+/* Phones: the whole section (heading → card bottom) fits one screen under the pinned header (~72px).
+   The section is a screen tall; the photo takes whatever height the text and tabs leave (130px min,
+   its natural shape max). min-height:min-content means it can grow rather than overflow on tiny screens. */
+.our-goal{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:min-content}
+.our-goal .sec-head{flex:none;margin-bottom:12px}
+.story-card{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+            background:#f9f8f4;border-radius:var(--radius-lg);margin:0 2px;padding:6px}
+.story-media{position:relative;flex:1 1 0;min-height:130px;max-height:calc((100vw - 36px) * 506 / 702);
+             border-radius:calc(var(--radius-lg) - 6px);overflow:hidden}
+.story-media picture{position:absolute;inset:0}
+.story-card .story-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+.story-label{position:absolute;left:9%;top:50%;transform:translateY(-50%);margin:0;color:#fff;
+             font-size:clamp(24px,7.4vw,40px);font-weight:300;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.story-label b{font-weight:600}
+.story-card .body{flex:none;padding:12px 10px 14px;font-size:clamp(13.5px,3.6vw,15px);line-height:1.38;color:#1a1a1a}
+.story-tabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;background:#f0e6da;border-radius:12px;margin-bottom:12px;padding:3px 0}
+.story-tabs button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+                   padding:4px 6px;font-size:clamp(12px,3.3vw,14px);line-height:1.15;letter-spacing:-.01em;color:#1a1a1a;position:relative}
+.story-tabs button + button::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1.5px;background:#1a1a1a}
+.story-tabs button[aria-selected="true"]{font-weight:600}
+.story-tabs button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-4px;border-radius:10px}
+.story-card .body p + p{margin-top:.7em}
+/* all three tabs' copy share one cell: the card is as tall as the longest tab, so the photo never resizes on a tab switch */
+.story-panels{display:grid}
+.story-panel{grid-area:1/1}
+.story-panel:not(.is-active){visibility:hidden}
+.story-panel.is-active{animation:story-in .35s ease}
+@keyframes story-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.story-panel.is-active{animation:none}}
+
+/* ---------- Standards ---------- */
+.standard{background:var(--blue);color:#fff;border-radius:var(--radius-lg);overflow:hidden;text-align:center;margin:0 6px}
+.standard h3{font-size:clamp(17px,4.6vw,24px);font-weight:600;letter-spacing:-.02em;padding:30px 20px 10px}
+.standard p{font-size:clamp(13px,3.5vw,17px);line-height:1.2;max-width:17em;margin:0 auto;letter-spacing:-.02em}
+.standard p + p{margin-top:16px}
+.standard img{width:100%;margin-top:18px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
+
+/* ---------- Podcast ---------- */
+.podcast{display:block;border-radius:var(--radius-md);overflow:hidden;margin:0 6px}
+.podcast img{width:100%;aspect-ratio:881/468;object-fit:cover}
+
+/* ---------- Blog ---------- */
+.blog .scroller{padding-left:6px}
+.post{width:min(232px,64vw)}
+.post img{width:100%;aspect-ratio:695/457;object-fit:cover;border-radius:var(--radius-md)}
+.post .read{display:inline-block;border:1px solid #333;border-radius:8px;font-size:11px;padding:6px 10px;margin:18px 0 18px}
+.post h4{font-size:clamp(17px,4.6vw,21px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.post p{font-size:13px;margin:14px 0 18px;color:var(--muted)}
+.post a{font-size:14px;border-bottom:1px solid currentColor}
+
+/* ---------- Footer (per Product page mobile.pdf): beige rounded card ---------- */
+.site-foot{margin:56px calc(50% - var(--vw,100vw) / 2 + 12px) 12px;background:#efe6da;color:var(--ink);
+           border-radius:var(--radius-lg);padding:36px 24px 28px}
+.site-foot a{color:inherit}
+.foot-sub h3{font-size:clamp(26px,7.4vw,32px);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+.foot-sub > p{margin-top:8px;font-size:13px;line-height:1.4;color:#2a2a2a}
+/* email pill with the round black arrow button joined to its right end */
+.foot-form{display:flex;align-items:stretch;height:46px;margin-top:18px;border:1.5px solid #3a3a3a;border-radius:999px;overflow:hidden}
+.foot-form input{flex:1;min-width:0;background:none;border:0;font:inherit;font-size:15px;color:var(--ink);padding:0 18px;outline:none}
+.foot-form input::placeholder{color:#7a746c}
+.foot-form button{flex:none;width:58px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:20px;border-radius:999px;margin:-1.5px -1.5px -1.5px 0}
+.foot-form:focus-within{box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.foot-form[hidden]{display:none}
+.foot-ok{margin-top:18px;font-size:14px;font-weight:600}
+.foot-terms{margin-top:12px;font-size:11.5px;line-height:1.4;color:#2a2a2a}
+.foot-terms a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* link rows: dark hairlines between, like the PDF */
+.foot-links{margin-top:22px;border-top:1.5px solid #8d877f}
+.foot-quick,.foot-row{border-bottom:1.5px solid #8d877f}
+.foot-quick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.foot-quick summary::-webkit-details-marker{display:none}
+.foot-quick summary i{font-size:20px;transition:transform .25s ease}
+.foot-quick[open] summary i{transform:rotate(45deg)}
+.foot-quick ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:2px 0 18px}
+.foot-quick ul a{font-size:14px}
+.foot-row{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:600}
+.foot-links a:hover,.foot-terms a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-disc{margin-top:22px;font-size:11.5px;line-height:1.45;color:#2a2a2a}
+.foot-copy{margin-top:28px;text-align:center;font-size:clamp(10.5px,3vw,12.5px);font-weight:500;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- FAQ accordion ---------- */
+/* Plain list (per Product page mobile.pdf): regular-weight questions, thin + on the right,
+   hairline dividers between questions, no cards. The + turns into × when a question is open. */
+.faq .sec-head h2{font-weight:300}
+.faq .sec-head h2 b{font-weight:700}
+.faq-list,.faq-col{display:flex;flex-direction:column}
+.faq-list{padding:0 var(--pad) 0 calc(var(--pad) + 4px)}
+.faq-item{border-bottom:1px solid #e2e2e2}
+.faq-list > .faq-col:last-child > .faq-item:last-child{border-bottom:0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  min-height:56px;padding:14px 0;font-weight:400;font-size:clamp(15px,4.1vw,17px);letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-icon{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:26px;transition:transform .25s ease}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-item p{padding:0 44px 18px 0;font-size:clamp(13.5px,3.6vw,15px);line-height:1.5;color:var(--muted)}
+.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+
+/* =========================================================
+   TABLET (768px+) – same mobile design, more room
+   ========================================================= */
+@media (min-width:768px){
+  :root{--pad:16px;--hm-x:16px}
+  .wrap{padding:0 16px}
+  section{margin-top:64px}
+  .products{gap:14px}
+  .products .product{width:calc((100% - 3 * 14px) / 3.3)}
+  .goal,.testi{width:230px}
+  .post{width:320px}
+  .stack-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stack-pair .stack-card{margin-top:16px}
+  .sam{max-width:560px;margin:0 auto}
+  .standard,.podcast{max-width:760px;margin-left:auto;margin-right:auto}
+}
+
+/* =========================================================
+   DESKTOP (1024px+) – the mobile design laid out wide
+   ========================================================= */
+@media (min-width:1024px){
+  :root{--pad:8px;--radius-lg:32px;--radius-md:26px;--maxw:1680px}
+  .wrap{padding:0 clamp(20px,2.5vw,40px)}
+  section{margin-top:104px}
+  .sec-head{margin-bottom:28px}
+  .sec-head h2{font-size:48px}
+  .sec-head .arrow{font-size:30px}
+
+  /* header banner: shorter strip, logo kept in view */
+  /* banner + hero run edge to edge; --edge lines inner content up with the page content */
+  :root{--edge:calc(max(0px,(var(--vw,100vw) - var(--maxw)) / 2) + clamp(20px,2.5vw,40px))}
+  /* Header + hero = one rounded card, inset from the window edge (per Home-page Desktop.pdf).
+     Navy strip on top: tortoise logo left, white search bar, white cart. */
+  :root{--card-inset:clamp(16px,1.5vw,28px);--hdr:clamp(96px,7.3vw,132px)}
+  .hdr-desktop,.hero{margin-left:calc(50% - var(--vw,100vw) / 2 + var(--card-inset));margin-right:calc(50% - var(--vw,100vw) / 2 + var(--card-inset))}
+
+  /* ---------- HEADER – DESKTOP ---------- */
+  .hdr-mobile{display:none}
+  .hdr-desktop{display:flex;align-items:center;gap:clamp(24px,2.6vw,48px);height:var(--hdr);margin-top:var(--card-inset);
+               padding-right:clamp(28px,2.6vw,48px);border-radius:40px 40px 0 0;overflow:hidden;color:#fff;
+               /* navy behind the logo, easing into the banner's night sky so the glass search bar has something to frost (as on mobile) */
+               background:linear-gradient(90deg,#14253a 0,#14253a 26%,rgba(20,37,58,.55) 44%,rgba(20,37,58,.25) 100%),
+                          url(images/hero-banner.jpg) center 22%/cover no-repeat #14253a}
+  .hdr-desktop__logo{display:block;height:100%;flex:none}
+  .hdr-desktop__logo img{height:100%;width:auto;max-width:none;
+       -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  /* glass search bar: same card--glass treatment as the mobile header bar */
+  .hdr-desktop__search{flex:1;display:flex;align-items:center;gap:16px;height:clamp(44px,3.4vw,58px);padding:0 18px;
+       color:#fff;border-radius:14px;font-size:30px;
+       background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+       -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+       border:1px solid rgba(255,255,255,.36);
+       box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -14px rgba(0,0,0,.35);
+       transition:background .25s,border-color .25s}
+  .hdr-desktop__search:focus-within{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border-color:rgba(255,255,255,.6)}
+  .hdr-desktop__search button{display:grid;place-items:center}
+  .hdr-desktop__search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:18px;color:#fff}
+  .hdr-desktop__search input::placeholder{color:rgba(255,255,255,.72)}
+  .hdr-desktop__search input::-webkit-search-cancel-button{filter:invert(1)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .hdr-desktop__search{background:rgba(255,255,255,.18)}
+  }
+  .hdr-desktop__cart{display:grid;place-items:center;font-size:40px}
+
+  /* hero: product shot fills the card, copy sits on the open left side */
+  .hero{position:relative;display:flex;align-items:center;padding-bottom:0;border-radius:0 0 40px 40px;
+        /* fit the first screen and leave ~130px so the top of "Explore by goal" peeks in below */
+        height:clamp(440px,calc(100vh - var(--hdr) - var(--card-inset) - 130px),42vw);
+        height:clamp(440px,calc(100svh - var(--hdr) - var(--card-inset) - 130px),42vw);background:linear-gradient(90deg,#f1d9bf 0%,#f6e7d5 30%,#f5ede3 55%)}
+  .hero img{position:absolute;top:0;right:-5%;height:100%;width:auto;max-width:none;aspect-ratio:auto;
+       -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  .hero .copy{position:relative;margin:0;padding:0 24px 0 clamp(48px,7vw,120px);max-width:46%}
+  .hero h1{font-size:clamp(36px,2.9vw,52px);letter-spacing:-.035em;line-height:1.08}
+  .hero p{font-size:clamp(16px,1.25vw,21px);margin:12px 0 22px;max-width:26em}
+  .btn{font-size:18px;padding:15px 34px}
+
+  .scroller{gap:28px}
+  .goal,.testi{width:300px}
+  .goal span{font-size:18px;border-radius:14px}
+  .testi span{font-size:14px;top:16px;left:18px;padding:5px 12px}
+
+  /* products: one row of four */
+  .products{gap:20px;scroll-behavior:smooth}
+  .products .product{width:calc((100% - 3 * 20px) / 4.3)}   /* 4 cards + a peek of the 5th, like the goal row */
+  .sec-head .arrows{gap:22px}
+  .product{padding:56px 20px 32px}
+  .product .tag{top:18px;left:18px;font-size:13px;padding:5px 14px}
+  .product h3{font-size:24px}
+  .product img{width:62%;margin:18px 0 22px}
+  .product .shop{font-size:15px;padding:10px 26px}
+  .product .price{font-size:14px;margin-top:18px}
+  .product .rating{font-size:14px;margin-top:10px}
+  .product .rating i{font-size:16px}
+  .product .usps{font-size:14px;max-height:7.6em;margin-bottom:20px;padding:0 6px}
+  .product .usps i{font-size:15px}
+
+  /* Sam's stacks (per Home-page Desktop.pdf): one wide grey card; Sam on its left with her head
+     breaking out of the top; heading top-right on one line; square AM (white) + PM (black) cards
+     side by side, PM running past the grey card's right edge.
+     Sam's photo sets the section height; everything else is placed against it. */
+  .stacks{position:relative;padding:0 var(--pad)}
+  .stacks h2{position:absolute;top:9%;right:var(--pad);z-index:2;margin:0;padding:0;font-size:clamp(34px,3vw,52px);white-space:nowrap}
+  .stacks h2 br{display:none}
+  .stacks h2{font-weight:700;letter-spacing:-.03em}
+  .stacks h2 em{font-weight:400}
+  .stacks h2 em b{font-weight:700;font-style:normal}
+  .stacks h2 > b::before{content:" "}
+  .stack-bg{display:block;position:absolute;left:var(--pad);right:calc(var(--pad) + 13%);bottom:0;
+            height:74.7%;background:#f2f2f2;border-radius:clamp(32px,3vw,52px)}   /* 74.7% = card part of Sam's photo, so its top lines up with the photo's */
+  .sam-pic{position:relative;width:45%}
+  .sam{width:100%;max-width:none;margin:0;padding:0;border-bottom-left-radius:clamp(32px,3vw,52px)}
+  .stack-pair{position:absolute;right:var(--pad);bottom:14%;width:59%;display:grid;grid-template-columns:1fr 1fr;gap:6.5%}
+  .stack-pair .stack-card{margin:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;
+       padding:7% 8% 0;border-radius:clamp(28px,2.8vw,48px)}
+  .stack-card.am{box-shadow:0 24px 60px -28px rgba(0,0,0,.28)}
+  .stack-text{display:flex;flex-direction:column;align-items:center}
+  .stack-card .icon{font-size:clamp(30px,2.6vw,48px)}
+  .stack-card h3{font-size:clamp(28px,2.6vw,46px);margin:2px 0 clamp(6px,.7vw,12px)}
+  .stack-card .outline{font-size:clamp(15px,1.2vw,21px);padding:clamp(4px,.4vw,8px) clamp(14px,1.4vw,26px)}
+  .stack-pair .stack-card img{flex:1;min-height:0;width:100%;margin:clamp(8px,1vw,18px) 0 0;padding-bottom:9%;object-fit:contain;object-position:center bottom}
+  .stack-pair .stack-card.pm img{width:100%}
+}
+@media (min-width:1024px){
+  /* ---- Our goal / Standards / Podcasts (per Home-page Desktop.pdf) ---- */
+  /* headings: all bold, one line */
+  .duo .sec-head h2{font-weight:700;letter-spacing:-.03em}
+  .duo .sec-head h2 br{display:none}
+
+  /* Our goal (shared look is in the base styles): photo left, tabs + copy right */
+  .our-goal{display:block;height:auto;min-height:0}
+  .our-goal .sec-head{margin-bottom:28px}
+  .story-card{display:grid;grid-template-columns:45fr 55fr;align-items:stretch;padding:0;
+              border-radius:clamp(36px,3.6vw,64px);margin:0}
+  .story-media{max-height:none;border-radius:clamp(32px,3vw,52px);min-height:clamp(380px,31vw,560px)}
+  .story-card .body{flex:initial}
+  .story-label{left:11%;font-size:clamp(26px,2.3vw,40px)}
+  .story-card .body{padding:clamp(28px,2.4vw,40px) clamp(28px,2.8vw,48px) clamp(32px,2.8vw,48px);font-size:clamp(15px,1.25vw,21px);line-height:1.3}
+  .story-tabs{border-radius:14px;margin-bottom:clamp(20px,1.8vw,32px);padding:6px 0}
+  .story-tabs button{min-height:0;padding:clamp(10px,.9vw,16px) 10px;font-size:clamp(13px,1.05vw,18px)}
+  .story-tabs button + button::before{top:22%;bottom:22%}
+  .story-card .body p + p{margin-top:1.1em}
+
+  /* Standards + Podcasts: full-width cards, one under the other */
+  .duo > section{margin-top:104px}
+  .standard{position:relative;max-width:none;margin:0;text-align:left;display:flex;flex-direction:column;justify-content:center;
+            aspect-ratio:1562/651;padding:0 0 2% 12%;border-radius:clamp(36px,3.6vw,64px);
+            background:#2f6fa0 url(images/standards-sky.jpg) center/cover no-repeat}
+  .standard img{display:none}
+  .standard h3{font-size:clamp(30px,2.6vw,46px);font-weight:700;letter-spacing:-.03em;padding:0 0 clamp(14px,1.2vw,22px)}
+  .standard p{font-size:clamp(22px,2vw,36px);font-weight:300;line-height:1.05;max-width:18em;margin:0;letter-spacing:-.03em}
+  .standard p + p{margin-top:1em}
+  .podcast{max-width:none;margin:0;border-radius:clamp(36px,3.6vw,64px)}
+  .podcast img{aspect-ratio:1562/651;height:auto}
+
+  /* two-card rows: heading on the left, cards fill the rest */
+  .split{display:grid;grid-template-columns:1fr 2fr;gap:0 40px;align-items:start}
+  .split .sec-head{flex-direction:column;align-items:flex-start;gap:28px;padding-top:12px}
+  .split .scroller{display:grid;grid-template-columns:1fr 1fr;gap:28px;overflow:visible;padding:0}
+  .split .scroller{width:100%;max-width:880px;justify-self:end}
+  .split .testi,.split .post{width:auto}
+
+  /* goals: heading on top, all six cards in one row */
+  /* goals + testimonials: bigger cards in a swipeable row, ~4.3 visible so the next one peeks (as on mobile) */
+  .goals .scroller,.testis .scroller{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+  .goals .goal,.testis .testi{flex:0 0 calc((100% - 4 * 24px) / 4.3);width:auto}
+  .goals .goal:nth-child(2) span{left:12%;right:12%}
+
+  /* testimonials: same as mobile – heading on top, cards in one row */
+
+
+  /* blog: same as mobile – heading on top, posts in one row */
+  .blog .scroller{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;overflow:visible;padding-left:0}
+  .blog .post{width:auto;display:flex;flex-direction:column}
+  .blog .post > a{margin-top:auto;align-self:flex-start}
+  .blog .post .read{align-self:flex-start}
+  .blog .scroller{padding-left:0}
+
+  .post .read{font-size:13px}
+  .post h4{font-size:24px}
+  .post p{font-size:15px}
+  .post a{font-size:16px}
+  /* footer (per Product-page Desktop.pdf, beige kept): subscribe ~55% left; Quick links (+ at the far
+     right, opens) / Refund / Shipping rows right; full-width line; FDA note + © left-aligned below */
+  .site-foot{margin:104px calc(50% - var(--vw,100vw) / 2 + 20px) 20px;padding:52px max(44px,calc(var(--edge) + 12px)) 40px;border-radius:48px}
+  .foot-main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,36fr);justify-content:space-between;gap:7%;align-items:start}
+  .foot-sub h3{font-size:clamp(40px,3.2vw,54px)}
+  .foot-sub > p{font-size:clamp(15px,1.1vw,18px);margin-top:10px}
+  .foot-form{height:clamp(56px,4vw,66px);margin-top:24px}
+  .foot-form input{font-size:clamp(16px,1.15vw,19px);padding:0 24px}
+  .foot-form button{width:clamp(70px,5vw,84px);font-size:24px}
+  .foot-terms{font-size:13px;margin-top:16px}
+  .foot-links{margin-top:0;border-top:0}
+  .foot-quick summary{justify-content:space-between;min-height:clamp(58px,4.2vw,70px);font-size:clamp(20px,1.5vw,25px)}
+  .foot-quick summary i{font-size:clamp(24px,1.8vw,30px)}
+  .foot-quick ul{grid-template-columns:repeat(2,1fr);gap:14px 24px;padding-bottom:22px}
+  .foot-quick ul a{font-size:16px}
+  .foot-row{min-height:clamp(58px,4.2vw,72px);font-size:clamp(17px,1.3vw,22px)}
+  .foot-disc{margin-top:36px;padding-top:28px;border-top:1.5px solid #8d877f;font-size:clamp(13px,.95vw,16px)}
+  .foot-copy{margin-top:22px;text-align:left;font-size:clamp(13px,.95vw,16px)}
+}
+
+/* =========================================================
+   MENU DRAWER (hamburger) - built from the home page's own pieces:
+   tortoise banner + glass button (header), "Explore by goal" photo cards with beige labels,
+   grey product cards with bottles (Research Backed Supplements), FAQ-style hairline list,
+   beige footer block with black pill. White panel, same radii, Jost, same icons.
+   ========================================================= */
+.drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,20,34,.45);opacity:0;visibility:hidden;
+     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .35s,visibility .35s}
+.drawer{position:fixed;top:8px;left:8px;bottom:8px;width:min(calc(100vw - 16px),420px);z-index:100;
+        display:flex;flex-direction:column;overflow:hidden;background:var(--page);color:var(--ink);border-radius:var(--radius-lg);
+        box-shadow:0 24px 60px rgba(0,0,0,.22);
+        transform:translateX(calc(-100% - 20px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.75,.15,1),visibility .45s}
+body.menu-open .drawer{transform:none;visibility:visible}
+body.menu-open .drawer-overlay{opacity:1;visibility:visible}
+body.menu-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+
+/* banner: same tortoise art as the header, glass close button like the header bar */
+.drawer__banner{position:relative;flex:none;height:118px;background:#14253a;overflow:hidden}
+.drawer__banner img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.drawer__close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;
+     background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+     -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+     border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.drawer__body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 0 26px}
+
+/* section heads: the home page's "Explore by goal  ->" style, smaller */
+.drawer__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;margin-bottom:12px}
+.drawer__head h2{font-size:24px;font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.drawer__head h2 b{font-weight:600}
+.drawer__head a,.drawer__arrows button{display:grid;place-items:center;width:36px;height:36px;font-size:20px}
+.drawer__arrows{display:flex;gap:4px}
+.drawer__arrows button[disabled]{opacity:.25;cursor:default}
+.drawer__products{scroll-behavior:smooth;scroll-padding-inline:18px}   /* snap to the padded edge, so the row starts at 0 */
+.drawer__sec{margin-top:0}                      /* cancel the page-wide section{margin-top} */
+.drawer__sec + .drawer__sec{margin-top:28px}
+
+/* goal cards: photo + beige label, as on the home page */
+/* 2 x 2 grid that pages sideways (← → in the heading): two rows, columns flow to the right, one page = two columns */
+.drawer__goals{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:calc((100% - 10px) / 2);gap:10px;
+     overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-inline:18px;padding:0 18px;scrollbar-width:none}
+.drawer__goals::-webkit-scrollbar{display:none}
+.drawer__goal{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3.4;scroll-snap-align:start}
+.drawer__goal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.drawer__goal:hover img{transform:scale(1.04)}
+.drawer__goal span{position:absolute;left:8px;right:8px;bottom:8px;min-height:38px;display:grid;place-items:center;text-align:center;
+     background:var(--label);border-radius:10px;font-size:13px;line-height:1.1;padding:4px 6px}
+
+/* product cards: grey card + bottle, swipeable row like "Research Backed Supplements" */
+.drawer__products{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 4px;scrollbar-width:none}
+.drawer__products::-webkit-scrollbar{display:none}
+.drawer__product{flex:none;width:136px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;
+     background:var(--card);border-radius:var(--radius-md);padding:14px 10px 14px}
+.drawer__product img{width:64%;mix-blend-mode:multiply;margin-bottom:8px}
+.drawer__product b{font-size:13.5px;font-weight:600;line-height:1.15;letter-spacing:-.01em;min-height:2.3em;display:grid;place-items:center}
+.drawer__product small{margin-top:4px;font-size:12px;color:var(--muted)}
+.drawer__product--all{justify-content:center;gap:10px;background:var(--ink);color:#fff}
+.drawer__product--all i{font-size:26px}
+.drawer__product--all b{min-height:0}
+
+/* page links: the FAQ list look (hairlines, icon on the right) */
+.drawer__links{list-style:none;padding:0 18px}
+.drawer__links li + li{border-top:1px solid #e2e2e2}
+.drawer__links a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.drawer__links a i{font-size:20px;transition:transform .2s}
+.drawer__links a:hover i{transform:translateX(3px)}
+
+/* foot: the beige footer block, outlined pill + black pill (.btn) */
+.drawer__foot{flex:none;display:flex;align-items:center;gap:10px;padding:14px 14px 16px;background:#efe6da}
+.drawer__region{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid #3a3a3a;font-size:14px;font-weight:500;white-space:nowrap}
+.drawer__region .flag{width:18px;height:12px;border-radius:2px;background:linear-gradient(#f93 0 33%,#fff 33% 66%,#128807 66%)}
+.drawer__account{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500}
+.drawer :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
+.drawer__close:focus-visible{outline-color:#fff}
+/* FAQ on desktop: same plain list, split into two columns */
+@media (min-width:1024px){
+  .faq .sec-head h2 br{display:none}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start}
+  .faq-col > .faq-item:last-child{border-bottom:0}
+  .faq-item summary{min-height:72px;padding:20px 0;font-size:20px}
+  .faq-item p{padding:0 56px 24px 0;font-size:16px}
+  .faq-icon{width:32px;height:32px;font-size:30px}
+}
+@media (min-width:1024px){
+  .drawer{top:16px;left:16px;bottom:16px;width:460px;border-radius:32px}
+  .drawer__banner{height:132px}
+  .drawer__head,.drawer__goals,.drawer__links{padding-left:24px;padding-right:24px}
+  .drawer__goals{scroll-padding-inline:24px}
+  .drawer__products{padding:0 24px 4px;scroll-padding-inline:24px}
+  .drawer__head h2{font-size:26px}
+}
+
+/* ---------- Edit mode toolbar (not part of the design) ---------- */
+.edit-bar{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;gap:8px}
+.edit-bar button{background:#111;color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.edit-bar button.on{background:#2e7d32}
+body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px}
+@media print{.edit-bar{display:none}}
+</style>
+<style>
+/* =========================================================
+   PRODUCT PAGE (BioSolve Berberine) - per Product-page Desktop.pdf (desktop wins where the phone PDF differs).
+   Header, menu, footer and FAQ come from the home page untouched; everything below is PDP-only.
+   ========================================================= */
+:root{--pdp-off:#f8f7f4;--pdp-beige:#efe6da;--pdp-grey:#f2f2f2;--pdp-red:#b0463f;--pdp-star:#f5b301}
+.pdp section{margin-top:0}
+.pdp .pdp-sec{margin-top:56px}
+/* no hero under the header on this page: the header is a fully rounded card */
+.page-pdp .hdr-mobile__shell{border-radius:var(--radius-md)}
+@media (min-width:1024px){ .page-pdp .hdr-desktop{border-radius:40px} }
+.pdp-sec{margin-top:56px}
+
+/* ---- breadcrumb ---- */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:18px 0 14px;padding:0 var(--pad) 0 calc(var(--pad) + 4px);font-size:14px;list-style:none}
+.crumbs li{display:flex;align-items:center}
+.crumbs li + li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);margin:0 14px}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.crumbs [aria-current]{color:var(--muted)}
+
+/* ---- top: gallery + buy box ---- */
+.pdp-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}   /* minmax(0,..): swipe rows inside must not widen the page */
+.buy,.gallery{min-width:0}
+.gallery{position:relative;background:var(--pdp-off);border-radius:var(--radius-lg);overflow:hidden;padding-bottom:22px}
+.gallery__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.gallery__track::-webkit-scrollbar{display:none}
+.gallery__slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;display:grid;place-items:center}
+.gallery__slide img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.gallery__dots{display:flex;justify-content:center;align-items:center;gap:10px}
+.gallery__dots button{width:18px;height:18px;border-radius:999px;border:1.2px solid #2a2a2a;transition:width .3s ease}
+.gallery__dots button[aria-current="true"]{width:72px}
+
+.buy__head h1{font-size:clamp(34px,9vw,44px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+.buy__head .buy__sub{margin-top:6px;font-size:clamp(17px,4.6vw,21px);font-weight:300;color:#4a4a4a;letter-spacing:-.01em}
+.buy__rating{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:10px 0;border-top:1.5px solid #c9c9c9;border-bottom:1.5px solid #c9c9c9;font-size:15px}
+.buy__stars{display:flex;gap:1px;color:var(--pdp-star);font-size:20px}
+.buy__rating b{font-weight:600}
+.buy__rating .sep{width:1px;height:18px;background:#999}
+.buy__lede{margin-top:16px;font-size:clamp(16px,4.2vw,19px);line-height:1.35;color:#1a1a1a;letter-spacing:-.01em}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;list-style:none;text-align:center}
+.benefits i{font-size:clamp(46px,12vw,58px);line-height:1}
+.benefits span{display:block;margin-top:8px;font-size:13.5px;line-height:1.25}
+
+.buy h2,.buy-h2{font-size:clamp(28px,7.6vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.packs-h{margin-top:28px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pack{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 10px 12px 12px;border-radius:16px;background:var(--pdp-off);
+      border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.pack input{position:absolute;opacity:0;pointer-events:none}
+.pack:has(input:checked){background:var(--pdp-beige)}
+.pack:has(input:focus-visible){border-color:var(--ink)}
+.pack__name{font-size:clamp(16px,4.4vw,20px);font-weight:600;line-height:1.05;letter-spacing:-.02em;padding-right:42px}
+.pack__save{position:absolute;top:10px;right:8px;background:var(--ink);color:#fff;border-radius:8px;padding:4px 6px;font-size:11px;font-weight:600;line-height:1.05;text-align:center}
+.pack__meta{margin-top:12px;font-size:11.5px;color:#333}
+.pack__was{margin-top:8px;font-size:12px;color:#7a7a7a;text-decoration:line-through}
+.pack__now{font-size:clamp(17px,4.6vw,21px);font-weight:700;letter-spacing:-.02em}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:22px;border-radius:16px;background:var(--ink);color:#fff;
+     font-size:clamp(19px,5vw,23px);font-weight:600;letter-spacing:-.01em;transition:transform .15s ease,background .2s}
+.cta:hover{background:#222}
+.cta:active{transform:scale(.99)}
+
+/* frequently bought together */
+.fbt-h{margin-top:44px}
+.fbt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;list-style:none}
+.fbt li{display:flex;flex-direction:column;align-items:center}
+.fbt__card{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--pdp-grey);border-radius:20px;padding:12px 8px 14px}
+.fbt__card img{width:58%;mix-blend-mode:multiply}
+.fbt__card b{margin-top:8px;font-size:13px;font-weight:600;line-height:1.1;min-height:2.2em;display:grid;place-items:center}
+.fbt__card hr{width:34%;border:0;border-top:1.5px solid #c6c6c6;margin:8px 0}
+.fbt__card span{font-size:13px}
+.fbt label{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-top:2px;cursor:pointer}
+.fbt input{position:absolute;opacity:0}
+.fbt label i{font-size:28px}
+.fbt label .off{display:none;color:#8a8a8a}
+.fbt input:not(:checked) ~ .on{display:none}
+.fbt input:not(:checked) ~ .off{display:inline}
+.fbt input:focus-visible ~ i{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.fbt li.is-off .fbt__card{opacity:.5}
+.fbt__total{margin-top:6px;text-align:center;font-size:14px;color:var(--muted)}
+
+/* real feedback (sample quotes) */
+.feed-head{display:flex;align-items:center;justify-content:space-between;margin-top:44px}
+.feed-head .arrows{display:flex;gap:14px}
+.feed-head button{display:grid;place-items:center;font-size:26px;padding:2px}
+.feed-head button[disabled]{opacity:.25;cursor:default}
+.feed{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;list-style:none}
+.feed::-webkit-scrollbar{display:none}
+.feed li{flex:0 0 calc((100% - 12px) / 2.1);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+         min-height:290px;padding:24px 14px;background:var(--pdp-grey);border-radius:28px}
+.feed h3{font-size:clamp(19px,5vw,22px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.feed .stars{margin:12px 0 8px;color:#6b6b6b;font-size:14px;letter-spacing:1px}
+.feed p{font-size:13px;line-height:1.3;max-width:15em}
+.feed cite{margin-top:12px;font-style:normal;font-size:12.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px}
+
+/* description tabs: black bar + grey panel */
+.ptabs{margin-top:44px}
+.ptabs__bar{display:flex;overflow-x:auto;scrollbar-width:none;background:#141414;border-radius:24px;padding:6px 8px;position:relative;z-index:1}
+.ptabs__bar::-webkit-scrollbar{display:none}
+.ptabs__bar button{flex:1 0 auto;position:relative;padding:14px 14px;color:#cfcfcf;font-size:15px;font-weight:300;white-space:nowrap}
+.ptabs__bar button + button::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1.5px;background:#7a7a7a}
+.ptabs__bar button[aria-selected="true"]{color:#fff;font-weight:600}
+.ptabs__bar button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
+.ptabs__panel{margin-top:-24px;padding:52px 22px 30px;background:var(--pdp-grey);border-radius:0 0 32px 32px;font-size:16px;line-height:1.38}
+.ptabs__panel[hidden]{display:none}
+.ptabs__panel p + p,.ptabs__panel p + ul,.ptabs__panel ul + p{margin-top:14px}
+.ptabs__panel ul{padding-left:18px}
+.ptabs__panel li + li{margin-top:6px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:26px;padding:0 !important;list-style:none}
+.points li{display:flex;align-items:center;gap:10px;margin:0 !important;font-size:14px;line-height:1.2}
+.points i{flex:none;font-size:30px}
+.ptabs__panel a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* creator videos (thumbnails) */
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;padding:0 2px}
+.reels::-webkit-scrollbar{display:none}
+.reels li{flex:0 0 calc((100% - 28px) / 2.6);scroll-snap-align:start;border-radius:28px;overflow:hidden;aspect-ratio:255/414}
+.reels img{width:100%;height:100%;object-fit:cover}
+
+/* precision banner */
+.banner-bb{position:relative;overflow:hidden;border-radius:var(--radius-lg);background:linear-gradient(100deg,#f5f1ec 0%,#efe8e0 55%,#eee7df 100%);
+           padding:34px 22px 0;min-height:420px}
+.banner-bb__copy{position:relative;z-index:1;max-width:62%}
+.banner-bb__kicker{font-size:clamp(15px,4.2vw,20px);font-weight:400;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase}
+.banner-bb h2{margin-top:6px;font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--pdp-red)}
+.banner-bb__blend{margin-top:12px;font-size:14px}
+.ingredients{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+.ingredients li{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--pdp-red);display:grid;place-items:center;text-align:center;
+                font-size:10.5px;line-height:1.1;font-weight:500;color:var(--pdp-red);padding:4px}
+/* bottle photo: faded on all four sides so its own backdrop melts into the banner */
+.banner-bb img{position:absolute;right:-6%;bottom:0;height:88%;width:auto;max-width:none;
+               -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 92%,transparent 100%);
+               -webkit-mask-composite:source-in;
+               mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 92%,transparent 100%);
+               mask-composite:intersect}
+
+/* must read: diagram card + overlapping text card with tabs */
+.must h2,.vs h2{font-size:clamp(28px,7.6vw,44px);font-weight:300;line-height:1.08;letter-spacing:-.03em;padding:0 var(--pad) 0 calc(var(--pad) + 4px)}
+.must h2 b,.vs h2 b{font-weight:700}
+.must__wrap{margin-top:22px;display:grid}
+.must__fig{background:#f0e6da;border-radius:32px 32px 0 0;padding:18px 18px 40px;display:grid;place-items:center}   /* = the diagram's own background */
+.must__fig img{width:100%;max-width:520px}
+.must__text{background:var(--pdp-off);border-radius:0 0 32px 32px;padding:0 20px 30px}
+.mtabs{display:flex;background:#fff;border-radius:14px;padding:4px 0;margin:-26px 6px 22px;position:relative;box-shadow:0 8px 20px -14px rgba(0,0,0,.25)}
+.mtabs button{flex:1;position:relative;padding:12px 4px;font-size:14px}
+.mtabs button + button::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1.5px;background:var(--ink)}
+.mtabs button[aria-selected="true"]{font-weight:600}
+.mtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:10px}
+.mpanel{font-size:16px;line-height:1.42}
+.mpanel[hidden]{display:none}
+.mpanel p + p{margin-top:16px}
+
+/* gataca vs other brands */
+.vs__card{margin-top:22px;background:var(--pdp-off);border-radius:32px;padding:22px 12px;overflow-x:auto}
+.vs table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:340px}
+.vs th,.vs td{padding:12px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid #e3ded7}
+.vs tbody tr:last-child td{border-bottom:0}
+.vs thead th{font-weight:600;font-size:12.5px}
+.vs thead th small{display:block;font-weight:500;font-size:11px;letter-spacing:.02em}
+.vs thead th span{font-size:15px;font-weight:700}
+.vs .feat{display:flex;align-items:center;gap:8px;font-weight:600}
+.vs .feat i{font-size:20px;font-weight:400}
+.vs .us{background:var(--pdp-beige);font-weight:600}
+.vs thead .us{border-radius:18px 18px 0 0;text-align:left}
+.vs tbody tr:last-child .us{border-radius:0 0 18px 18px}
+.vs .mark{display:flex;align-items:center;gap:8px}
+.vs .mark i{flex:none;font-size:22px}
+.vs .them .mark i{color:#a8a8a8}
+.vs .them{font-weight:600;color:#1a1a1a}
+
+/* phones (below desktop): banner stacks text over bottle; comparison table fits the screen */
+@media (max-width:1023px){
+  .banner-bb{padding:30px 20px 0;min-height:0}
+  .banner-bb__copy{max-width:none}
+  .ingredients{gap:6px;flex-wrap:nowrap}
+  .ingredients li{width:clamp(46px,13vw,60px);height:clamp(46px,13vw,60px);font-size:clamp(8.5px,2.3vw,10px);padding:3px}
+  .banner-bb img{position:relative;display:block;right:auto;margin:10px -20px 0 auto;height:auto;width:78%;max-width:340px}
+  .vs__card{padding:16px 8px;overflow:visible}
+  .vs table{min-width:0;table-layout:fixed;font-size:clamp(10.5px,2.9vw,12.5px)}
+  .vs th,.vs td{padding:10px 5px}
+  .vs thead th:first-child,.vs tbody th{width:31%}
+  .vs .feat{flex-direction:column;align-items:flex-start;gap:4px}
+  .vs .feat i,.vs .mark i{font-size:17px}
+  .vs .mark{gap:5px;align-items:flex-start}
+  .vs thead th span{font-size:13px}
+}
+
+/* FAQ: home page component; desktop puts the heading on the left (see desktop block) */
+.pdp .faq{margin-top:56px}
+
+/* ---- desktop ---- */
+@media (min-width:1024px){
+  .pdp .pdp-sec{margin-top:96px}
+  .crumbs{margin:26px 0 20px;padding-left:calc(var(--pad) + 52px);font-size:16px}
+  .pdp-top{grid-template-columns:minmax(0,40fr) minmax(0,48fr);gap:0 7%;align-items:start}
+  .gallery{position:sticky;top:24px;border-radius:36px;padding-bottom:28px}
+  .gallery__dots button{width:22px;height:22px}
+  .gallery__dots button[aria-current="true"]{width:96px}
+  .buy__head h1{font-size:clamp(44px,3.4vw,58px)}
+  .buy__head .buy__sub{font-size:clamp(22px,1.7vw,30px)}
+  .buy__rating{font-size:clamp(17px,1.25vw,21px);margin-top:20px;padding:14px 0}
+  .buy__stars{font-size:clamp(24px,1.8vw,30px)}
+  .buy__lede{font-size:clamp(19px,1.45vw,24px);margin-top:20px}
+  .benefits{margin-top:28px}
+  .benefits i{font-size:clamp(58px,4.4vw,76px)}
+  .benefits span{font-size:clamp(14px,1.05vw,17px)}
+  .buy h2,.buy-h2{font-size:clamp(32px,2.4vw,40px)}
+  .packs{gap:clamp(14px,3.2vw,56px)}
+  .pack{padding:16px 14px 18px;border-radius:18px}
+  .pack__name{font-size:clamp(18px,1.4vw,22px)}
+  .pack__save{top:12px;right:10px;font-size:12px;padding:5px 7px}
+  .pack__meta{font-size:12.5px}
+  .pack__now{font-size:clamp(20px,1.5vw,24px)}
+  .cta{min-height:58px;font-size:clamp(20px,1.5vw,25px)}
+  .fbt{gap:clamp(14px,3.2vw,56px)}
+  .fbt__card{padding:16px 10px 16px}
+  .fbt__card b{font-size:14px}
+  .feed li{flex-basis:calc((100% - 24px) / 3);min-height:clamp(300px,24vw,400px)}
+  .feed-head{margin-top:56px}
+  .feed-head button{font-size:30px}
+  .ptabs{margin-top:72px}
+  .ptabs__bar{border-radius:30px;padding:10px 12px}
+  .ptabs__bar button{font-size:clamp(16px,1.25vw,20px)}
+  .ptabs__panel{padding:64px clamp(28px,4.4vw,72px) 44px;font-size:clamp(17px,1.3vw,21px);border-radius:0 0 44px 44px}
+  .points li{font-size:clamp(14px,1.05vw,17px)}
+
+  .reels{gap:clamp(16px,3.6vw,60px);padding:0}
+  .reels li{flex-basis:calc((100% - 4 * clamp(16px,3.6vw,60px)) / 5)}
+
+  .banner-bb{min-height:clamp(440px,35vw,620px);padding:0 0 0 clamp(48px,8vw,140px);display:flex;align-items:center;border-radius:48px}
+  .banner-bb__copy{max-width:58%}
+  .banner-bb__kicker{font-size:clamp(28px,2.6vw,44px)}
+  .banner-bb h2{font-size:clamp(52px,5vw,86px);margin-top:4px}
+  .banner-bb__blend{font-size:clamp(20px,1.7vw,28px);margin-top:18px}
+  .ingredients{gap:clamp(14px,1.8vw,30px);margin-top:clamp(24px,2.6vw,44px)}
+  .ingredients li{width:clamp(84px,7vw,116px);height:clamp(84px,7vw,116px);font-size:clamp(12px,.9vw,14px);border-width:2px}
+  .banner-bb img{right:5%;height:100%}
+
+  /* must read: beige diagram card overlaps the larger off-white text card (as in the PDF) */
+  .must__wrap{grid-template-columns:42fr 58fr;margin-top:40px;position:relative}
+  .must__wrap::before{content:"";position:absolute;left:20%;right:0;top:0;bottom:0;background:var(--pdp-off);border-radius:48px;z-index:0}
+  .must__fig{position:relative;z-index:1;align-self:center;margin:38px 0;border-radius:40px;padding:clamp(24px,3vw,48px)}
+  .must__text{position:relative;z-index:1;background:none;border-radius:0;padding:clamp(28px,3vw,44px) clamp(36px,4vw,64px) clamp(36px,3.4vw,52px) clamp(28px,3vw,44px)}
+  .mtabs{margin:0 0 26px;background:var(--pdp-beige);box-shadow:none;border-radius:16px;max-width:600px}
+  .mtabs button{font-size:16px;padding:12px 6px}
+  .mpanel{font-size:clamp(16px,1.2vw,19px);line-height:1.32}
+  .must h2,.vs h2{padding-left:calc(var(--pad) + 4px)}
+
+  .vs__card{margin-top:30px;padding:clamp(28px,3vw,48px) clamp(40px,5vw,84px);border-radius:48px}
+  .vs table{font-size:clamp(15px,1.1vw,18px)}
+  .vs th,.vs td{padding:clamp(14px,1.2vw,20px) clamp(14px,1.8vw,30px)}
+  .vs thead th{font-size:clamp(16px,1.15vw,19px)}
+  .vs thead th small{font-size:14px}
+  .vs thead th span{font-size:clamp(19px,1.4vw,23px)}
+  .vs .feat i{font-size:24px}
+  .vs .mark i{font-size:26px}
+  .vs thead .us{border-radius:24px 24px 0 0}
+  .vs tbody tr:last-child .us{border-radius:0 0 24px 24px}
+
+  .pdp .faq{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:40px;align-items:start;margin-top:72px}
+  .pdp .faq .sec-head h2 br{display:inline}
+  .pdp .faq-list{display:block}
+}
+
+/* =========================================================
+   BUY COLUMN RHYTHM - sizing/spacing pass after the Apple DESIGN.md (awesome-design-md):
+   8px spacing scale (8/12/16/24/32/48), body 17px/1.47, captions 14px, small line icons,
+   compact utility cards (18px radius) with hairlines, tight headline tracking.
+   Gataca's black CTA, beige and Jost stay (no Apple blue).
+   ========================================================= */
+.buy{--gap-block:40px}
+.buy__head h1{letter-spacing:-.03em}
+.buy__head .buy__sub{margin-top:4px}
+.buy__rating{margin-top:16px;padding:12px 0;border-width:1px;border-color:#e0e0e0;font-size:14px;gap:6px 12px}
+.buy__stars{font-size:17px}
+.buy__lede{margin-top:16px;font-size:16px;line-height:1.47;color:#333}
+
+/* benefits: one compact card, three columns with hairline dividers, 32px icons */
+.benefits{margin-top:20px;gap:0;background:var(--pdp-off);border-radius:18px;padding:14px 4px}
+.benefits li{padding:0 8px}
+.benefits li + li{border-left:1px solid #e3ded7}
+.benefits i{font-size:32px}
+.benefits span{margin-top:6px;font-size:12.5px;line-height:1.3;color:#333}
+
+.buy h2,.buy-h2{font-size:clamp(22px,6vw,26px);letter-spacing:-.025em}
+.packs-h{margin-top:32px}
+.packs{gap:8px;margin-top:12px}
+.pack{padding:12px 10px;border-radius:18px;border:1px solid #e6e1da;background:#fff}
+.pack:has(input:checked){background:var(--pdp-beige);border-color:#d9cdbd}
+.pack__name{font-size:15px;line-height:1.15;padding-right:40px}
+.pack__save{top:10px;right:8px;font-size:10.5px;padding:3px 6px;border-radius:7px}
+.pack__meta{margin-top:10px;font-size:11.5px;color:#555}
+.pack__was{margin-top:6px;font-size:11.5px}
+.pack__now{font-size:18px}
+.cta{min-height:52px;margin-top:16px;border-radius:14px;font-size:17px}
+
+.fbt-h{margin-top:var(--gap-block)}
+.fbt{gap:8px;margin-top:12px}
+.fbt__card{padding:12px 8px;border-radius:18px}
+.fbt__card img{width:50%}
+.fbt__card b{margin-top:6px;font-size:12.5px}
+.fbt__card hr{margin:6px 0}
+.fbt__card span{font-size:12.5px}
+.fbt label{width:40px;height:40px}
+.fbt label i{font-size:24px}
+.fbt__total{margin-top:8px;font-size:13px}
+
+.feed-head{margin-top:var(--gap-block)}
+.feed-head button{font-size:22px}
+.feed{gap:8px;margin-top:12px}
+.feed li{flex-basis:calc((100% - 8px) / 2.15);min-height:220px;padding:20px 14px;border-radius:18px}
+.feed h3{font-size:18px}
+.feed .stars{margin:8px 0 6px;font-size:12px}
+.feed p{font-size:13px;line-height:1.4}
+.feed cite{margin-top:10px;font-size:12px}
+
+.ptabs{margin-top:var(--gap-block)}
+.ptabs__bar{border-radius:18px;padding:4px 6px}
+.ptabs__bar button{padding:12px 12px;font-size:14px}
+.ptabs__panel{margin-top:-18px;padding:38px 20px 24px;border-radius:0 0 18px 18px;font-size:15px;line-height:1.47}
+.points{gap:12px;margin-top:20px}
+.points li{font-size:13px}
+.points i{font-size:24px}
+
+@media (min-width:1024px){
+  .pdp-top{grid-template-columns:minmax(0,44fr) minmax(0,46fr);gap:0 6%}
+  .buy{--gap-block:48px;max-width:640px}
+  .buy__head h1{font-size:clamp(40px,3vw,50px)}
+  .buy__head .buy__sub{font-size:clamp(19px,1.35vw,22px)}
+  .buy__rating{font-size:15px}
+  .buy__stars{font-size:19px}
+  .buy__lede{font-size:17px}
+  .benefits{margin-top:24px;padding:16px 8px}
+  .benefits i{font-size:34px}
+  .benefits span{font-size:13.5px}
+  .buy h2,.buy-h2{font-size:28px}
+  .packs-h{margin-top:40px}
+  .packs,.fbt{gap:12px}
+  .pack{padding:14px 12px}
+  .pack__name{font-size:17px}
+  .pack__now{font-size:20px}
+  .cta{min-height:54px;font-size:18px}
+  .fbt__card{padding:14px 10px}
+  .fbt__card b{font-size:13.5px}
+  .feed li{flex-basis:calc((100% - 16px) / 3);min-height:240px}
+  .feed h3{font-size:19px}
+  .ptabs__bar button{font-size:15px;padding:12px 14px}
+  .ptabs__panel{padding:44px 32px 30px;font-size:16px}
+  .points li{font-size:14px}
+}
+
+/* phones/tablets: product photos edge to edge in a tall 2:3 frame (like beminimalist.co's PDP);
+   bottle shots fill the frame, text graphics (how to take, facts, CoA) show whole */
+@media (max-width:1023px){
+  .gallery{margin:0 calc(-1 * var(--wrap-x,12px));border-radius:0;padding-bottom:14px}
+  .gallery__slide{aspect-ratio:2/3}
+  .gallery__slide img{width:100%;height:100%;object-fit:cover}
+  .gallery__slide img.is-graphic{object-fit:contain;padding:0 6px}
+  .gallery__dots{margin-top:2px}
+}
+@media (min-width:768px) and (max-width:1023px){ .gallery{--wrap-x:16px} .gallery__slide{aspect-ratio:4/5} }
+
+/* =========================================================
+   GALLERY LAYOUT (after beminimalist.co's PDP): tall 2:3 main photo; thumbnails 5:6 with a thin border on the
+   active one. Phones: thumbnail row under the photo. Desktop: thumbnail column to the LEFT of the photo.
+   ========================================================= */
+.gallery__dots{display:none}
+.gallery{display:flex;flex-direction:column;gap:10px;background:none;padding-bottom:0}
+.gallery__track{background:var(--pdp-off)}
+.gallery__thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 var(--wrap-x,12px)}
+.gallery__thumbs::-webkit-scrollbar{display:none}
+.gallery__thumbs button{flex:none;width:60px;aspect-ratio:5/6;padding:2px;border-radius:10px;border:1.5px solid transparent;background:none;transition:border-color .2s}
+.gallery__thumbs button[aria-current="true"]{border-color:var(--ink)}
+.gallery__thumbs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gallery__thumbs img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:var(--pdp-off);mix-blend-mode:multiply}
+.gallery__thumbs img.is-graphic{object-fit:contain}
+
+@media (min-width:1024px){
+  /* thumbs column | main photo; the photo keeps 2:3 but never taller than the screen (the gallery is sticky) */
+  .gallery{flex-direction:row-reverse;align-items:flex-start;justify-content:flex-end;gap:14px;border-radius:0}
+  .gallery__track{flex:none;width:min(calc(100% - 86px),calc((100svh - 56px) * 2 / 3));border-radius:20px}
+  .gallery__slide{aspect-ratio:2/3}
+  .gallery__slide img{width:100%;height:100%;object-fit:cover}
+  .gallery__slide img.is-graphic{object-fit:contain;padding:0 14px}
+  .gallery__thumbs{flex-direction:column;flex:none;width:72px;gap:10px;padding:0;overflow:visible}
+  .gallery__thumbs button{width:72px}
+}
+
+/* =========================================================
+   TITLE PLACEMENT: phones show title + tagline ABOVE the photo, so both are on screen on landing;
+   desktop keeps them at the top of the right column (grid areas), gallery spans both rows.
+   ========================================================= */
+.pdp-top{row-gap:0}
+.buy__head{margin-bottom:12px}
+.buy__head h1{font-size:clamp(28px,8vw,36px)}
+.buy__head .buy__sub{font-size:clamp(15px,4.2vw,18px)}
+.pdp-top > .gallery{margin-bottom:20px}
+.buy__rating{margin-top:0}
+@media (max-width:1023px){
+  .crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;margin:14px 0 10px;font-size:12.5px}
+  .crumbs li:last-child{min-width:0;overflow:hidden}
+  .crumbs li:last-child span{overflow:hidden;text-overflow:ellipsis}
+  .buy__head{padding:0 2px}
+}
+@media (min-width:1024px){
+  .pdp-top{grid-template-columns:minmax(0,44fr) minmax(0,46fr);grid-template-areas:"gal head" "gal buy";grid-template-rows:auto 1fr}
+  .pdp-top > .gallery{grid-area:gal;margin-bottom:0}
+  .buy__head{grid-area:head;max-width:640px;margin-bottom:16px}
+  .buy{grid-area:buy}
+  .buy__head h1{font-size:clamp(40px,3vw,50px)}
+  .buy__head .buy__sub{font-size:clamp(19px,1.35vw,22px)}
+}
+
+/* =========================================================
+   PHONES: title + tagline stay BELOW the photo; the photo and thumbnail row are sized from the screen height
+   so the title and tagline are still on screen when the page opens.
+   ~320px = header (~131, banner cropped 26px) + breadcrumb (~41) + thumbnails + gaps (~74) + title/tagline (~64) + breathing room.
+   ========================================================= */
+@media (max-width:1023px){
+  .pdp-top > .gallery{order:-1;margin-bottom:14px}
+  .gallery{gap:8px}
+  .gallery__slide{aspect-ratio:auto;height:clamp(260px,calc(100svh - 324px),563px)}
+  .gallery__thumbs button{width:50px;padding:2px}
+}
+
+/* =========================================================
+   ONE PRIMARY CTA: the pack's black "Add To Cart" is the only filled button.
+   The Frequently Bought Together button is secondary: outlined, shorter, smaller type, price inside the label.
+   ========================================================= */
+.cta--ghost{min-height:44px;margin-top:12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);
+            border-radius:999px;font-size:15px;font-weight:600}
+.cta--ghost:hover{background:var(--ink);color:#fff}
+.cta--ghost[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.cta--ghost[aria-disabled="true"]:hover{background:transparent;color:var(--ink)}
+.cta--ghost span{opacity:.5;margin:0 2px}
+.fbt__total:empty{display:none}
+@media (min-width:1024px){ .cta--ghost{min-height:46px;font-size:16px} }
+
+/* =========================================================
+   FREQUENTLY BOUGHT TOGETHER as one bundle card (after the Apple DESIGN.md buy-bar pattern):
+   products on white tiles inside a soft card; a summary row with the running total on the left and a quiet
+   secondary "Add bundle" button on the right (white, hairline border, same radius as the primary button).
+   The pack's black "Add To Cart" stays the page's only filled button.
+   ========================================================= */
+.cta--ghost{display:none}
+.fbt-box{margin-top:12px;background:var(--pdp-off);border-radius:20px;padding:10px 10px 12px}
+.fbt-box .fbt{margin-top:0}
+.fbt-box .fbt__card{background:#fff}
+.fbt-box .fbt__card img{mix-blend-mode:normal}
+.fbt-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:12px 4px 0 6px;border-top:1px solid #e6e1da}
+.fbt-sum__price{display:flex;flex-direction:column;line-height:1.15}
+.fbt-sum__price small{font-size:12.5px;color:var(--muted)}
+.fbt-sum__price b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.fbt-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;
+         background:#fff;color:var(--ink);border:1px solid #d6d0c7;font-size:15px;font-weight:600;letter-spacing:-.01em;
+         transition:border-color .2s,transform .15s ease}
+.fbt-add i{font-size:16px}
+.fbt-add:hover{border-color:var(--ink)}
+.fbt-add:active{transform:scale(.97)}
+.fbt-add[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.fbt-add[aria-disabled="true"]:hover{border-color:#d6d0c7}
+.fbt-add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (min-width:1024px){
+  .fbt-box{padding:12px 12px 14px}
+  .fbt-sum__price b{font-size:22px}
+  .fbt-add{min-height:46px;padding:0 22px;font-size:16px}
+}
+
+/* =========================================================
+   SIZE SWITCH (30 / 60 capsules) above the pack cards: small segmented pill, beige when selected
+   ========================================================= */
+.sizes{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:999px;background:var(--pdp-off);border:1px solid #e6e1da}
+.size{position:relative;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;cursor:pointer;color:#444;transition:background .2s,color .2s}
+.size input{position:absolute;opacity:0;pointer-events:none}
+.size:has(input:checked){background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.size:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =========================================================
+   STICKY ADD TO CART (redesign, same features as gataca.in): frosted white bar with a beige notice strip on top.
+   Phones: full width at the bottom, two rows (product + price + qty / option + Add To Cart).
+   Desktop: one floating row (product · price · option · qty · Add To Cart).
+   ========================================================= */
+#packs{scroll-margin-top:84px}
+.sticky-atc{position:fixed;z-index:45;left:0;right:0;bottom:0;overflow:hidden;
+            background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+            border-top:1px solid rgba(0,0,0,.08);box-shadow:0 -12px 32px -18px rgba(0,0,0,.28);
+            padding-bottom:env(safe-area-inset-bottom);
+            transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.75,.15,1)}
+.sticky-atc.is-on{transform:none}
+@media (prefers-reduced-motion:reduce){.sticky-atc{transition:none}}
+
+.sticky-atc__notice{position:relative;height:26px;background:var(--pdp-beige);font-size:12px;font-weight:500;color:#2a2a2a}
+.sticky-atc__notice span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;
+                         opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.sticky-atc__notice span.is-active{opacity:1;transform:none}
+.sticky-atc__notice i{font-size:14px}
+
+.sticky-atc__row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"img info qty" "sel sel btn";
+                 align-items:center;gap:8px 10px;padding:10px 12px 12px}
+.sticky-atc__img{grid-area:img;width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--pdp-off);mix-blend-mode:multiply}
+.sticky-atc__info{grid-area:info;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.sticky-atc__name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-atc__price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sticky-atc__price b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.sticky-atc__price s{font-size:12px;color:#8a8a8a}
+.sticky-atc__price em{font-style:normal;font-size:11px;font-weight:600;color:#1f7a4d}
+
+.sticky-atc__select{grid-area:sel;position:relative;display:block;min-width:0}
+.sticky-atc__select select{width:100%;height:44px;padding:0 34px 0 14px;border-radius:12px;border:1px solid #d6d0c7;background:#fff;
+                           font:inherit;font-size:13.5px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.sticky-atc__select i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.sticky-atc__select select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+.qty{grid-area:qty;display:flex;align-items:center;height:36px;border:1px solid #d6d0c7;border-radius:999px;background:#fff}
+.qty button{width:34px;height:100%;display:grid;place-items:center;font-size:14px;border-radius:999px}
+.qty button[disabled]{opacity:.3;cursor:default}
+.qty output{min-width:18px;text-align:center;font-size:14px;font-weight:600}
+.qty button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+
+.sticky-atc__btn{grid-area:btn;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:14px;
+                 background:var(--ink);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .15s ease}
+.sticky-atc__btn:active{transform:scale(.97)}
+.sticky-atc__btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+@media (min-width:1024px){
+  .sticky-atc{left:50%;right:auto;bottom:20px;width:min(1040px,calc(100% - 40px));padding-bottom:0;
+              border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.32);
+              transform:translate(-50%,calc(100% + 40px))}
+  .sticky-atc.is-on{transform:translate(-50%,0)}
+  .sticky-atc__notice{height:28px;font-size:12.5px}
+  .sticky-atc__row{grid-template-columns:52px minmax(0,1fr) 250px auto auto;grid-template-areas:"img info sel qty btn";gap:14px;padding:12px 12px 12px 14px}
+  .sticky-atc__img{width:52px;height:52px}
+  .sticky-atc__name{font-size:16px}
+  .sticky-atc__price b{font-size:18px}
+  .qty{height:46px}
+  .qty button{width:40px}
+  .sticky-atc__select select{height:46px;font-size:14px}
+  .sticky-atc__btn{height:48px;padding:0 30px;font-size:16px}
+}
+
+/* sticky bar photo: show the whole bottle (portrait image fitted inside the square tile, not cropped) */
+.sticky-atc__img{object-fit:contain;padding:6px;background:var(--pdp-off)}   /* same tile size; bottle zoomed out with room around it */
+
+/* =========================================================
+   BENEFITS ROW (per the product page PDFs): the PDF's own line icons, label underneath, no card or dividers
+   ========================================================= */
+.benefits{background:none;border-radius:0;padding:0;margin-top:22px;gap:12px;align-items:start}
+.benefits li{padding:0;display:flex;flex-direction:column;align-items:center}
+.benefits li + li{border-left:0}
+.benefits img{height:48px;width:auto;max-width:100%}
+.benefits span{margin-top:10px;font-size:13px;line-height:1.3;color:#1a1a1a}
+@media (min-width:1024px){
+  .benefits{margin-top:26px;gap:24px}
+  .benefits img{height:58px}
+  .benefits span{font-size:14.5px}
+}
+
+/* =========================================================
+   PRECISION BANNER - matched to the PDFs.
+   Desktop (Product-page Desktop.pdf): tall card, big kicker + red headline + blend line, 4 large empty outlined
+   circles, large bottle with capsules on the right. Phone (Product page mobile.pdf): text and bottle side by side,
+   stacked short lines, circles in a small 2x2 cluster.
+   ========================================================= */
+.ingredients li{padding:0;font-size:0}
+@media (min-width:1024px){
+  .banner-bb{min-height:clamp(520px,44vw,720px);padding:0 0 0 clamp(60px,8.6vw,150px);align-items:center}
+  .banner-bb__copy{max-width:56%}
+  .banner-bb__kicker{font-size:clamp(30px,2.75vw,46px);font-weight:400;letter-spacing:-.025em}
+  .banner-bb h2{font-size:clamp(56px,5.3vw,90px);line-height:1;letter-spacing:-.045em;margin-top:2px}
+  .banner-bb__blend{font-size:clamp(20px,1.85vw,31px);margin-top:clamp(16px,1.6vw,26px)}
+  .ingredients{gap:clamp(18px,2.6vw,44px);margin-top:clamp(26px,2.6vw,44px);flex-wrap:nowrap}
+  .ingredients li{width:clamp(88px,8vw,132px);height:clamp(88px,8vw,132px);border-width:2px}
+  .banner-bb img{right:3%;bottom:5%;height:90%}
+}
+@media (max-width:1023px){
+  .banner-bb{position:relative;min-height:clamp(290px,78vw,420px);padding:26px 0 22px 18px;display:block}
+  .banner-bb__copy{position:relative;z-index:1;max-width:50%}
+  .banner-bb__kicker{font-size:clamp(13px,3.7vw,18px);line-height:1.12;letter-spacing:-.01em}
+  .banner-bb__kicker span,.banner-bb h2 span{display:block}
+  .banner-bb h2{font-size:clamp(28px,8vw,40px);line-height:1;margin-top:4px}
+  .banner-bb__blend{font-size:clamp(11px,3vw,14px);margin-top:10px}
+  .ingredients{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 10px;margin-top:14px}
+  .ingredients li{width:clamp(40px,11vw,56px);height:clamp(40px,11vw,56px)}
+  .ingredients li:nth-child(even){transform:translateY(10px)}   /* gentle zig-zag like the phone PDF cluster */
+  .banner-bb img{position:absolute;margin:0;right:-16%;bottom:0;top:auto;height:92%;width:auto;max-width:none}   /* bottle in the right half, clear of the headline */
+}
+
+/* =========================================================
+   PRECISION BANNER on phones - measured from Product page mobile.pdf and scaled to the card width.
+   --u = 1 PDF unit (card is 351 units wide at 375px). Card ~351x275, light kicker on 3 lines, 2-line red headline,
+   small blend line, 5 circles in a 2-1-2 cluster with a bigger middle one, bottle in the right half.
+   ========================================================= */
+.ingredients .m-only{display:none}
+@media (max-width:1023px){
+  .banner-bb{--u:calc((var(--vw,100vw) - 24px) / 351);min-height:0;aspect-ratio:351/275;padding:calc(var(--u) * 30) 0 0 calc(var(--u) * 37);
+             border-radius:16px}
+  .banner-bb__copy{max-width:calc(var(--u) * 170)}
+  .banner-bb__kicker{font-size:calc(var(--u) * 14);font-weight:300;line-height:1.3;letter-spacing:-.01em}
+  .banner-bb h2{font-size:calc(var(--u) * 21.5);line-height:1.2;letter-spacing:-.035em;margin-top:calc(var(--u) * 9)}
+  .banner-bb__blend{font-size:calc(var(--u) * 10.5);margin-top:calc(var(--u) * 12)}
+  /* 2-1-2 cluster: small | big (middle, lower) | small */
+  .ingredients{display:block;position:relative;width:calc(var(--u) * 108);height:calc(var(--u) * 78);margin-top:calc(var(--u) * 10);gap:0}
+  .ingredients .m-only{display:block}
+  .ingredients li{position:absolute;width:calc(var(--u) * 32);height:calc(var(--u) * 32);border-width:1.5px;transform:none}
+  .ingredients li:nth-child(even){transform:none}
+  .ingredients li:nth-child(1){left:0;top:0}
+  .ingredients li:nth-child(2){left:0;top:calc(var(--u) * 43)}
+  .ingredients li:nth-child(3){left:calc(var(--u) * 33);top:calc(var(--u) * 16);width:calc(var(--u) * 42);height:calc(var(--u) * 42)}
+  .ingredients li:nth-child(4){left:calc(var(--u) * 75);top:0}
+  .ingredients li:nth-child(5){left:calc(var(--u) * 75);top:calc(var(--u) * 43)}
+  .banner-bb img{position:absolute;margin:0;top:auto;right:-9%;bottom:6%;height:89%;width:auto;max-width:none}
+}
+
+/* =========================================================
+   DATA-DRIVEN PRODUCTS (pdp.html?p=<handle>): pieces only other products use
+   ========================================================= */
+.benefits i{font-size:40px;line-height:1}
+.buy__new{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pdp-beige)}
+.use-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:14px;margin-top:22px;padding:0 !important;list-style:none;text-align:center}
+.use-icons li{margin:0 !important;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:1.25}
+.use-icons img{width:54px;height:54px;object-fit:contain;mix-blend-mode:multiply}
+.faq-item .faq-a{padding:0 44px 18px 0;font-size:clamp(13.5px,3.6vw,15px);line-height:1.5;color:var(--muted)}
+.faq-item .faq-a ul{padding-left:18px}
+.faq-more{display:block;margin:18px auto 0;min-height:44px;padding:0 22px;border-radius:14px;border:1px solid #d6d0c7;background:#fff;font-size:15px;font-weight:600}
+.faq-more:hover{border-color:var(--ink)}
+.cta.is-soldout,.sticky-atc__btn.is-soldout{background:#bdbab5;color:#fff;cursor:not-allowed}
+.vs .feat{gap:0}
+[hidden]{display:none !important}
+@media (min-width:1024px){ .pdp .faq-more{grid-column:2;justify-self:start;margin-left:0} .use-icons img{width:64px;height:64px} .use-icons li{font-size:14px} }
+</style>
+<script>
+/* --vw = page width without the scrollbar. Full-bleed parts (banner, hero, footer) use it so they
+   don't slide under the scrollbar and cause a sideways scroll. 100vw is the fallback. */
+(function(){ var d=document.documentElement; function vw(){ d.style.setProperty('--vw', d.clientWidth + 'px'); }
+  vw(); if (window.ResizeObserver) new ResizeObserver(vw).observe(d); else addEventListener('resize', vw); })();
+</script>
+</head>
+<body class="page-pdp">
+<main class="wrap" data-editable>
+
+  <!-- ================= HEADER: MOBILE (below 1024px) =================
+       Tortoise illustration banner with a white bar on top: menu | search, cart.
+       Self-contained: markup here + the "HEADER – MOBILE" CSS block. -->
+  <header class="hdr-mobile">
+    <div class="hdr-mobile__shell">
+      <img class="hdr-mobile__art" src="images/hero-banner.jpg" alt="Gataca – tortoise illustration">
+      <nav class="hdr-mobile__bar" aria-label="Main">
+        <button class="hdr-mobile__menu" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false"><i class="ph ph-list"></i></button>
+        <div class="hdr-mobile__right">
+          <a href="https://gataca.in/search" aria-label="Search"><i class="ph ph-magnifying-glass"></i></a>
+          <a href="https://gataca.in/cart" aria-label="Cart"><i class="ph ph-shopping-cart-simple"></i></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HEADER: DESKTOP (1024px and up) =================
+       Navy strip: tortoise + GATACA logo | white search bar (menu, field, search icon) | cart.
+       Self-contained: markup here + the "HEADER – DESKTOP" CSS block. -->
+  <header class="hdr-desktop">
+    <a class="hdr-desktop__logo" href="https://gataca.in/" aria-label="Gataca home"><img src="images/header-logo.jpg" alt="Gataca"></a>
+    <form class="hdr-desktop__search" action="https://gataca.in/search" role="search">
+      <button type="button" class="hdr-desktop__menu" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false"><i class="ph ph-list"></i></button>
+      <input type="search" name="q" placeholder="Search supplements" aria-label="Search products">
+      <button type="submit" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
+    </form>
+    <a class="hdr-desktop__cart" href="https://gataca.in/cart" aria-label="Cart"><i class="ph ph-shopping-cart-simple"></i></a>
+  </header>
+
+
+  <!-- ================= PRODUCT PAGE: BioSolve Berberine =================
+       Layout per Product-page Desktop.pdf (phone PDF only for stacking). Copy, prices, variant ids,
+       FAQs and comparison rows are from gataca.in/products/biosolve-berberine (Dec 2026). -->
+  <div class="pdp">
+
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="https://gataca.in/collections/all">Shop</a></li>
+      <li><a href="https://gataca.in/collections/metabolism">Metabolism</a></li>
+      <li><span aria-current="page">BioSolve Berberine</span></li>
+    </ol>
+  </nav>
+
+  <div class="pdp-top">
+    <!-- title block: above the photo on phones (seen on landing), top of the right column on desktop -->
+    <div class="buy__head">
+      <h1>BioSolve Berberine</h1>
+      <p class="buy__sub">Next-gen Berberine | 5-in-1 Synergistic Blend</p>
+    </div>
+    <!-- gallery: swipe, or tap the dots -->
+    <div class="gallery" aria-roledescription="carousel" aria-label="Product photos">
+      <div class="gallery__track" id="galTrack">
+        <div class="gallery__slide"><img src="images/pdp-gallery-1.jpg" alt="BioSolve Berberine bottle, front"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-2.jpg" alt="How to take: 1 capsule daily, before a meal" loading="lazy"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-3.jpg" alt="Supplement facts" loading="lazy"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-4.jpg" alt="Third-party certificate of analysis" loading="lazy"></div>
+        <div class="gallery__slide"><img src="images/pdp-gallery-5.jpg" alt="BioSolve Berberine bottle, back" loading="lazy"></div>
+      </div>
+      <!-- thumbnails: left of the main photo on desktop, a row under it on phones -->
+      <div class="gallery__thumbs" id="galThumbs">
+        <button aria-label="Show photo 1: Front" aria-current="true"><img src="images/pdp-gallery-1.jpg" alt=""></button>
+        <button aria-label="Show photo 2: How to take"><img class="is-graphic" src="images/pdp-gallery-2.jpg" alt=""></button>
+        <button aria-label="Show photo 3: Supplement facts"><img class="is-graphic" src="images/pdp-gallery-3.jpg" alt=""></button>
+        <button aria-label="Show photo 4: Lab certificate"><img class="is-graphic" src="images/pdp-gallery-4.jpg" alt=""></button>
+        <button aria-label="Show photo 5: Back"><img src="images/pdp-gallery-5.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="buy__rating">
+        <span class="buy__stars" aria-label="5 out of 5 stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></span>
+        <span><b>5.0</b> from 26 reviews</span>
+        <span class="sep" aria-hidden="true"></span>
+        <b>Trusted by 400+ Doctors</b>
+      </div>
+      <p class="buy__lede">Up to 9× better absorbed than regular berberine, with Chromium, ALA, Green Tea Extract and Milk Thistle in one daily capsule.</p>
+      <!-- benefit icons: the designer's own line icons, cut from the product page PDFs.
+           SHOPIFY: build this row as section blocks (type "benefit": image_picker "icon" + text "label", max 3-4)
+           so icons and labels can be swapped in the theme editor; fall back to these PNGs when no icon is picked. -->
+      <ul class="benefits">
+        <li><img src="images/pdp-icon-glucose.png" alt=""><span>Healthy glucose metabolism</span></li>
+        <li><img src="images/pdp-icon-metabolism.png" alt=""><span>Activates AMPK, the metabolic switch</span></li>
+        <li><img src="images/pdp-icon-balance.png" alt=""><span>Supports metabolic balance</span></li>
+      </ul>
+
+      <h2 class="packs-h" id="packs">Select a pack</h2>
+      <!-- size switch (store sells 30 and 60 capsule bottles); drives the pack cards, sticky bar and bundle price -->
+      <div class="sizes" role="radiogroup" aria-label="Bottle size">
+        <label class="size"><input type="radio" name="size" value="30">30 capsules</label>
+        <label class="size"><input type="radio" name="size" value="60" checked>60 capsules</label>
+      </div>
+      <!-- 60-capsule packs (1 capsule a day); data-variant = Shopify variant id -->
+      <div class="packs" role="radiogroup" aria-label="Pack size">
+        <label class="pack"><input type="radio" name="pack" value="1" checked>
+          <span class="pack__name">Pack of<br>1</span><span class="pack__save">Save<br>6%</span>
+          <span class="pack__meta">60 capsules · 2 months</span>
+          <span class="pack__was">₹1,800</span><span class="pack__now">₹1,699</span></label>
+        <label class="pack"><input type="radio" name="pack" value="2">
+          <span class="pack__name">Pack of<br>2</span><span class="pack__save">Save<br>8%</span>
+          <span class="pack__meta">120 capsules · 4 months</span>
+          <span class="pack__was">₹3,600</span><span class="pack__now">₹3,300</span></label>
+        <label class="pack"><input type="radio" name="pack" value="3">
+          <span class="pack__name">Pack of<br>3</span><span class="pack__save">Save<br>9%</span>
+          <span class="pack__meta">180 capsules · 6 months</span>
+          <span class="pack__was">₹5,400</span><span class="pack__now">₹4,899</span></label>
+      </div>
+      <!-- adds the selected pack to the gataca.in cart (Shopify /cart/add?id=) -->
+      <a class="cta" id="addPack" href="https://gataca.in/cart/add?id=57713534173489&amp;quantity=1">Add To Cart</a>
+
+      <h2 class="fbt-h">Frequently Bought Together</h2>
+      <!-- bundle card: products + summary row (running total left, quiet secondary button right) -->
+      <div class="fbt-box">
+      <ul class="fbt" id="fbt">
+          <li data-variant="57713534173489" data-price="1699"><a class="fbt__card" href="https://gataca.in/products/biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><hr><span>₹1,699</span></a>
+            <label aria-label="Include BioSolve Berberine"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+          <li data-variant="56569813008689" data-price="1999"><a class="fbt__card" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><hr><span>₹1,999</span></a>
+            <label aria-label="Include Super Loop"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+          <li data-variant="51217971118385" data-price="899"><a class="fbt__card" href="https://gataca.in/products/tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>Trimethylglycine (TMG)</b><hr><span>₹899</span></a>
+            <label aria-label="Include Trimethylglycine (TMG)"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+        </ul>
+        <div class="fbt-sum">
+          <p class="fbt-sum__price"><small id="fbtCount">3 items</small><b id="fbtPrice">₹4,597</b></p>
+          <!-- Shopify cart permalink: puts every ticked item in one cart -->
+          <a class="fbt-add" id="fbtAdd" href="#"><i class="ph ph-plus"></i><span id="fbtAddLabel">Add bundle</span></a>
+        </div>
+      </div>
+
+      <div class="feed-head">
+        <h2 class="buy-h2">Real Feedback</h2>
+        <div class="arrows"><button class="prev" aria-label="Previous reviews"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More reviews"><i class="ph ph-arrow-right"></i></button></div>
+      </div>
+      <!-- SAMPLE quotes copied from the design PDF - replace with real Judge.me reviews before launch -->
+      <ul class="feed" id="feed">
+        <li><h3>For everyday use</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“I like how convenient Gataca Berberine is for everyday use.”</p><cite>Arjun M.</cite></li>
+        <li><h3>Daily wellness routine.</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“Gataca Berberine is easy to include in my daily wellness routine.”</p><cite>Rahul K.</cite></li>
+        <li><h3>For everyday use</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“I like how convenient Gataca Berberine is for everyday use.”</p><cite>Arjun M.</cite></li>
+        <li><h3>Daily wellness routine.</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“Gataca Berberine is easy to include in my daily wellness routine.”</p><cite>Rahul K.</cite></li>
+      </ul>
+
+      <!-- Description / How to use / Testing / Precautions / FAQ -->
+      <div class="ptabs">
+        <div class="ptabs__bar" role="tablist" aria-label="Product details">
+          <button role="tab" aria-selected="true" aria-controls="pt0" id="ptb0">Description</button>
+          <button role="tab" aria-selected="false" aria-controls="pt1" id="ptb1" tabindex="-1">How to use</button>
+          <button role="tab" aria-selected="false" aria-controls="pt2" id="ptb2" tabindex="-1">Testing</button>
+          <button role="tab" aria-selected="false" aria-controls="pt3" id="ptb3" tabindex="-1">Precautions</button>
+          <button role="tab" aria-selected="false" aria-controls="pt4" id="ptb4" tabindex="-1">FAQ</button>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt0" aria-labelledby="ptb0">
+          <p><b>BioSolve Berberine</b> (from <b>Metaberine®</b>) is a next-generation form of berberine designed for enhanced absorption and efficient delivery, providing up to <b>9×</b> greater bioavailability than conventional <b>berberine.</b></p>
+          <p>It combines <b>BioSOLVE®</b> technology with Chromium, Alpha Lipoic Acid (ALA), Green Tea Extract and Milk Thistle.</p>
+          <ul class="points">
+            <li><i class="ph-light ph-flask"></i>Powered by Metaberine®</li>
+            <li><i class="ph-light ph-lightning"></i>9× greater bioavailability</li>
+            <li><i class="ph-light ph-atom"></i>Chromium Picolinate</li>
+            <li><i class="ph-light ph-shield-check"></i>Alpha Lipoic Acid (ALA)</li>
+            <li><i class="ph-light ph-leaf"></i>Green Tea Extract</li>
+            <li><i class="ph-light ph-plant"></i>Milk Thistle Extract</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt1" aria-labelledby="ptb1" hidden>
+          <p><b>Take one capsule daily before food.</b></p>
+          <ul>
+            <li>Morning or mid-day</li>
+            <li>1 serving, or as recommended by your doctor</li>
+            <li>15–30 minutes before a meal, for better absorption</li>
+            <li>Take for 3 months for better results</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt2" aria-labelledby="ptb2" hidden>
+          <p>Each of our Berberine batches is tested for microbes and heavy metals by a reputed third-party NABL-certified lab, so you get only the highest quality supplements.</p>
+          <p>Berberine is a plant extract with an optimal purity of ~97%. Our test results show the purity of berberine in Metaberine®.</p>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt3" aria-labelledby="ptb3" hidden>
+          <ul>
+            <li>If you have any underlying health conditions, please consult your doctor before use.</li>
+            <li>Do not use this product if you are pregnant or breastfeeding.</li>
+            <li>If you are taking any medication, please ask your doctor before use.</li>
+            <li>If you are taking any medication for diabetes, please consult your doctor.</li>
+            <li>Results may vary based on the individual.</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt4" aria-labelledby="ptb4" hidden>
+          <p><b>How is BioSolve Berberine different from regular berberine?</b><br>It uses proprietary bioactive technology to improve absorption, delivering 9× higher bioavailability and faster plasma concentration than standard berberine extracts.</p>
+          <p><b>Is 200 mg an effective dose?</b><br>Because of the enhanced bioavailability, 200 mg delivers effective plasma exposure, allowing meaningful metabolic support at a lower daily dose.</p>
+          <p><a href="#faq">See all questions</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CREATOR VIDEOS (thumbnails from the design PDF) ================= -->
+  <section class="pdp-sec" aria-label="Customer videos">
+    <ul class="reels">
+      <li><img src="images/pdp-video-1.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-2.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-3.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-1.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-3.jpg" alt="Customer video" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <!-- ================= PRECISION BANNER ================= -->
+  <section class="pdp-sec">
+    <div class="banner-bb">
+      <div class="banner-bb__copy">
+        <p class="banner-bb__kicker"><span>Precision.</span> <span>Potency.</span> <span>Performance.</span></p>
+        <h2><span>Berberine</span> <span>Biosolved.</span></h2>
+        <p class="banner-bb__blend">5-in-1 Synergistic Blend</p>
+        <!-- 4 outlined circles exactly as in the PDF (empty there). SHOPIFY: make each circle a block with an optional
+             image_picker (ingredient icon) so they can be filled from the theme editor. -->
+        <ul class="ingredients" aria-hidden="true"><li></li><li></li><li></li><li></li><li class="m-only"></li></ul>
+      </div>
+      <img src="images/pdp-banner-bottle.jpg" alt="BioSolve Berberine bottle with capsules" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ================= MUST READ ================= -->
+  <section class="pdp-sec must">
+    <h2>Must read before you take <b>BioSolve Berberine</b></h2>
+    <div class="must__wrap">
+      <div class="must__fig"><img src="images/pdp-ampk.jpg" alt="How AMPK activation affects protein synthesis, autophagy and fatty acid metabolism" loading="lazy"></div>
+      <div class="must__text">
+        <div class="mtabs" role="tablist" aria-label="Must read">
+          <button role="tab" aria-selected="true" aria-controls="mp0" id="mtb0">Why</button>
+          <button role="tab" aria-selected="false" aria-controls="mp1" id="mtb1" tabindex="-1">What</button>
+          <button role="tab" aria-selected="false" aria-controls="mp2" id="mtb2" tabindex="-1">Who</button>
+          <button role="tab" aria-selected="false" aria-controls="mp3" id="mtb3" tabindex="-1">When</button>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp0" aria-labelledby="mtb0">
+          <p>One of the primary mechanisms behind berberine’s metabolic benefits is its ability to activate AMPK (AMP-activated protein kinase), often referred to as the body’s metabolic master switch.</p>
+          <p>AMPK plays a critical role in regulating how the body produces and uses energy. When activated, it influences pathways involved in energy metabolism, glucose metabolism and lipid metabolism, supporting overall metabolic function.</p>
+          <p>However, traditional berberine has relatively low bioavailability, meaning only a limited amount is absorbed efficiently.</p>
+          <p>BioSolve Berberine is formulated with advanced bioactive technology to significantly enhance absorption, resulting in greater plasma availability and more effective metabolic engagement.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp1" aria-labelledby="mtb1" hidden>
+          <p>Berberine is a naturally occurring bioactive compound found in plants such as Berberis aristata. It has been widely studied for its role in supporting metabolic function and cellular energy regulation.</p>
+          <p>Research shows that berberine interacts with several key metabolic pathways involved in energy metabolism, glucose metabolism and lipid balance, making it one of the most researched plant compounds for metabolic support.</p>
+          <p>BioSolve Berberine is an advanced formulation of berberine designed to improve absorption and effectiveness through enhanced bioactive delivery technology.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp2" aria-labelledby="mtb2" hidden>
+          <p><b>Adults:</b> take 1 capsule per day for metabolic support, or as recommended by your healthcare professional.</p>
+          <p>If you have an underlying health condition, are on medication (including for diabetes), or are pregnant or breastfeeding, talk to your doctor first.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp3" aria-labelledby="mtb3" hidden>
+          <p>Take it 15–30 minutes before a meal, for enhanced absorption.</p>
+          <p>Morning or midday works best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GATACA VS OTHER BRANDS ================= -->
+  <section class="pdp-sec vs">
+    <h2><b>Gataca</b> vs Other Brands</h2>
+    <div class="vs__card">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col" class="us"><small>GATACA</small><span>BioSolve®</span></th><th scope="col" class="them">Standard<br>Berberine</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-stack"></i>Absorption Technology</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Enhanced delivery with BioSOLVE® technology</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Conventional delivery</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-drop"></i>Bioavailability</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Higher bioavailability</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Only 1–3%<br>Naturally low absorption</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-pill"></i>Berberine Dose</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>200 mg/day</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Typically higher doses</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-smiley"></i>Stomach Comfort</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Designed for lower-dose use</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Digestive discomfort may occur at higher doses</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-leaf"></i>Additional Actives</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Chromium + ALA + Green Tea Extract + Milk Thistle</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Often single-ingredient</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ (home page component; questions + answers from the gataca.in Berberine page) ================= -->
+  <section class="faq" id="faq">
+    <div class="sec-head"><h2><b>Frequently</b> asked <br>questions <b>(FAQ’s)</b></h2></div>
+    <div class="faq-list">
+      <div class="faq-col">
+        <details class="faq-item"><summary>How is BioSolve Berberine different from regular berberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>BioSolve Berberine uses proprietary bioactive technology to improve absorption, delivering 9× higher bioavailability and faster plasma concentration compared to standard berberine extracts.</p></details>
+        <details class="faq-item"><summary>How quickly does BioSolve Berberine start working?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Clinical data shows higher plasma levels within 30 minutes, allowing quicker metabolic engagement compared to conventional berberine formulations.</p></details>
+        <details class="faq-item"><summary>Does BioSolve Berberine help metabolic health?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>BioSolve Berberine supports metabolic efficiency by acting on the AMPK pathway.</p></details>
+        <details class="faq-item"><summary>Why do you call it BioSolve Berberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It was formulated as an enriched ingredient under the brand name Metaberine®, manufactured using proprietary BioSOLVE® technology.</p></details>
+        <details class="faq-item"><summary>What are the other actives in this product?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It works synergistically with Chromium to promote healthy glucose metabolism and improved insulin sensitivity. Alpha Lipoic Acid (ALA) supports cellular energy production while providing strong antioxidant protection. Green Tea Extract helps boost metabolic activity, and Milk Thistle aids liver function—together forming a well-rounded formula designed to support glucose control and overall metabolic health.</p></details>
+        <details class="faq-item"><summary>Is 200 mg an effective dose?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Due to enhanced bioavailability, 200 mg delivers effective plasma exposure, allowing meaningful metabolic support at a lower daily dose.</p></details>
+        <details class="faq-item"><summary>Can BioSolve Berberine replace prescription medication?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>No. BioSolve Berberine is a nutraceutical supplement designed to complement, not replace, prescribed treatments or medical advice.</p></details>
+        <details class="faq-item"><summary>Is BioSolve Berberine suitable for long-term use?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It may be used long term under professional guidance, particularly when supporting ongoing metabolic or hormonal health goals.</p></details>
+        <details class="faq-item"><summary>Are there any side effects?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Most individuals tolerate it well at recommended doses. Mild digestive discomfort may occur in some people, particularly during initial use.</p></details>
+        <details class="faq-item"><summary>Can I take BioSolve Berberine with other supplements?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Please consult your healthcare provider before combining products.</p></details>
+        <details class="faq-item"><summary>What is Metaberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Metaberine® is an advanced form of berberine developed with BioSOLVE® technology, designed for higher absorption and bioavailability. It contains 30% berberine.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STICKY ADD TO CART =================
+       Same features as the live gataca.in sticky bar: rotating notice strip, product + option, sale/regular price,
+       option dropdown (all 6 size x pack options), quantity stepper, Add To Cart. Stays in sync with the pack picker.
+       Slides up once the main Add To Cart scrolls off screen; hides while the footer is on screen. -->
+  <div class="sticky-atc" id="stickyAtc" aria-hidden="true">
+    <div class="sticky-atc__notice">
+      <span class="is-active"><i class="ph ph-truck"></i>Free shipping on orders above ₹1500</span>
+      <span><i class="ph ph-arrow-counter-clockwise"></i>30-day returns</span>
+    </div>
+    <div class="sticky-atc__row">
+      <img class="sticky-atc__img" src="images/product-bisolve-berberine.jpg" alt="">
+      <div class="sticky-atc__info">
+        <b class="sticky-atc__name">BioSolve Berberine</b>
+        <span class="sticky-atc__price"><b id="sNow">₹1,699</b><s id="sWas">₹1,800</s><em id="sSave">6% off</em></span>
+      </div>
+      <label class="sticky-atc__select"><span class="sr">Size and pack</span>
+        <select id="sVariant">
+            <option value="54028117803313">30 capsules / Pack of 1</option>
+            <option value="54028117836081">30 capsules / Pack of 2</option>
+            <option value="54028117868849">30 capsules / Pack of 3</option>
+            <option value="57713534173489">60 capsules / Pack of 1</option>
+            <option value="57713534206257">60 capsules / Pack of 2</option>
+            <option value="57713534239025">60 capsules / Pack of 3</option>
+        </select><i class="ph ph-caret-down" aria-hidden="true"></i></label>
+      <div class="qty" role="group" aria-label="Quantity">
+        <button type="button" data-q="-1" aria-label="Decrease quantity"><i class="ph ph-minus"></i></button>
+        <output id="sQty" aria-live="polite">1</output>
+        <button type="button" data-q="1" aria-label="Increase quantity"><i class="ph ph-plus"></i></button>
+      </div>
+      <a class="sticky-atc__btn" id="stickyAdd" href="https://gataca.in/cart/add?id=57713534173489&amp;quantity=1">Add To Cart</a>
+    </div>
+  </div>
+
+  </div><!-- /.pdp -->
+
+  <!-- ================= FOOTER (copy and links from the gataca.in footer) ================= -->
+  <!-- Look per Product page mobile.pdf: beige card; subscribe, then a "Quick links +" row that opens,
+       then Refund + Shipping rows; FDA note and © line at the bottom. Desktop: subscribe left, links right. -->
+  <footer class="site-foot">
+    <div class="foot-main">
+      <div class="foot-sub">
+        <h3>Subscribe to our emails</h3>
+        <p>Be the first to know about new collections and exclusive offers.</p>
+        <!-- design only: the form does not send anywhere yet -->
+        <form class="foot-form" id="footSub" novalidate>
+          <label class="sr" for="footEmail">Email</label>
+          <input id="footEmail" type="email" placeholder="Email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><i class="ph ph-arrow-right"></i></button>
+        </form>
+        <p class="foot-ok" id="footOk" hidden>Thanks, you're on the list.</p>
+        <p class="foot-terms">By subscribing, you agree to the <a href="https://gataca.in/policies/terms-of-service">Terms of Use</a> &amp; <a href="https://gataca.in/policies/privacy-policy">Privacy Policy.</a></p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <details class="foot-quick" id="footQuick">
+          <summary>Quick links <i class="ph-light ph-plus"></i></summary>
+          <ul>
+            <li><a href="https://gataca.in/blogs/news">Blogs</a></li>
+            <li><a href="https://gataca.in/pages/contact">Contact</a></li>
+            <li><a href="https://gataca.in/pages/certifications">Certifications</a></li>
+            <li><a href="https://gataca.in/policies/privacy-policy">Privacy Policy</a></li>
+            <li><a href="https://gataca.in/policies/terms-of-service">Terms of Service</a></li>
+            <li><a href="https://gataca.goaffpro.com">Affiliates</a></li>
+          </ul>
+        </details>
+        <a class="foot-row" href="https://gataca.in/policies/refund-policy">Refund &amp; Subscription Policy</a>
+        <a class="foot-row" href="https://gataca.in/policies/shipping-policy">Shipping Policy</a>
+      </nav>
+    </div>
+    <p class="foot-disc">These statements haven’t been evaluated by the FDA. Everyone’s body is different—your benefits may vary depending on your age, lifestyle, genetics, and health.</p>
+    <p class="foot-copy">© 2026 GATACA - Live Longer Through Peak Performance.</p>
+  </footer>
+  <script>
+  /* footer subscribe: design-only confirmation */
+  document.getElementById('footSub').addEventListener('submit', function(e){
+    e.preventDefault();
+    var i = document.getElementById('footEmail');
+    if (!i.checkValidity()) { i.focus(); i.reportValidity(); return; }
+    this.hidden = true; document.getElementById('footOk').hidden = false;
+  });
+  </script>
+</main>
+
+<!-- ================= MENU DRAWER (opens from the hamburger) =================
+     Built from the home page's own pieces. Links point at the live gataca.in pages. -->
+<div class="drawer-overlay" data-close-menu></div>
+<aside class="drawer" id="menuDrawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer__banner">
+    <img src="images/hero-banner.jpg" alt="Gataca">
+    <button class="drawer__close" data-close-menu aria-label="Close menu"><i class="ph ph-x"></i></button>
+  </div>
+
+  <div class="drawer__body">
+    <section class="drawer__sec" aria-label="Shop by goal">
+      <div class="drawer__head"><h2><b>Explore</b> by goal</h2><div class="drawer__arrows"><button class="prev" aria-label="Previous goals"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More goals"><i class="ph ph-arrow-right"></i></button></div></div>
+      <!-- 2 x 2 grid that pages sideways: cards fill top-then-bottom per column, so the source order is
+           column by column (Healthy / Energy, Metabolism / Strength, Sleep / Heart) -->
+      <div class="drawer__goals">
+        <a class="drawer__goal" href="https://gataca.in/collections/longevity"><img src="images/goal-healthy-aging.jpg" alt=""><span>Healthy Aging</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/congnition"><img src="images/goal-energy-focus.jpg" alt=""><span>Energy &amp; Focus</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/metabolism"><img src="images/goal-metabolism.jpg" alt=""><span>Metabolism &amp; Weight</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/athletic-performance"><img src="images/goal-strength-performance.jpg" alt=""><span>Strength &amp; Performance</span></a>
+        <!-- no store collection for these two: Sleep -> Magnesium Bisglycinate ("Better Sleep, More Recovery"), Heart -> Trans-Resveratrol ("Better Heart") -->
+        <a class="drawer__goal" href="pdp.html?p=magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/goal-sleep-recovery.jpg" alt=""><span>Sleep &amp; Recovery</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/trans-resveratrol"><img src="images/goal-heart-health.jpg" alt=""><span>Heart Health</span></a>
+      </div>
+    </section>
+
+    <section class="drawer__sec" aria-label="Supplements">
+      <div class="drawer__head"><h2><b>Supplements</b></h2><div class="drawer__arrows"><button class="prev" aria-label="Previous supplements"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More supplements"><i class="ph ph-arrow-right"></i></button></div></div>
+      <div class="drawer__products">
+        <a class="drawer__product" href="pdp.html?p=biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="pdp.html?p=tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>TMG</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="pdp.html?p=super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><small>From ₹1999</small></a>
+        <a class="drawer__product" href="pdp.html?p=iron-bisglycinate-not-all-iron-supplements-are-created-equal"><img src="images/product-iron-bisglycinate.jpg" alt=""><b>Iron Bisglycinate</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="pdp.html?p=liposomal-vitamin-c"><img src="images/product-liposomal-vitamin-c.jpg" alt=""><b>Liposomal Vitamin C</b><small>From ₹599</small></a>
+        <a class="drawer__product" href="pdp.html?p=trans-resveratrol"><img src="images/product-trans-resveratrol.jpg" alt=""><b>Liposomal Trans-Resveratrol</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="pdp.html?p=magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/product-magnesium-bisglycinate.jpg" alt=""><b>Magnesium Bisglycinate</b><small>From ₹1099</small></a>
+        <a class="drawer__product drawer__product--all" href="https://gataca.in/collections/all"><i class="ph ph-arrow-right"></i><b>Shop all</b></a>
+      </div>
+    </section>
+
+    <nav class="drawer__sec" aria-label="More">
+      <ul class="drawer__links">
+        <li><a href="https://gataca.in/pages/about-us">Our story <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/blogs/news">Blogs <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/pages/certifications">Certifications <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/pages/contact">Contact <i class="ph ph-arrow-right"></i></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="drawer__foot">
+    <button class="drawer__region"><span class="flag"></span> India (INR &#8377;) <i class="ph ph-caret-down"></i></button>
+    <a class="drawer__account" href="https://gataca.in/account"><i class="ph ph-user"></i> Account</a>
+  </div>
+</aside>
+
+<script>
+/* Mobile header: fold the tortoise banner into the glass bar as the page scrolls.
+   The header's height eases toward its target each frame (a slow follow, not a 1:1 snap);
+   with reduced motion it just tracks the scroll. */
+(function(){
+  var spacer = document.querySelector('.hdr-mobile'), shell = document.querySelector('.hdr-mobile__shell');
+  if (!spacer || !shell) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
+      MIN = 52, full = 0, h = -1, target = 0, running = false;
+  function measure(){ full = spacer.offsetHeight; shell.style.setProperty('--full', full + 'px'); }
+  function apply(){
+    var p = full > MIN ? (full - h) / (full - MIN) : 1;
+    shell.style.setProperty('--h', h.toFixed(2) + 'px');
+    shell.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+  }
+  function frame(){
+    var d = target - h;
+    if (calm || Math.abs(d) < 0.3){ h = target; apply(); running = false; return; }
+    h += d * 0.12;                          // ease: closes 12% of the gap per frame
+    apply(); requestAnimationFrame(frame);
+  }
+  function onScroll(){
+    if (!full) return;                      // hidden (desktop)
+    target = Math.max(MIN, full - scrollY);
+    if (h < 0){ h = target; apply(); return; }
+    if (!running){ running = true; requestAnimationFrame(frame); }
+  }
+  function reset(){ measure(); h = -1; onScroll(); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', reset);
+  reset();
+})();
+
+/* Menu drawer: open/close + sliding submenus (Shop, More, Trans-Resveratrol) */
+(function(){
+  /* both headers (mobile + desktop) have a menu button pointing at the drawer */
+  var body = document.body, drawer = document.getElementById('menuDrawer'), stack = [], lastOpener = null,
+      openers = document.querySelectorAll('[aria-controls="menuDrawer"]');
+  function panel(n){ return drawer.querySelector('[data-panel="' + n + '"]'); }
+  function resetPanels(){ stack = []; drawer.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('is-open', 'is-behind'); }); }
+  function openMenu(e){ lastOpener = e && e.currentTarget; resetPanels();
+    var sc = drawer.querySelector('.drawer__body'); if (sc) sc.scrollTop = 0;    // always open at the top
+    body.classList.add('menu-open'); drawer.setAttribute('aria-hidden', 'false');
+    openers.forEach(function(o){ o.setAttribute('aria-expanded', 'true'); }); drawer.querySelector('.drawer__close').focus(); }
+  function closeMenu(){ body.classList.remove('menu-open'); drawer.setAttribute('aria-hidden', 'true');
+    openers.forEach(function(o){ o.setAttribute('aria-expanded', 'false'); }); if (lastOpener) lastOpener.focus(); }
+  openers.forEach(function(o){ o.addEventListener('click', openMenu); });
+  /* menu rows ("Explore by goal", "Supplements"): ← → scroll the cards; an arrow fades when there's nothing more that way */
+  drawer.querySelectorAll('.drawer__sec').forEach(function(sec){
+    var row = sec.querySelector('.drawer__goals, .drawer__products'), prev = sec.querySelector('.drawer__arrows .prev'), next = sec.querySelector('.drawer__arrows .next');
+    if (!row || !prev || !next) return;
+    // goals page a full 2-column screen at a time; supplements move ~3/4 of the row
+    function step(){ if (row.classList.contains('drawer__goals')) { var c = row.querySelector('.drawer__goal'); return (c.offsetWidth + 10) * 2; } return row.clientWidth * 0.75; }
+    function update(){ var max = row.scrollWidth - row.clientWidth; prev.disabled = row.scrollLeft <= 4; next.disabled = row.scrollLeft >= max - 4; }
+    prev.addEventListener('click', function(){ row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function(){ row.scrollBy({ left: step(), behavior: 'smooth' }); });
+    row.addEventListener('scroll', update, { passive: true });
+    openers.forEach(function(o){ o.addEventListener('click', function(){ row.scrollLeft = 0; requestAnimationFrame(update); }); });
+    addEventListener('resize', update);
+  });
+  document.querySelectorAll('[data-close-menu]').forEach(function(el){ el.addEventListener('click', closeMenu); });
+  drawer.addEventListener('click', function(e){
+    var o = e.target.closest('[data-open-panel]'), b = e.target.closest('[data-back]');
+    if (o) {
+      var cur = stack.length ? panel(stack[stack.length - 1]) : panel('main');
+      cur.classList.add('is-behind');
+      panel(o.dataset.openPanel).classList.add('is-open');
+      stack.push(o.dataset.openPanel);
+    }
+    if (b && stack.length) {
+      panel(stack.pop()).classList.remove('is-open');
+      (stack.length ? panel(stack[stack.length - 1]) : panel('main')).classList.remove('is-behind');
+    }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && body.classList.contains('menu-open')) closeMenu(); });
+})();
+</script>
+
+<script src="products-data.js"></script>
+<script>
+/* ===== Product page: renders any product from products-data.js (pdp.html?p=<handle>) =====
+   BioSolve Berberine keeps its hand-designed copy (PDF icons, AMPK diagram, banner, creator videos);
+   every other product fills the same layout from its gataca.in data. Sections with no data are hidden. */
+(function(){
+  var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN'); };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var pdpUrl = function(h){ return 'pdp.html?p=' + encodeURIComponent(h); };
+
+  var DATA = window.GATACA_PRODUCTS || {};
+  var HANDLE = new URLSearchParams(location.search).get('p') || 'biosolve-berberine';
+  var P = DATA[HANDLE] || DATA['biosolve-berberine'];
+  var IS_BB = !P || P.handle === 'biosolve-berberine';
+  if (P && !IS_BB) renderProduct(P);
+
+  /* ---------- fill the page from a product's data (everything except Berberine) ---------- */
+  function hideSection(el){ var s = el && (el.closest('section') || el); if (s) s.hidden = true; }
+  function firstText(html, max){
+    var d = document.createElement('div'); d.innerHTML = (html || '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|li)>/gi, ' ');
+    var t = (d.textContent || '').replace(/\s+/g, ' ').trim();
+    var m = t.match(/^(.{40,}?[.!?])\s/); t = m && m[1].length <= max ? m[1] : (t.length > max ? t.slice(0, max).replace(/\s\S*$/, '') + '…' : t);
+    return t;
+  }
+  function img(src, w){ return src ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=' + w : ''; }
+
+  function renderProduct(P){
+    document.title = P.name + ' – Gataca';
+    var md = $('meta[name="description"]'); if (md) md.content = P.name + (P.subtitle ? ': ' + P.subtitle : '');
+
+    /* breadcrumb: Home • Shop • <product> */
+    var crumbs = $$('.crumbs li'); if (crumbs[2]) crumbs[2].remove();
+    $('.crumbs [aria-current]').textContent = P.name;
+
+    /* gallery (max 8 photos); first is the product shot, the rest are shown whole */
+    var imgs = P.images.slice(0, 8);
+    $('#galTrack').innerHTML = imgs.map(function(s, i){
+      return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
+    }).join('');
+    $('#galThumbs').innerHTML = imgs.map(function(s, i){
+      return '<button aria-label="Show photo ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt=""></button>';
+    }).join('');
+
+    $('.buy__head h1').textContent = P.name;
+    var sub = $('.buy__head .buy__sub'); if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+
+    /* rating + trust line */
+    var rt = $('.buy__rating');
+    var stars = P.rating ? Math.round(P.rating.avg) : 0;
+    rt.innerHTML = (P.rating
+        ? '<span class="buy__stars" aria-label="' + P.rating.avg + ' out of 5 stars">' + new Array(6).join('x').split('').map(function(_, i){ return '<i class="ph-' + (i < stars ? 'fill' : 'light') + ' ph-star"></i>'; }).join('') + '</span><span><b>' + P.rating.avg.toFixed(P.rating.avg % 1 ? 2 : 1).replace(/0$/, '') + '</b> from ' + P.rating.count + ' review' + (P.rating.count === 1 ? '' : 's') + '</span>'
+        : '<span class="buy__new">New</span>')
+      + (P.trust ? '<span class="sep" aria-hidden="true"></span><b>' + esc(P.trust) + '</b>' : '');
+
+    var desc = (P.tabs[0] || {}).html || '';
+    $('.buy__lede').textContent = firstText(desc, 190) || P.subtitle || '';
+
+    /* key benefits from the product page (up to 3); icons are editable per product once in Shopify */
+    var ben = P.benefits.slice(0, 3);
+    if (ben.length) $('.benefits').innerHTML = ben.map(function(b){ return '<li><i class="ph-light ph-seal-check"></i><span>' + esc(b) + '</span></li>'; }).join('');
+    else $('.benefits').remove();
+
+    /* customer quotes are Berberine samples from the PDF -> not shown for other products */
+    $('.feed-head').hidden = true; $('#feed').hidden = true;
+
+    /* description tabs: the product's own tabs + FAQ */
+    var bar = $('.ptabs__bar'), wrap = $('.ptabs');
+    $$('.ptabs__panel').forEach(function(p){ p.remove(); });
+    var tabs = P.tabs.slice();
+    if (P.faqs.length) tabs.push({ label: 'FAQ', html: P.faqs.slice(0, 2).map(function(f){ return '<p><b>' + esc(f.q) + '</b><br>' + f.a.replace(/<\/?p>/g, ' ') + '</p>'; }).join('') + '<p><a href="#faq">See all questions</a></p>', points: [], icons: [] });
+    bar.innerHTML = tabs.map(function(t, i){
+      return '<button role="tab" aria-selected="' + !i + '" aria-controls="pt' + i + '" id="ptb' + i + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(t.label) + '</button>';
+    }).join('');
+    tabs.forEach(function(t, i){
+      var p = document.createElement('div');
+      p.className = 'ptabs__panel'; p.id = 'pt' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'ptb' + i); p.hidden = i > 0;
+      p.innerHTML = (t.html || '')
+        + (t.points.length ? '<ul class="points">' + t.points.map(function(x){ return '<li><i class="ph-light ph-check-circle"></i>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+        + (t.icons.length ? '<ul class="use-icons">' + t.icons.map(function(x){ return '<li><img src="' + esc(img(x.img, 200)) + '" alt=""><span>' + esc(x.label) + '</span></li>'; }).join('') + '</ul>' : '');
+      wrap.appendChild(p);
+    });
+    if (!tabs.length) wrap.hidden = true;
+
+    /* Berberine-only creative: creator videos + "Biosolved" banner */
+    hideSection($('.reels')); hideSection($('.banner-bb'));
+
+    /* must read (heading + Why/What/Who/When, one image per tab) */
+    var must = $('.must');
+    if (P.must && P.must.tabs.length) {
+      var head = P.must.heading, k = head.search(/take /i);
+      $('h2', must).innerHTML = k > -1 ? esc(head.slice(0, k + 5)) + '<b>' + esc(head.slice(k + 5)) + '</b>' : esc(head);
+      var fig = $('.must__fig img', must);
+      fig.src = img(P.must.tabs[0].img, 900); fig.alt = ''; fig.removeAttribute('loading');
+      var mt = $('.mtabs', must);
+      $$('.mpanel', must).forEach(function(p){ p.remove(); });
+      mt.innerHTML = P.must.tabs.map(function(t, i){
+        return '<button role="tab" aria-selected="' + !i + '" aria-controls="mp' + i + '" id="mtb' + i + '"' + (i ? ' tabindex="-1"' : '') + ' data-img="' + esc(img(t.img, 900)) + '">' + esc(t.label) + '</button>';
+      }).join('');
+      var host = $('.must__text', must);
+      P.must.tabs.forEach(function(t, i){
+        var d = document.createElement('div'); d.className = 'mpanel'; d.id = 'mp' + i; d.setAttribute('role', 'tabpanel'); d.setAttribute('aria-labelledby', 'mtb' + i); d.hidden = i > 0;
+        d.innerHTML = t.html; host.appendChild(d);
+      });
+    } else hideSection(must);
+
+    /* comparison table */
+    var vs = $('.vs');
+    if (P.compare && P.compare.rows.length) {
+      var h = P.compare.head, mark = function(s){ return String(s).replace(/^[\s✓✔✗✘×]+/u, ''); };   // store cells start with ✓ / ×
+      var us = h[1] || 'GATACA', g = us.match(/^gataca\s*/i);
+      $('thead', vs).innerHTML = '<tr><th scope="col">' + esc(h[0] || 'Feature') + '</th><th scope="col" class="us">' + (g ? '<small>GATACA</small><span>' + esc(us.slice(g[0].length)) + '</span>' : '<span>' + esc(us) + '</span>') + '</th><th scope="col" class="them">' + esc(h[2] || 'Others') + '</th></tr>';
+      $('tbody', vs).innerHTML = P.compare.rows.map(function(r){
+        return '<tr><th scope="row"><span class="feat">' + esc(r[0]) + '</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>' + esc(mark(r[1])) + '</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>' + esc(mark(r[2])) + '</span></td></tr>';
+      }).join('');
+    } else hideSection(vs);
+
+    /* FAQ: first 10, then "Show all" */
+    var col = $('#faq .faq-col');
+    if (P.faqs.length) {
+      col.innerHTML = P.faqs.map(function(f, i){
+        return '<details class="faq-item"' + (i >= 10 ? ' hidden data-more' : '') + '><summary>' + esc(f.q) + '<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary>' + f.a.replace(/^<p>/, '<p>') + '</details>';
+      }).join('');
+      $$('.faq-item > :not(summary)', col).forEach(function(n){ if (n.tagName !== 'P') { var p = document.createElement('div'); p.className = 'faq-a'; n.replaceWith(p); p.appendChild(n); } });
+      if (P.faqs.length > 10) {
+        var more = document.createElement('button'); more.className = 'faq-more'; more.type = 'button';
+        more.textContent = 'Show all ' + P.faqs.length + ' questions';
+        more.addEventListener('click', function(){ $$('[data-more]', col).forEach(function(d){ d.hidden = false; }); more.remove(); });
+        col.after(more);
+      }
+    } else hideSection($('#faq'));
+
+    /* sticky bar product */
+    $('.sticky-atc__name').textContent = P.name;
+    $('.sticky-atc__img').src = P.card_img;
+  }
+
+  /* ---------- gallery: thumbnails follow the swipe; tapping a thumbnail shows that photo ---------- */
+  var track = $('#galTrack'), thumbs = $$('#galThumbs button');
+  if (track) {
+    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){ track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+    track.addEventListener('scroll', function(){
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    }, { passive: true });
+  }
+
+  /* ---------- options: built from the product's real variants (size x pack / pack only / single) ---------- */
+  var opts = P ? P.options : [], vars = P ? P.variants : [];
+  var si = opts.findIndex(function(o){ return /size/i.test(o); }),
+      pi = opts.findIndex(function(o){ return /pack|purchase/i.test(o); });
+  var packNo = function(v){ var m = pi > -1 && String(v.options[pi]).match(/(\d+)/); return m ? +m[1] : 1; };
+  var V = {}, SIZES = [];
+  vars.forEach(function(v){
+    var s = si > -1 ? v.options[si] : '';
+    if (!V[s]) { V[s] = []; SIZES.push(s); }
+    V[s].push(v);
+  });
+  SIZES.forEach(function(s){ V[s].sort(function(a, b){ return packNo(a) - packNo(b); }); });
+  var BB_META = {   // Berberine's capsule/month copy from the design
+    '30 capsules': ['30 capsules · 1 month', '60 capsules · 2 months', '90 capsules · 3 months'],
+    '60 capsules': ['60 capsules · 2 months', '120 capsules · 4 months', '180 capsules · 6 months'] };
+  var meta = function(size, v, i){
+    if (IS_BB && BB_META[size]) return BB_META[size][i];
+    var n = packNo(v);
+    return size ? (n > 1 ? n + ' × ' : '') + size : n + (n === 1 ? ' bottle' : ' bottles');
+  };
+  var save = function(v){ return v.was ? Math.round((v.was - v.price) / v.was * 100) : 0; };
+  var cartUrl = function(id, q){ return 'https://gataca.in/cart/add?id=' + id + '&quantity=' + q; };
+  var state = { size: (IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0], pack: 1, qty: 1 };
+  var cur = function(){ return V[state.size][Math.min(state.pack, V[state.size].length) - 1]; };
+
+  var addPack = $('#addPack'), fbtList = $$('#fbt li'), fbtFirst = fbtList[0],
+      packCards = $$('.pack'), sVariant = $('#sVariant'), sNow = $('#sNow'), sWas = $('#sWas'),
+      sSave = $('#sSave'), sQty = $('#sQty'), sAdd = $('#stickyAdd');
+
+  /* size switch: only when the product has more than one size */
+  var sizes = $('.sizes');
+  if (SIZES.length > 1) sizes.innerHTML = SIZES.map(function(s){ return '<label class="size"><input type="radio" name="size" value="' + esc(s) + '">' + esc(s) + '</label>'; }).join('');
+  else sizes.remove();
+  /* sticky dropdown: every option */
+  sVariant.innerHTML = vars.map(function(v){ return '<option value="' + v.id + '">' + esc(/default title/i.test(v.title) ? P.name : v.title) + '</option>'; }).join('');
+  if (vars.length < 2) sVariant.closest('.sticky-atc__select').hidden = true;
+
+  var SOLD = P && P.sold_out;
+  function render(){
+    var list = V[state.size], v = cur();
+    packCards.forEach(function(card, i){
+      var o = list[i]; card.hidden = !o; if (!o) return;
+      card.querySelector('input').checked = (i + 1 === state.pack);
+      card.querySelector('.pack__name').innerHTML = 'Pack of<br>' + packNo(o);
+      var sv = card.querySelector('.pack__save'), s = save(o);
+      sv.hidden = !s; sv.innerHTML = 'Save<br>' + s + '%';
+      card.querySelector('.pack__meta').textContent = meta(state.size, o, i);
+      var was = card.querySelector('.pack__was'); was.hidden = !o.was; was.textContent = o.was ? inr(o.was) : '';
+      card.querySelector('.pack__now').textContent = inr(o.price);
+    });
+    $('.packs').style.gridTemplateColumns = 'repeat(' + Math.max(list.length, 1) + ',1fr)';
+    if (list.length < 2 && !IS_BB) { $('.packs-h').textContent = 'Price'; }
+    $$('.size input').forEach(function(r){ r.checked = r.value === state.size; });
+    sVariant.value = v.id; sNow.textContent = inr(v.price);
+    sWas.hidden = !v.was; sWas.textContent = v.was ? inr(v.was) : '';
+    sSave.hidden = !save(v); sSave.textContent = save(v) + '% off';
+    sQty.textContent = state.qty;
+    $('.qty [data-q="-1"]').disabled = state.qty <= 1;
+    $('.qty [data-q="1"]').disabled = state.qty >= 10;
+    if (SOLD) {   // sold out on gataca.in: no add to cart, link to the store page instead
+      [addPack, sAdd].forEach(function(a){ a.textContent = 'Sold out'; a.href = P.url; a.classList.add('is-soldout'); a.setAttribute('aria-disabled', 'true'); });
+      $('.qty').hidden = true;
+    } else {
+      addPack.href = cartUrl(v.id, 1); sAdd.href = cartUrl(v.id, state.qty);
+    }
+    fbtFirst.dataset.variant = v.id; fbtFirst.dataset.price = v.price;      // bundle uses the chosen option of this product
+    fbtFirst.querySelector('.fbt__card span').textContent = inr(v.price);
+    updateFbt();
+  }
+  packCards.forEach(function(c){ c.querySelector('input').addEventListener('change', function(){ state.pack = packCards.indexOf(c) + 1; render(); }); });
+  $$('.size input').forEach(function(r){ r.addEventListener('change', function(){ state.size = r.value; state.pack = Math.min(state.pack, V[state.size].length); render(); }); });
+  sVariant.addEventListener('change', function(){
+    SIZES.forEach(function(sz){ V[sz].forEach(function(o, i){ if (o.id === sVariant.value){ state.size = sz; state.pack = i + 1; } }); });
+    render();
+  });
+  $$('.qty button').forEach(function(btn){
+    btn.addEventListener('click', function(){ state.qty = Math.min(10, Math.max(1, state.qty + (+btn.dataset.q))); render(); });
+  });
+  [addPack, sAdd].forEach(function(a){ a.addEventListener('click', function(e){ if (a.getAttribute('aria-disabled') === 'true' && a.href.indexOf('/cart/') > -1) e.preventDefault(); }); });
+
+  /* ---------- frequently bought together: this product + two in-stock picks; links open their own product page ---------- */
+  var PICKS = ['biosolve-berberine', 'super-loop-5-in-1-advanced-antioxidant-support', 'tmg-trimethylglycine', 'liposomal-vitamin-c', 'trans-resveratrol'];
+  var others = PICKS.filter(function(h){ return h !== (P && P.handle) && DATA[h] && !DATA[h].sold_out; }).slice(0, 2);
+  [P && P.handle].concat(others).forEach(function(h, i){
+    var d = DATA[h], li = fbtList[i]; if (!d || !li) return;
+    var v0 = d.variants[0];
+    if (i) { li.dataset.variant = v0.id; li.dataset.price = v0.price; li.querySelector('.fbt__card span').textContent = inr(v0.price); }
+    li.querySelector('.fbt__card').href = pdpUrl(h);
+    li.querySelector('.fbt__card img').src = d.card_img;
+    li.querySelector('.fbt__card b').textContent = d.name;
+    li.querySelector('label').setAttribute('aria-label', 'Include ' + d.name);
+  });
+  if (SOLD) { fbtFirst.querySelector('input').checked = false; fbtFirst.querySelector('input').disabled = true; }
+
+  /* ---------- sticky bar: shows once the main Add To Cart has scrolled above the screen; hides at the footer ---------- */
+  var sticky = $('#stickyAtc');
+  if (sticky) {
+    var foot = $('.site-foot'), on = null, ticking = false, focusables = $$('a,button,select', sticky);
+    function setSticky(){
+      ticking = false;
+      var show = addPack.getBoundingClientRect().bottom < 0 && !(foot && foot.getBoundingClientRect().top < innerHeight);
+      if (show === on) return; on = show;
+      sticky.classList.toggle('is-on', show); sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+      focusables.forEach(function(el){ el.tabIndex = show ? 0 : -1; });
+    }
+    addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(setSticky); } }, { passive: true });
+    addEventListener('resize', setSticky);
+    setSticky();
+    var notes = $$('.sticky-atc__notice span', sticky), ni = 0;
+    if (notes.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setInterval(function(){ notes[ni].classList.remove('is-active'); ni = (ni + 1) % notes.length; notes[ni].classList.add('is-active'); }, 4000);
+  }
+
+  /* ---------- bundle total + cart permalink ---------- */
+  var fbtAdd = $('#fbtAdd'), fbtCount = $('#fbtCount'), fbtPrice = $('#fbtPrice'), fbtLabel = $('#fbtAddLabel');
+  function updateFbt(){
+    var items = $$('#fbt li'), sel = items.filter(function(li){ return li.querySelector('input').checked; });
+    items.forEach(function(li){ li.classList.toggle('is-off', !li.querySelector('input').checked); });
+    var total = sel.reduce(function(s, li){ return s + (+li.dataset.price); }, 0);
+    fbtCount.textContent = sel.length ? sel.length + (sel.length === 1 ? ' item' : ' items') : 'Nothing selected';
+    fbtPrice.textContent = inr(total);
+    fbtLabel.textContent = sel.length === items.length ? 'Add bundle' : sel.length ? 'Add ' + sel.length + (sel.length === 1 ? ' item' : ' items') : 'Add bundle';
+    fbtAdd.href = sel.length ? 'https://gataca.in/cart/' + sel.map(function(li){ return li.dataset.variant + ':1'; }).join(',') : '#';
+    fbtAdd.setAttribute('aria-disabled', sel.length ? 'false' : 'true');
+  }
+  $$('#fbt input').forEach(function(c){ c.addEventListener('change', updateFbt); });
+  fbtAdd.addEventListener('click', function(e){ if (fbtAdd.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  if (P) render();
+
+  /* ---------- real feedback row: ← → ---------- */
+  var feed = $('#feed'), fp = $('.feed-head .prev'), fn = $('.feed-head .next');
+  function fUpdate(){ var max = feed.scrollWidth - feed.clientWidth; fp.disabled = feed.scrollLeft <= 4; fn.disabled = feed.scrollLeft >= max - 4; }
+  fp.addEventListener('click', function(){ feed.scrollBy({ left: -feed.clientWidth * 0.75, behavior: 'smooth' }); });
+  fn.addEventListener('click', function(){ feed.scrollBy({ left: feed.clientWidth * 0.75, behavior: 'smooth' }); });
+  feed.addEventListener('scroll', fUpdate, { passive: true }); addEventListener('resize', fUpdate); fUpdate();
+
+  /* ---------- tab sets (description tabs, must-read tabs): click or ←/→ keys; must-read swaps its image ---------- */
+  function tabs(listSel, onShow){
+    var list = $(listSel); if (!list) return;
+    var btns = $$('[role=tab]', list);
+    function show(i, focus){
+      btns.forEach(function(b, n){
+        var on = n === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (onShow) onShow(btns[i]);
+      if (focus) btns[i].focus();
+    }
+    btns.forEach(function(b, n){
+      b.addEventListener('click', function(){ show(n); });
+      b.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); show((n + d + btns.length) % btns.length, true);
+      });
+    });
+  }
+  tabs('.ptabs__bar');
+  tabs('.mtabs', function(b){ var src = b.dataset.img, f = $('.must__fig img'); if (src && f) f.src = src; });
+})();
+</script>
+
+<!-- Edit mode: click "Edit text", type on the page, then "Save HTML" to download the updated file.
+     The toolbar only shows when the file is opened locally (file:// or localhost); on the live site it is removed. -->
+<div class="edit-bar" id="editBar">
+  <button id="editToggle">Edit text</button>
+  <button id="saveHtml">Save HTML</button>
+</div>
+<script>
+(function(){
+  if(!(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))){ document.getElementById('editBar').remove(); return; }
+  var main=document.querySelector('[data-editable]'), t=document.getElementById('editToggle');
+  t.onclick=function(){
+    var on=!document.body.classList.contains('editing');
+    document.body.classList.toggle('editing',on);
+    main.contentEditable=on; t.classList.toggle('on',on); t.textContent=on?'Done editing':'Edit text';
+  };
+  document.getElementById('saveHtml').onclick=function(){
+    var was=document.body.classList.contains('editing');
+    if(was) t.click();
+    var html='<!doctype html>\n'+document.documentElement.outerHTML;
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download='pdp.html'; a.click();
+  };
+  // stop links navigating while editing
+  document.addEventListener('click',function(e){ if(document.body.classList.contains('editing')&&e.target.closest('a')) e.preventDefault(); },true);
+})();
+</script>
+</body>
+</html>

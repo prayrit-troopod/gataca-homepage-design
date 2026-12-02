@@ -1,0 +1,297 @@
+
+  <!-- ================= PRODUCT PAGE: BioSolve Berberine =================
+       Layout per Product-page Desktop.pdf (phone PDF only for stacking). Copy, prices, variant ids,
+       FAQs and comparison rows are from gataca.in/products/biosolve-berberine (Dec 2026). -->
+  <div class="pdp">
+
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="https://gataca.in/collections/all">Shop</a></li>
+      <li><a href="https://gataca.in/collections/metabolism">Metabolism</a></li>
+      <li><span aria-current="page">BioSolve Berberine</span></li>
+    </ol>
+  </nav>
+
+  <div class="pdp-top">
+    <!-- title block: above the photo on phones (seen on landing), top of the right column on desktop -->
+    <div class="buy__head">
+      <h1>BioSolve Berberine</h1>
+      <p class="buy__sub">Next-gen Berberine | 5-in-1 Synergistic Blend</p>
+    </div>
+    <!-- gallery: swipe, or tap the dots -->
+    <div class="gallery" aria-roledescription="carousel" aria-label="Product photos">
+      <div class="gallery__track" id="galTrack">
+        <div class="gallery__slide"><img src="images/pdp-gallery-1.jpg" alt="BioSolve Berberine bottle, front"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-2.jpg" alt="How to take: 1 capsule daily, before a meal" loading="lazy"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-3.jpg" alt="Supplement facts" loading="lazy"></div>
+        <div class="gallery__slide"><img class="is-graphic" src="images/pdp-gallery-4.jpg" alt="Third-party certificate of analysis" loading="lazy"></div>
+        <div class="gallery__slide"><img src="images/pdp-gallery-5.jpg" alt="BioSolve Berberine bottle, back" loading="lazy"></div>
+      </div>
+      <!-- thumbnails: left of the main photo on desktop, a row under it on phones -->
+      <div class="gallery__thumbs" id="galThumbs">
+        <button aria-label="Show photo 1: Front" aria-current="true"><img src="images/pdp-gallery-1.jpg" alt=""></button>
+        <button aria-label="Show photo 2: How to take"><img class="is-graphic" src="images/pdp-gallery-2.jpg" alt=""></button>
+        <button aria-label="Show photo 3: Supplement facts"><img class="is-graphic" src="images/pdp-gallery-3.jpg" alt=""></button>
+        <button aria-label="Show photo 4: Lab certificate"><img class="is-graphic" src="images/pdp-gallery-4.jpg" alt=""></button>
+        <button aria-label="Show photo 5: Back"><img src="images/pdp-gallery-5.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="buy__rating">
+        <span class="buy__stars" aria-label="5 out of 5 stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></span>
+        <span><b>5.0</b> from 26 reviews</span>
+        <span class="sep" aria-hidden="true"></span>
+        <b>Trusted by 400+ Doctors</b>
+      </div>
+      <p class="buy__lede">Up to 9× better absorbed than regular berberine, with Chromium, ALA, Green Tea Extract and Milk Thistle in one daily capsule.</p>
+      <!-- benefit icons: the designer's own line icons, cut from the product page PDFs.
+           SHOPIFY: build this row as section blocks (type "benefit": image_picker "icon" + text "label", max 3-4)
+           so icons and labels can be swapped in the theme editor; fall back to these PNGs when no icon is picked. -->
+      <ul class="benefits">
+        <li><img src="images/pdp-icon-glucose.png" alt=""><span>Healthy glucose metabolism</span></li>
+        <li><img src="images/pdp-icon-metabolism.png" alt=""><span>Activates AMPK, the metabolic switch</span></li>
+        <li><img src="images/pdp-icon-balance.png" alt=""><span>Supports metabolic balance</span></li>
+      </ul>
+
+      <h2 class="packs-h" id="packs">Select a pack</h2>
+      <!-- size switch (store sells 30 and 60 capsule bottles); drives the pack cards, sticky bar and bundle price -->
+      <div class="sizes" role="radiogroup" aria-label="Bottle size">
+        <label class="size"><input type="radio" name="size" value="30">30 capsules</label>
+        <label class="size"><input type="radio" name="size" value="60" checked>60 capsules</label>
+      </div>
+      <!-- 60-capsule packs (1 capsule a day); data-variant = Shopify variant id -->
+      <div class="packs" role="radiogroup" aria-label="Pack size">
+        <label class="pack"><input type="radio" name="pack" value="1" checked>
+          <span class="pack__name">Pack of<br>1</span><span class="pack__save">Save<br>6%</span>
+          <span class="pack__meta">60 capsules · 2 months</span>
+          <span class="pack__was">₹1,800</span><span class="pack__now">₹1,699</span></label>
+        <label class="pack"><input type="radio" name="pack" value="2">
+          <span class="pack__name">Pack of<br>2</span><span class="pack__save">Save<br>8%</span>
+          <span class="pack__meta">120 capsules · 4 months</span>
+          <span class="pack__was">₹3,600</span><span class="pack__now">₹3,300</span></label>
+        <label class="pack"><input type="radio" name="pack" value="3">
+          <span class="pack__name">Pack of<br>3</span><span class="pack__save">Save<br>9%</span>
+          <span class="pack__meta">180 capsules · 6 months</span>
+          <span class="pack__was">₹5,400</span><span class="pack__now">₹4,899</span></label>
+      </div>
+      <!-- adds the selected pack to the gataca.in cart (Shopify /cart/add?id=) -->
+      <a class="cta" id="addPack" href="https://gataca.in/cart/add?id=57713534173489&amp;quantity=1">Add To Cart</a>
+
+      <h2 class="fbt-h">Frequently Bought Together</h2>
+      <!-- bundle card: products + summary row (running total left, quiet secondary button right) -->
+      <div class="fbt-box">
+      <ul class="fbt" id="fbt">
+          <li data-variant="57713534173489" data-price="1699"><a class="fbt__card" href="https://gataca.in/products/biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><hr><span>₹1,699</span></a>
+            <label aria-label="Include BioSolve Berberine"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+          <li data-variant="56569813008689" data-price="1999"><a class="fbt__card" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><hr><span>₹1,999</span></a>
+            <label aria-label="Include Super Loop"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+          <li data-variant="51217971118385" data-price="899"><a class="fbt__card" href="https://gataca.in/products/tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>Trimethylglycine (TMG)</b><hr><span>₹899</span></a>
+            <label aria-label="Include Trimethylglycine (TMG)"><input type="checkbox" checked><i class="ph-fill ph-check-square on"></i><i class="ph ph-square off"></i></label></li>
+        </ul>
+        <div class="fbt-sum">
+          <p class="fbt-sum__price"><small id="fbtCount">3 items</small><b id="fbtPrice">₹4,597</b></p>
+          <!-- Shopify cart permalink: puts every ticked item in one cart -->
+          <a class="fbt-add" id="fbtAdd" href="#"><i class="ph ph-plus"></i><span id="fbtAddLabel">Add bundle</span></a>
+        </div>
+      </div>
+
+      <div class="feed-head">
+        <h2 class="buy-h2">Real Feedback</h2>
+        <div class="arrows"><button class="prev" aria-label="Previous reviews"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More reviews"><i class="ph ph-arrow-right"></i></button></div>
+      </div>
+      <!-- SAMPLE quotes copied from the design PDF - replace with real Judge.me reviews before launch -->
+      <ul class="feed" id="feed">
+        <li><h3>For everyday use</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“I like how convenient Gataca Berberine is for everyday use.”</p><cite>Arjun M.</cite></li>
+        <li><h3>Daily wellness routine.</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“Gataca Berberine is easy to include in my daily wellness routine.”</p><cite>Rahul K.</cite></li>
+        <li><h3>For everyday use</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“I like how convenient Gataca Berberine is for everyday use.”</p><cite>Arjun M.</cite></li>
+        <li><h3>Daily wellness routine.</h3><div class="stars" aria-label="5 stars">★★★★★</div><p>“Gataca Berberine is easy to include in my daily wellness routine.”</p><cite>Rahul K.</cite></li>
+      </ul>
+
+      <!-- Description / How to use / Testing / Precautions / FAQ -->
+      <div class="ptabs">
+        <div class="ptabs__bar" role="tablist" aria-label="Product details">
+          <button role="tab" aria-selected="true" aria-controls="pt0" id="ptb0">Description</button>
+          <button role="tab" aria-selected="false" aria-controls="pt1" id="ptb1" tabindex="-1">How to use</button>
+          <button role="tab" aria-selected="false" aria-controls="pt2" id="ptb2" tabindex="-1">Testing</button>
+          <button role="tab" aria-selected="false" aria-controls="pt3" id="ptb3" tabindex="-1">Precautions</button>
+          <button role="tab" aria-selected="false" aria-controls="pt4" id="ptb4" tabindex="-1">FAQ</button>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt0" aria-labelledby="ptb0">
+          <p><b>BioSolve Berberine</b> (from <b>Metaberine®</b>) is a next-generation form of berberine designed for enhanced absorption and efficient delivery, providing up to <b>9×</b> greater bioavailability than conventional <b>berberine.</b></p>
+          <p>It combines <b>BioSOLVE®</b> technology with Chromium, Alpha Lipoic Acid (ALA), Green Tea Extract and Milk Thistle.</p>
+          <ul class="points">
+            <li><i class="ph-light ph-flask"></i>Powered by Metaberine®</li>
+            <li><i class="ph-light ph-lightning"></i>9× greater bioavailability</li>
+            <li><i class="ph-light ph-atom"></i>Chromium Picolinate</li>
+            <li><i class="ph-light ph-shield-check"></i>Alpha Lipoic Acid (ALA)</li>
+            <li><i class="ph-light ph-leaf"></i>Green Tea Extract</li>
+            <li><i class="ph-light ph-plant"></i>Milk Thistle Extract</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt1" aria-labelledby="ptb1" hidden>
+          <p><b>Take one capsule daily before food.</b></p>
+          <ul>
+            <li>Morning or mid-day</li>
+            <li>1 serving, or as recommended by your doctor</li>
+            <li>15–30 minutes before a meal, for better absorption</li>
+            <li>Take for 3 months for better results</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt2" aria-labelledby="ptb2" hidden>
+          <p>Each of our Berberine batches is tested for microbes and heavy metals by a reputed third-party NABL-certified lab, so you get only the highest quality supplements.</p>
+          <p>Berberine is a plant extract with an optimal purity of ~97%. Our test results show the purity of berberine in Metaberine®.</p>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt3" aria-labelledby="ptb3" hidden>
+          <ul>
+            <li>If you have any underlying health conditions, please consult your doctor before use.</li>
+            <li>Do not use this product if you are pregnant or breastfeeding.</li>
+            <li>If you are taking any medication, please ask your doctor before use.</li>
+            <li>If you are taking any medication for diabetes, please consult your doctor.</li>
+            <li>Results may vary based on the individual.</li>
+          </ul>
+        </div>
+        <div class="ptabs__panel" role="tabpanel" id="pt4" aria-labelledby="ptb4" hidden>
+          <p><b>How is BioSolve Berberine different from regular berberine?</b><br>It uses proprietary bioactive technology to improve absorption, delivering 9× higher bioavailability and faster plasma concentration than standard berberine extracts.</p>
+          <p><b>Is 200 mg an effective dose?</b><br>Because of the enhanced bioavailability, 200 mg delivers effective plasma exposure, allowing meaningful metabolic support at a lower daily dose.</p>
+          <p><a href="#faq">See all questions</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CREATOR VIDEOS (thumbnails from the design PDF) ================= -->
+  <section class="pdp-sec" aria-label="Customer videos">
+    <ul class="reels">
+      <li><img src="images/pdp-video-1.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-2.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-3.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-1.jpg" alt="Customer video" loading="lazy"></li>
+      <li><img src="images/pdp-video-3.jpg" alt="Customer video" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <!-- ================= PRECISION BANNER ================= -->
+  <section class="pdp-sec">
+    <div class="banner-bb">
+      <div class="banner-bb__copy">
+        <p class="banner-bb__kicker"><span>Precision.</span> <span>Potency.</span> <span>Performance.</span></p>
+        <h2><span>Berberine</span> <span>Biosolved.</span></h2>
+        <p class="banner-bb__blend">5-in-1 Synergistic Blend</p>
+        <!-- 4 outlined circles exactly as in the PDF (empty there). SHOPIFY: make each circle a block with an optional
+             image_picker (ingredient icon) so they can be filled from the theme editor. -->
+        <ul class="ingredients" aria-hidden="true"><li></li><li></li><li></li><li></li><li class="m-only"></li></ul>
+      </div>
+      <img src="images/pdp-banner-bottle.jpg" alt="BioSolve Berberine bottle with capsules" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ================= MUST READ ================= -->
+  <section class="pdp-sec must">
+    <h2>Must read before you take <b>BioSolve Berberine</b></h2>
+    <div class="must__wrap">
+      <div class="must__fig"><img src="images/pdp-ampk.jpg" alt="How AMPK activation affects protein synthesis, autophagy and fatty acid metabolism" loading="lazy"></div>
+      <div class="must__text">
+        <div class="mtabs" role="tablist" aria-label="Must read">
+          <button role="tab" aria-selected="true" aria-controls="mp0" id="mtb0">Why</button>
+          <button role="tab" aria-selected="false" aria-controls="mp1" id="mtb1" tabindex="-1">What</button>
+          <button role="tab" aria-selected="false" aria-controls="mp2" id="mtb2" tabindex="-1">Who</button>
+          <button role="tab" aria-selected="false" aria-controls="mp3" id="mtb3" tabindex="-1">When</button>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp0" aria-labelledby="mtb0">
+          <p>One of the primary mechanisms behind berberine’s metabolic benefits is its ability to activate AMPK (AMP-activated protein kinase), often referred to as the body’s metabolic master switch.</p>
+          <p>AMPK plays a critical role in regulating how the body produces and uses energy. When activated, it influences pathways involved in energy metabolism, glucose metabolism and lipid metabolism, supporting overall metabolic function.</p>
+          <p>However, traditional berberine has relatively low bioavailability, meaning only a limited amount is absorbed efficiently.</p>
+          <p>BioSolve Berberine is formulated with advanced bioactive technology to significantly enhance absorption, resulting in greater plasma availability and more effective metabolic engagement.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp1" aria-labelledby="mtb1" hidden>
+          <p>Berberine is a naturally occurring bioactive compound found in plants such as Berberis aristata. It has been widely studied for its role in supporting metabolic function and cellular energy regulation.</p>
+          <p>Research shows that berberine interacts with several key metabolic pathways involved in energy metabolism, glucose metabolism and lipid balance, making it one of the most researched plant compounds for metabolic support.</p>
+          <p>BioSolve Berberine is an advanced formulation of berberine designed to improve absorption and effectiveness through enhanced bioactive delivery technology.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp2" aria-labelledby="mtb2" hidden>
+          <p><b>Adults:</b> take 1 capsule per day for metabolic support, or as recommended by your healthcare professional.</p>
+          <p>If you have an underlying health condition, are on medication (including for diabetes), or are pregnant or breastfeeding, talk to your doctor first.</p>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp3" aria-labelledby="mtb3" hidden>
+          <p>Take it 15–30 minutes before a meal, for enhanced absorption.</p>
+          <p>Morning or midday works best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GATACA VS OTHER BRANDS ================= -->
+  <section class="pdp-sec vs">
+    <h2><b>Gataca</b> vs Other Brands</h2>
+    <div class="vs__card">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col" class="us"><small>GATACA</small><span>BioSolve®</span></th><th scope="col" class="them">Standard<br>Berberine</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-stack"></i>Absorption Technology</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Enhanced delivery with BioSOLVE® technology</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Conventional delivery</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-drop"></i>Bioavailability</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Higher bioavailability</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Only 1–3%<br>Naturally low absorption</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-pill"></i>Berberine Dose</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>200 mg/day</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Typically higher doses</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-smiley"></i>Stomach Comfort</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Designed for lower-dose use</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Digestive discomfort may occur at higher doses</span></td></tr>
+          <tr><th scope="row"><span class="feat"><i class="ph-light ph-leaf"></i>Additional Actives</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>Chromium + ALA + Green Tea Extract + Milk Thistle</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>Often single-ingredient</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ (home page component; questions + answers from the gataca.in Berberine page) ================= -->
+  <section class="faq" id="faq">
+    <div class="sec-head"><h2><b>Frequently</b> asked <br>questions <b>(FAQ’s)</b></h2></div>
+    <div class="faq-list">
+      <div class="faq-col">
+        <details class="faq-item"><summary>How is BioSolve Berberine different from regular berberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>BioSolve Berberine uses proprietary bioactive technology to improve absorption, delivering 9× higher bioavailability and faster plasma concentration compared to standard berberine extracts.</p></details>
+        <details class="faq-item"><summary>How quickly does BioSolve Berberine start working?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Clinical data shows higher plasma levels within 30 minutes, allowing quicker metabolic engagement compared to conventional berberine formulations.</p></details>
+        <details class="faq-item"><summary>Does BioSolve Berberine help metabolic health?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>BioSolve Berberine supports metabolic efficiency by acting on the AMPK pathway.</p></details>
+        <details class="faq-item"><summary>Why do you call it BioSolve Berberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It was formulated as an enriched ingredient under the brand name Metaberine®, manufactured using proprietary BioSOLVE® technology.</p></details>
+        <details class="faq-item"><summary>What are the other actives in this product?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It works synergistically with Chromium to promote healthy glucose metabolism and improved insulin sensitivity. Alpha Lipoic Acid (ALA) supports cellular energy production while providing strong antioxidant protection. Green Tea Extract helps boost metabolic activity, and Milk Thistle aids liver function—together forming a well-rounded formula designed to support glucose control and overall metabolic health.</p></details>
+        <details class="faq-item"><summary>Is 200 mg an effective dose?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Due to enhanced bioavailability, 200 mg delivers effective plasma exposure, allowing meaningful metabolic support at a lower daily dose.</p></details>
+        <details class="faq-item"><summary>Can BioSolve Berberine replace prescription medication?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>No. BioSolve Berberine is a nutraceutical supplement designed to complement, not replace, prescribed treatments or medical advice.</p></details>
+        <details class="faq-item"><summary>Is BioSolve Berberine suitable for long-term use?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It may be used long term under professional guidance, particularly when supporting ongoing metabolic or hormonal health goals.</p></details>
+        <details class="faq-item"><summary>Are there any side effects?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Most individuals tolerate it well at recommended doses. Mild digestive discomfort may occur in some people, particularly during initial use.</p></details>
+        <details class="faq-item"><summary>Can I take BioSolve Berberine with other supplements?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Please consult your healthcare provider before combining products.</p></details>
+        <details class="faq-item"><summary>What is Metaberine?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Metaberine® is an advanced form of berberine developed with BioSOLVE® technology, designed for higher absorption and bioavailability. It contains 30% berberine.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STICKY ADD TO CART =================
+       Same features as the live gataca.in sticky bar: rotating notice strip, product + option, sale/regular price,
+       option dropdown (all 6 size x pack options), quantity stepper, Add To Cart. Stays in sync with the pack picker.
+       Slides up once the main Add To Cart scrolls off screen; hides while the footer is on screen. -->
+  <div class="sticky-atc" id="stickyAtc" aria-hidden="true">
+    <div class="sticky-atc__notice">
+      <span class="is-active"><i class="ph ph-truck"></i>Free shipping on orders above ₹1500</span>
+      <span><i class="ph ph-arrow-counter-clockwise"></i>30-day returns</span>
+    </div>
+    <div class="sticky-atc__row">
+      <img class="sticky-atc__img" src="images/product-bisolve-berberine.jpg" alt="">
+      <div class="sticky-atc__info">
+        <b class="sticky-atc__name">BioSolve Berberine</b>
+        <span class="sticky-atc__price"><b id="sNow">₹1,699</b><s id="sWas">₹1,800</s><em id="sSave">6% off</em></span>
+      </div>
+      <label class="sticky-atc__select"><span class="sr">Size and pack</span>
+        <select id="sVariant">
+            <option value="54028117803313">30 capsules / Pack of 1</option>
+            <option value="54028117836081">30 capsules / Pack of 2</option>
+            <option value="54028117868849">30 capsules / Pack of 3</option>
+            <option value="57713534173489">60 capsules / Pack of 1</option>
+            <option value="57713534206257">60 capsules / Pack of 2</option>
+            <option value="57713534239025">60 capsules / Pack of 3</option>
+        </select><i class="ph ph-caret-down" aria-hidden="true"></i></label>
+      <div class="qty" role="group" aria-label="Quantity">
+        <button type="button" data-q="-1" aria-label="Decrease quantity"><i class="ph ph-minus"></i></button>
+        <output id="sQty" aria-live="polite">1</output>
+        <button type="button" data-q="1" aria-label="Increase quantity"><i class="ph ph-plus"></i></button>
+      </div>
+      <a class="sticky-atc__btn" id="stickyAdd" href="https://gataca.in/cart/add?id=57713534173489&amp;quantity=1">Add To Cart</a>
+    </div>
+  </div>
+
+  </div><!-- /.pdp -->

@@ -1,0 +1,309 @@
+
+<script src="products-data.js"></script>
+<script>
+/* ===== Product page: renders any product from products-data.js (pdp.html?p=<handle>) =====
+   BioSolve Berberine keeps its hand-designed copy (PDF icons, AMPK diagram, banner, creator videos);
+   every other product fills the same layout from its gataca.in data. Sections with no data are hidden. */
+(function(){
+  var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN'); };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var pdpUrl = function(h){ return 'pdp.html?p=' + encodeURIComponent(h); };
+
+  var DATA = window.GATACA_PRODUCTS || {};
+  var HANDLE = new URLSearchParams(location.search).get('p') || 'biosolve-berberine';
+  var P = DATA[HANDLE] || DATA['biosolve-berberine'];
+  var IS_BB = !P || P.handle === 'biosolve-berberine';
+  if (P && !IS_BB) renderProduct(P);
+
+  /* ---------- fill the page from a product's data (everything except Berberine) ---------- */
+  function hideSection(el){ var s = el && (el.closest('section') || el); if (s) s.hidden = true; }
+  function firstText(html, max){
+    var d = document.createElement('div'); d.innerHTML = (html || '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|li)>/gi, ' ');
+    var t = (d.textContent || '').replace(/\s+/g, ' ').trim();
+    var m = t.match(/^(.{40,}?[.!?])\s/); t = m && m[1].length <= max ? m[1] : (t.length > max ? t.slice(0, max).replace(/\s\S*$/, '') + '…' : t);
+    return t;
+  }
+  function img(src, w){ return src ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=' + w : ''; }
+
+  function renderProduct(P){
+    document.title = P.name + ' – Gataca';
+    var md = $('meta[name="description"]'); if (md) md.content = P.name + (P.subtitle ? ': ' + P.subtitle : '');
+
+    /* breadcrumb: Home • Shop • <product> */
+    var crumbs = $$('.crumbs li'); if (crumbs[2]) crumbs[2].remove();
+    $('.crumbs [aria-current]').textContent = P.name;
+
+    /* gallery (max 8 photos); first is the product shot, the rest are shown whole */
+    var imgs = P.images.slice(0, 8);
+    $('#galTrack').innerHTML = imgs.map(function(s, i){
+      return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
+    }).join('');
+    $('#galThumbs').innerHTML = imgs.map(function(s, i){
+      return '<button aria-label="Show photo ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '><img' + (i ? ' class="is-graphic"' : '') + ' src="' + esc(img(s, 200)) + '" alt=""></button>';
+    }).join('');
+
+    $('.buy__head h1').textContent = P.name;
+    var sub = $('.buy__head .buy__sub'); if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+
+    /* rating + trust line */
+    var rt = $('.buy__rating');
+    var stars = P.rating ? Math.round(P.rating.avg) : 0;
+    rt.innerHTML = (P.rating
+        ? '<span class="buy__stars" aria-label="' + P.rating.avg + ' out of 5 stars">' + new Array(6).join('x').split('').map(function(_, i){ return '<i class="ph-' + (i < stars ? 'fill' : 'light') + ' ph-star"></i>'; }).join('') + '</span><span><b>' + P.rating.avg.toFixed(P.rating.avg % 1 ? 2 : 1).replace(/0$/, '') + '</b> from ' + P.rating.count + ' review' + (P.rating.count === 1 ? '' : 's') + '</span>'
+        : '<span class="buy__new">New</span>')
+      + (P.trust ? '<span class="sep" aria-hidden="true"></span><b>' + esc(P.trust) + '</b>' : '');
+
+    var desc = (P.tabs[0] || {}).html || '';
+    $('.buy__lede').textContent = firstText(desc, 190) || P.subtitle || '';
+
+    /* key benefits from the product page (up to 3); icons are editable per product once in Shopify */
+    var ben = P.benefits.slice(0, 3);
+    if (ben.length) $('.benefits').innerHTML = ben.map(function(b){ return '<li><i class="ph-light ph-seal-check"></i><span>' + esc(b) + '</span></li>'; }).join('');
+    else $('.benefits').remove();
+
+    /* customer quotes are Berberine samples from the PDF -> not shown for other products */
+    $('.feed-head').hidden = true; $('#feed').hidden = true;
+
+    /* description tabs: the product's own tabs + FAQ */
+    var bar = $('.ptabs__bar'), wrap = $('.ptabs');
+    $$('.ptabs__panel').forEach(function(p){ p.remove(); });
+    var tabs = P.tabs.slice();
+    if (P.faqs.length) tabs.push({ label: 'FAQ', html: P.faqs.slice(0, 2).map(function(f){ return '<p><b>' + esc(f.q) + '</b><br>' + f.a.replace(/<\/?p>/g, ' ') + '</p>'; }).join('') + '<p><a href="#faq">See all questions</a></p>', points: [], icons: [] });
+    bar.innerHTML = tabs.map(function(t, i){
+      return '<button role="tab" aria-selected="' + !i + '" aria-controls="pt' + i + '" id="ptb' + i + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(t.label) + '</button>';
+    }).join('');
+    tabs.forEach(function(t, i){
+      var p = document.createElement('div');
+      p.className = 'ptabs__panel'; p.id = 'pt' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'ptb' + i); p.hidden = i > 0;
+      p.innerHTML = (t.html || '')
+        + (t.points.length ? '<ul class="points">' + t.points.map(function(x){ return '<li><i class="ph-light ph-check-circle"></i>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+        + (t.icons.length ? '<ul class="use-icons">' + t.icons.map(function(x){ return '<li><img src="' + esc(img(x.img, 200)) + '" alt=""><span>' + esc(x.label) + '</span></li>'; }).join('') + '</ul>' : '');
+      wrap.appendChild(p);
+    });
+    if (!tabs.length) wrap.hidden = true;
+
+    /* Berberine-only creative: creator videos + "Biosolved" banner */
+    hideSection($('.reels')); hideSection($('.banner-bb'));
+
+    /* must read (heading + Why/What/Who/When, one image per tab) */
+    var must = $('.must');
+    if (P.must && P.must.tabs.length) {
+      var head = P.must.heading, k = head.search(/take /i);
+      $('h2', must).innerHTML = k > -1 ? esc(head.slice(0, k + 5)) + '<b>' + esc(head.slice(k + 5)) + '</b>' : esc(head);
+      var fig = $('.must__fig img', must);
+      fig.src = img(P.must.tabs[0].img, 900); fig.alt = ''; fig.removeAttribute('loading');
+      var mt = $('.mtabs', must);
+      $$('.mpanel', must).forEach(function(p){ p.remove(); });
+      mt.innerHTML = P.must.tabs.map(function(t, i){
+        return '<button role="tab" aria-selected="' + !i + '" aria-controls="mp' + i + '" id="mtb' + i + '"' + (i ? ' tabindex="-1"' : '') + ' data-img="' + esc(img(t.img, 900)) + '">' + esc(t.label) + '</button>';
+      }).join('');
+      var host = $('.must__text', must);
+      P.must.tabs.forEach(function(t, i){
+        var d = document.createElement('div'); d.className = 'mpanel'; d.id = 'mp' + i; d.setAttribute('role', 'tabpanel'); d.setAttribute('aria-labelledby', 'mtb' + i); d.hidden = i > 0;
+        d.innerHTML = t.html; host.appendChild(d);
+      });
+    } else hideSection(must);
+
+    /* comparison table */
+    var vs = $('.vs');
+    if (P.compare && P.compare.rows.length) {
+      var h = P.compare.head, mark = function(s){ return String(s).replace(/^[\s✓✔✗✘×]+/u, ''); };   // store cells start with ✓ / ×
+      var us = h[1] || 'GATACA', g = us.match(/^gataca\s*/i);
+      $('thead', vs).innerHTML = '<tr><th scope="col">' + esc(h[0] || 'Feature') + '</th><th scope="col" class="us">' + (g ? '<small>GATACA</small><span>' + esc(us.slice(g[0].length)) + '</span>' : '<span>' + esc(us) + '</span>') + '</th><th scope="col" class="them">' + esc(h[2] || 'Others') + '</th></tr>';
+      $('tbody', vs).innerHTML = P.compare.rows.map(function(r){
+        return '<tr><th scope="row"><span class="feat">' + esc(r[0]) + '</span></th><td class="us"><span class="mark"><i class="ph-fill ph-check-circle"></i>' + esc(mark(r[1])) + '</span></td><td class="them"><span class="mark"><i class="ph-fill ph-x-circle"></i>' + esc(mark(r[2])) + '</span></td></tr>';
+      }).join('');
+    } else hideSection(vs);
+
+    /* FAQ: first 10, then "Show all" */
+    var col = $('#faq .faq-col');
+    if (P.faqs.length) {
+      col.innerHTML = P.faqs.map(function(f, i){
+        return '<details class="faq-item"' + (i >= 10 ? ' hidden data-more' : '') + '><summary>' + esc(f.q) + '<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary>' + f.a.replace(/^<p>/, '<p>') + '</details>';
+      }).join('');
+      $$('.faq-item > :not(summary)', col).forEach(function(n){ if (n.tagName !== 'P') { var p = document.createElement('div'); p.className = 'faq-a'; n.replaceWith(p); p.appendChild(n); } });
+      if (P.faqs.length > 10) {
+        var more = document.createElement('button'); more.className = 'faq-more'; more.type = 'button';
+        more.textContent = 'Show all ' + P.faqs.length + ' questions';
+        more.addEventListener('click', function(){ $$('[data-more]', col).forEach(function(d){ d.hidden = false; }); more.remove(); });
+        col.after(more);
+      }
+    } else hideSection($('#faq'));
+
+    /* sticky bar product */
+    $('.sticky-atc__name').textContent = P.name;
+    $('.sticky-atc__img').src = P.card_img;
+  }
+
+  /* ---------- gallery: thumbnails follow the swipe; tapping a thumbnail shows that photo ---------- */
+  var track = $('#galTrack'), thumbs = $$('#galThumbs button');
+  if (track) {
+    thumbs.forEach(function(d, i){ d.addEventListener('click', function(){ track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+    track.addEventListener('scroll', function(){
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    }, { passive: true });
+  }
+
+  /* ---------- options: built from the product's real variants (size x pack / pack only / single) ---------- */
+  var opts = P ? P.options : [], vars = P ? P.variants : [];
+  var si = opts.findIndex(function(o){ return /size/i.test(o); }),
+      pi = opts.findIndex(function(o){ return /pack|purchase/i.test(o); });
+  var packNo = function(v){ var m = pi > -1 && String(v.options[pi]).match(/(\d+)/); return m ? +m[1] : 1; };
+  var V = {}, SIZES = [];
+  vars.forEach(function(v){
+    var s = si > -1 ? v.options[si] : '';
+    if (!V[s]) { V[s] = []; SIZES.push(s); }
+    V[s].push(v);
+  });
+  SIZES.forEach(function(s){ V[s].sort(function(a, b){ return packNo(a) - packNo(b); }); });
+  var BB_META = {   // Berberine's capsule/month copy from the design
+    '30 capsules': ['30 capsules · 1 month', '60 capsules · 2 months', '90 capsules · 3 months'],
+    '60 capsules': ['60 capsules · 2 months', '120 capsules · 4 months', '180 capsules · 6 months'] };
+  var meta = function(size, v, i){
+    if (IS_BB && BB_META[size]) return BB_META[size][i];
+    var n = packNo(v);
+    return size ? (n > 1 ? n + ' × ' : '') + size : n + (n === 1 ? ' bottle' : ' bottles');
+  };
+  var save = function(v){ return v.was ? Math.round((v.was - v.price) / v.was * 100) : 0; };
+  var cartUrl = function(id, q){ return 'https://gataca.in/cart/add?id=' + id + '&quantity=' + q; };
+  var state = { size: (IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0], pack: 1, qty: 1 };
+  var cur = function(){ return V[state.size][Math.min(state.pack, V[state.size].length) - 1]; };
+
+  var addPack = $('#addPack'), fbtList = $$('#fbt li'), fbtFirst = fbtList[0],
+      packCards = $$('.pack'), sVariant = $('#sVariant'), sNow = $('#sNow'), sWas = $('#sWas'),
+      sSave = $('#sSave'), sQty = $('#sQty'), sAdd = $('#stickyAdd');
+
+  /* size switch: only when the product has more than one size */
+  var sizes = $('.sizes');
+  if (SIZES.length > 1) sizes.innerHTML = SIZES.map(function(s){ return '<label class="size"><input type="radio" name="size" value="' + esc(s) + '">' + esc(s) + '</label>'; }).join('');
+  else sizes.remove();
+  /* sticky dropdown: every option */
+  sVariant.innerHTML = vars.map(function(v){ return '<option value="' + v.id + '">' + esc(/default title/i.test(v.title) ? P.name : v.title) + '</option>'; }).join('');
+  if (vars.length < 2) sVariant.closest('.sticky-atc__select').hidden = true;
+
+  var SOLD = P && P.sold_out;
+  function render(){
+    var list = V[state.size], v = cur();
+    packCards.forEach(function(card, i){
+      var o = list[i]; card.hidden = !o; if (!o) return;
+      card.querySelector('input').checked = (i + 1 === state.pack);
+      card.querySelector('.pack__name').innerHTML = 'Pack of<br>' + packNo(o);
+      var sv = card.querySelector('.pack__save'), s = save(o);
+      sv.hidden = !s; sv.innerHTML = 'Save<br>' + s + '%';
+      card.querySelector('.pack__meta').textContent = meta(state.size, o, i);
+      var was = card.querySelector('.pack__was'); was.hidden = !o.was; was.textContent = o.was ? inr(o.was) : '';
+      card.querySelector('.pack__now').textContent = inr(o.price);
+    });
+    $('.packs').style.gridTemplateColumns = 'repeat(' + Math.max(list.length, 1) + ',1fr)';
+    if (list.length < 2 && !IS_BB) { $('.packs-h').textContent = 'Price'; }
+    $$('.size input').forEach(function(r){ r.checked = r.value === state.size; });
+    sVariant.value = v.id; sNow.textContent = inr(v.price);
+    sWas.hidden = !v.was; sWas.textContent = v.was ? inr(v.was) : '';
+    sSave.hidden = !save(v); sSave.textContent = save(v) + '% off';
+    sQty.textContent = state.qty;
+    $('.qty [data-q="-1"]').disabled = state.qty <= 1;
+    $('.qty [data-q="1"]').disabled = state.qty >= 10;
+    if (SOLD) {   // sold out on gataca.in: no add to cart, link to the store page instead
+      [addPack, sAdd].forEach(function(a){ a.textContent = 'Sold out'; a.href = P.url; a.classList.add('is-soldout'); a.setAttribute('aria-disabled', 'true'); });
+      $('.qty').hidden = true;
+    } else {
+      addPack.href = cartUrl(v.id, 1); sAdd.href = cartUrl(v.id, state.qty);
+    }
+    fbtFirst.dataset.variant = v.id; fbtFirst.dataset.price = v.price;      // bundle uses the chosen option of this product
+    fbtFirst.querySelector('.fbt__card span').textContent = inr(v.price);
+    updateFbt();
+  }
+  packCards.forEach(function(c){ c.querySelector('input').addEventListener('change', function(){ state.pack = packCards.indexOf(c) + 1; render(); }); });
+  $$('.size input').forEach(function(r){ r.addEventListener('change', function(){ state.size = r.value; state.pack = Math.min(state.pack, V[state.size].length); render(); }); });
+  sVariant.addEventListener('change', function(){
+    SIZES.forEach(function(sz){ V[sz].forEach(function(o, i){ if (o.id === sVariant.value){ state.size = sz; state.pack = i + 1; } }); });
+    render();
+  });
+  $$('.qty button').forEach(function(btn){
+    btn.addEventListener('click', function(){ state.qty = Math.min(10, Math.max(1, state.qty + (+btn.dataset.q))); render(); });
+  });
+  [addPack, sAdd].forEach(function(a){ a.addEventListener('click', function(e){ if (a.getAttribute('aria-disabled') === 'true' && a.href.indexOf('/cart/') > -1) e.preventDefault(); }); });
+
+  /* ---------- frequently bought together: this product + two in-stock picks; links open their own product page ---------- */
+  var PICKS = ['biosolve-berberine', 'super-loop-5-in-1-advanced-antioxidant-support', 'tmg-trimethylglycine', 'liposomal-vitamin-c', 'trans-resveratrol'];
+  var others = PICKS.filter(function(h){ return h !== (P && P.handle) && DATA[h] && !DATA[h].sold_out; }).slice(0, 2);
+  [P && P.handle].concat(others).forEach(function(h, i){
+    var d = DATA[h], li = fbtList[i]; if (!d || !li) return;
+    var v0 = d.variants[0];
+    if (i) { li.dataset.variant = v0.id; li.dataset.price = v0.price; li.querySelector('.fbt__card span').textContent = inr(v0.price); }
+    li.querySelector('.fbt__card').href = pdpUrl(h);
+    li.querySelector('.fbt__card img').src = d.card_img;
+    li.querySelector('.fbt__card b').textContent = d.name;
+    li.querySelector('label').setAttribute('aria-label', 'Include ' + d.name);
+  });
+  if (SOLD) { fbtFirst.querySelector('input').checked = false; fbtFirst.querySelector('input').disabled = true; }
+
+  /* ---------- sticky bar: shows once the main Add To Cart has scrolled above the screen; hides at the footer ---------- */
+  var sticky = $('#stickyAtc');
+  if (sticky) {
+    var foot = $('.site-foot'), on = null, ticking = false, focusables = $$('a,button,select', sticky);
+    function setSticky(){
+      ticking = false;
+      var show = addPack.getBoundingClientRect().bottom < 0 && !(foot && foot.getBoundingClientRect().top < innerHeight);
+      if (show === on) return; on = show;
+      sticky.classList.toggle('is-on', show); sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+      focusables.forEach(function(el){ el.tabIndex = show ? 0 : -1; });
+    }
+    addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(setSticky); } }, { passive: true });
+    addEventListener('resize', setSticky);
+    setSticky();
+    var notes = $$('.sticky-atc__notice span', sticky), ni = 0;
+    if (notes.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setInterval(function(){ notes[ni].classList.remove('is-active'); ni = (ni + 1) % notes.length; notes[ni].classList.add('is-active'); }, 4000);
+  }
+
+  /* ---------- bundle total + cart permalink ---------- */
+  var fbtAdd = $('#fbtAdd'), fbtCount = $('#fbtCount'), fbtPrice = $('#fbtPrice'), fbtLabel = $('#fbtAddLabel');
+  function updateFbt(){
+    var items = $$('#fbt li'), sel = items.filter(function(li){ return li.querySelector('input').checked; });
+    items.forEach(function(li){ li.classList.toggle('is-off', !li.querySelector('input').checked); });
+    var total = sel.reduce(function(s, li){ return s + (+li.dataset.price); }, 0);
+    fbtCount.textContent = sel.length ? sel.length + (sel.length === 1 ? ' item' : ' items') : 'Nothing selected';
+    fbtPrice.textContent = inr(total);
+    fbtLabel.textContent = sel.length === items.length ? 'Add bundle' : sel.length ? 'Add ' + sel.length + (sel.length === 1 ? ' item' : ' items') : 'Add bundle';
+    fbtAdd.href = sel.length ? 'https://gataca.in/cart/' + sel.map(function(li){ return li.dataset.variant + ':1'; }).join(',') : '#';
+    fbtAdd.setAttribute('aria-disabled', sel.length ? 'false' : 'true');
+  }
+  $$('#fbt input').forEach(function(c){ c.addEventListener('change', updateFbt); });
+  fbtAdd.addEventListener('click', function(e){ if (fbtAdd.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  if (P) render();
+
+  /* ---------- real feedback row: ← → ---------- */
+  var feed = $('#feed'), fp = $('.feed-head .prev'), fn = $('.feed-head .next');
+  function fUpdate(){ var max = feed.scrollWidth - feed.clientWidth; fp.disabled = feed.scrollLeft <= 4; fn.disabled = feed.scrollLeft >= max - 4; }
+  fp.addEventListener('click', function(){ feed.scrollBy({ left: -feed.clientWidth * 0.75, behavior: 'smooth' }); });
+  fn.addEventListener('click', function(){ feed.scrollBy({ left: feed.clientWidth * 0.75, behavior: 'smooth' }); });
+  feed.addEventListener('scroll', fUpdate, { passive: true }); addEventListener('resize', fUpdate); fUpdate();
+
+  /* ---------- tab sets (description tabs, must-read tabs): click or ←/→ keys; must-read swaps its image ---------- */
+  function tabs(listSel, onShow){
+    var list = $(listSel); if (!list) return;
+    var btns = $$('[role=tab]', list);
+    function show(i, focus){
+      btns.forEach(function(b, n){
+        var on = n === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (onShow) onShow(btns[i]);
+      if (focus) btns[i].focus();
+    }
+    btns.forEach(function(b, n){
+      b.addEventListener('click', function(){ show(n); });
+      b.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); show((n + d + btns.length) % btns.length, true);
+      });
+    });
+  }
+  tabs('.ptabs__bar');
+  tabs('.mtabs', function(b){ var src = b.dataset.img, f = $('.must__fig img'); if (src && f) f.src = src; });
+})();
+</script>

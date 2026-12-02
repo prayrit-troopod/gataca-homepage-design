@@ -58,13 +58,16 @@ section{margin-top:44px}
    .hdr-mobile is an in-page spacer the size of the full banner, so nothing below jumps.
    JS sets on .hdr-mobile__shell: --h (current height, px), --full (full banner height, px), --p (0 open → 1 folded). */
 :root{--hm-x:12px}                              /* side gap = page gutter; folded height = the bar (52px, in JS) */
-.hdr-mobile{position:relative;margin-top:8px;aspect-ratio:942/401;z-index:40}
+/* banner = the art's natural 942:401 height minus 26px (--crop): 12px off the top sky (--crop-top) and 14px off the
+   bottom edge, so the tortoise's head sits below the glass bar and the whole GATACA wordmark clears the bottom corners */
+.hdr-mobile{--crop:26px;--crop-top:12px;position:relative;margin-top:8px;z-index:40;
+     height:calc((var(--vw,100vw) - 2 * var(--hm-x)) * 401 / 942 - var(--crop))}
 .hdr-mobile__shell{--h:100%;--full:100%;--p:0;
      position:fixed;top:8px;left:var(--hm-x);right:var(--hm-x);height:var(--h);overflow:hidden;background:#14253a;
      border-radius:var(--radius-md) var(--radius-md) calc(var(--radius-md) * var(--p)) calc(var(--radius-md) * var(--p));
      box-shadow:0 14px 32px -16px rgba(0,0,0,calc(.55 * var(--p)))}
 /* banner art: drifts up a little slower than it shrinks, so the GATACA wordmark ends up behind the bar */
-.hdr-mobile__art{position:absolute;left:0;width:100%;height:var(--full);top:calc((var(--h) - var(--full)) * .78);
+.hdr-mobile__art{position:absolute;left:0;width:100%;height:calc(var(--full) + var(--crop));top:calc((var(--h) - var(--full)) * .78 - var(--crop-top));
      object-fit:cover;transform:scale(calc(1 + .08 * var(--p)));transform-origin:50% 75%}
 /* the art darkens slightly as it tucks in, so white icons stay crisp on the glass */
 .hdr-mobile__shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(10,20,34,calc(.28 * var(--p)))}
@@ -134,6 +137,9 @@ section{margin-top:44px}
 .product .usps li{display:flex;gap:5px;align-items:flex-start;padding:2px 0}
 .product .usps i{font-size:12px;flex:none;margin-top:1px}
 .product .shop{margin-top:auto}
+/* whole product card opens its product page (Shop Now link stretched over the card); the benefits list stays scrollable on top */
+.product .shop::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.product .usps{position:relative;z-index:1}
 
 /* ---------- Sam's stacks ---------- */
 .stacks h2{font-size:clamp(26px,7vw,40px);font-weight:400;line-height:1.05;letter-spacing:-.02em;padding:0 var(--pad) 0 calc(var(--pad) + 4px);margin-bottom:8px}
@@ -645,7 +651,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports liver function</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports cellular metabolism</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/biosolve-berberine">Shop Now</a>
+        <a class="shop" href="pdp.html?p=biosolve-berberine">Shop Now</a>
         <div class="price">Starting at ₹899</div>
       </article>
       <article class="product">
@@ -657,7 +663,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports your heart, liver &amp; brain health</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports homocysteine levels</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/tmg-trimethylglycine">Shop Now</a>
+        <a class="shop" href="pdp.html?p=tmg-trimethylglycine">Shop Now</a>
         <div class="price">Starting at ₹899</div>
       </article>
       <article class="product">
@@ -669,7 +675,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports antioxidant defence</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports protection from oxidative stress</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support">Shop Now</a>
+        <a class="shop" href="pdp.html?p=super-loop-5-in-1-advanced-antioxidant-support">Shop Now</a>
         <div class="price">Starting at ₹1999</div>
       </article>
       <article class="product">
@@ -682,7 +688,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Helps reduce tiredness &amp; fatigue</li>
           <li><i class="ph-fill ph-check-circle"></i>Contains liposomal vitamin C to support iron absorption</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/iron-bisglycinate-not-all-iron-supplements-are-created-equal">Shop Now</a>
+        <a class="shop" href="pdp.html?p=iron-bisglycinate-not-all-iron-supplements-are-created-equal">Shop Now</a>
         <div class="price">Starting at ₹999</div>
       </article>
       <article class="product">
@@ -695,7 +701,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Powerful antioxidant</li>
           <li><i class="ph-fill ph-check-circle"></i>Improves iron absorption</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/liposomal-vitamin-c">Shop Now</a>
+        <a class="shop" href="pdp.html?p=liposomal-vitamin-c">Shop Now</a>
         <div class="price">Starting at ₹599</div>
       </article>
       <article class="product">
@@ -707,7 +713,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Protects your DNA health</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports healthy aging</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/trans-resveratrol">Shop Now</a>
+        <a class="shop" href="pdp.html?p=trans-resveratrol">Shop Now</a>
         <div class="price">Starting at ₹999</div>
       </article>
       <article class="product">
@@ -719,7 +725,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Fuels 300+ enzymatic reactions your body runs on daily</li>
           <li><i class="ph-fill ph-check-circle"></i>Albion® TRAACS® – the world’s #1 magnesium chelate</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE">Shop Now</a>
+        <a class="shop" href="pdp.html?p=magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE">Shop Now</a>
         <div class="price">Starting at ₹1099</div>
       </article>
       <article class="product soldout">
@@ -732,7 +738,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Dual-action formula for strength &amp; endurance</li>
           <li><i class="ph-fill ph-check-circle"></i>Better ATP regeneration</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/clear-creatine-taurine">View Product</a>
+        <a class="shop" href="pdp.html?p=clear-creatine-taurine">View Product</a>
         <div class="price">Starting at ₹699</div>
       </article>
       <article class="product soldout">
@@ -745,7 +751,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Improves muscle strength &amp; recovery</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports brain function &amp; cellular energy</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/creatine">View Product</a>
+        <a class="shop" href="pdp.html?p=creatine">View Product</a>
         <div class="price">Starting at ₹599</div>
       </article>
       <article class="product soldout">
@@ -757,7 +763,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Protects your DNA health</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports healthy aging</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/trans-resveratrol-500">View Product</a>
+        <a class="shop" href="pdp.html?p=trans-resveratrol-500">View Product</a>
         <div class="price">Starting at ₹2499</div>
       </article>
       <article class="product soldout">
@@ -770,7 +776,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports mucus clearance &amp; airway comfort</li>
           <li><i class="ph-fill ph-check-circle"></i>Provides antioxidant defence</li>
         </ul>
-        <a class="shop" href="https://gataca.in/products/dear-delhi-daily-respiratory-support-gataca">View Product</a>
+        <a class="shop" href="pdp.html?p=dear-delhi-daily-respiratory-support-gataca">View Product</a>
         <div class="price">Starting at ₹599</div>
       </article>
     </div>
@@ -1006,7 +1012,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <a class="drawer__goal" href="https://gataca.in/collections/metabolism"><img src="images/goal-metabolism.jpg" alt=""><span>Metabolism &amp; Weight</span></a>
         <a class="drawer__goal" href="https://gataca.in/collections/athletic-performance"><img src="images/goal-strength-performance.jpg" alt=""><span>Strength &amp; Performance</span></a>
         <!-- no store collection for these two: Sleep -> Magnesium Bisglycinate ("Better Sleep, More Recovery"), Heart -> Trans-Resveratrol ("Better Heart") -->
-        <a class="drawer__goal" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/goal-sleep-recovery.jpg" alt=""><span>Sleep &amp; Recovery</span></a>
+        <a class="drawer__goal" href="pdp.html?p=magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/goal-sleep-recovery.jpg" alt=""><span>Sleep &amp; Recovery</span></a>
         <a class="drawer__goal" href="https://gataca.in/collections/trans-resveratrol"><img src="images/goal-heart-health.jpg" alt=""><span>Heart Health</span></a>
       </div>
     </section>
@@ -1014,13 +1020,13 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
     <section class="drawer__sec" aria-label="Supplements">
       <div class="drawer__head"><h2><b>Supplements</b></h2><div class="drawer__arrows"><button class="prev" aria-label="Previous supplements"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More supplements"><i class="ph ph-arrow-right"></i></button></div></div>
       <div class="drawer__products">
-        <a class="drawer__product" href="https://gataca.in/products/biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><small>From ₹899</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>TMG</b><small>From ₹899</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><small>From ₹1999</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/iron-bisglycinate-not-all-iron-supplements-are-created-equal"><img src="images/product-iron-bisglycinate.jpg" alt=""><b>Iron Bisglycinate</b><small>From ₹999</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/liposomal-vitamin-c"><img src="images/product-liposomal-vitamin-c.jpg" alt=""><b>Liposomal Vitamin C</b><small>From ₹599</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/trans-resveratrol"><img src="images/product-trans-resveratrol.jpg" alt=""><b>Liposomal Trans-Resveratrol</b><small>From ₹999</small></a>
-        <a class="drawer__product" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/product-magnesium-bisglycinate.jpg" alt=""><b>Magnesium Bisglycinate</b><small>From ₹1099</small></a>
+        <a class="drawer__product" href="pdp.html?p=biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="pdp.html?p=tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>TMG</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="pdp.html?p=super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><small>From ₹1999</small></a>
+        <a class="drawer__product" href="pdp.html?p=iron-bisglycinate-not-all-iron-supplements-are-created-equal"><img src="images/product-iron-bisglycinate.jpg" alt=""><b>Iron Bisglycinate</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="pdp.html?p=liposomal-vitamin-c"><img src="images/product-liposomal-vitamin-c.jpg" alt=""><b>Liposomal Vitamin C</b><small>From ₹599</small></a>
+        <a class="drawer__product" href="pdp.html?p=trans-resveratrol"><img src="images/product-trans-resveratrol.jpg" alt=""><b>Liposomal Trans-Resveratrol</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="pdp.html?p=magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/product-magnesium-bisglycinate.jpg" alt=""><b>Magnesium Bisglycinate</b><small>From ₹1099</small></a>
         <a class="drawer__product drawer__product--all" href="https://gataca.in/collections/all"><i class="ph ph-arrow-right"></i><b>Shop all</b></a>
       </div>
     </section>

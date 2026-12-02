@@ -1,0 +1,630 @@
+
+/* =========================================================
+   PRODUCT PAGE (BioSolve Berberine) - per Product-page Desktop.pdf (desktop wins where the phone PDF differs).
+   Header, menu, footer and FAQ come from the home page untouched; everything below is PDP-only.
+   ========================================================= */
+:root{--pdp-off:#f8f7f4;--pdp-beige:#efe6da;--pdp-grey:#f2f2f2;--pdp-red:#b0463f;--pdp-star:#f5b301}
+.pdp section{margin-top:0}
+.pdp .pdp-sec{margin-top:56px}
+/* no hero under the header on this page: the header is a fully rounded card */
+.page-pdp .hdr-mobile__shell{border-radius:var(--radius-md)}
+@media (min-width:1024px){ .page-pdp .hdr-desktop{border-radius:40px} }
+.pdp-sec{margin-top:56px}
+
+/* ---- breadcrumb ---- */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:18px 0 14px;padding:0 var(--pad) 0 calc(var(--pad) + 4px);font-size:14px;list-style:none}
+.crumbs li{display:flex;align-items:center}
+.crumbs li + li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);margin:0 14px}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.crumbs [aria-current]{color:var(--muted)}
+
+/* ---- top: gallery + buy box ---- */
+.pdp-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}   /* minmax(0,..): swipe rows inside must not widen the page */
+.buy,.gallery{min-width:0}
+.gallery{position:relative;background:var(--pdp-off);border-radius:var(--radius-lg);overflow:hidden;padding-bottom:22px}
+.gallery__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.gallery__track::-webkit-scrollbar{display:none}
+.gallery__slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;display:grid;place-items:center}
+.gallery__slide img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.gallery__dots{display:flex;justify-content:center;align-items:center;gap:10px}
+.gallery__dots button{width:18px;height:18px;border-radius:999px;border:1.2px solid #2a2a2a;transition:width .3s ease}
+.gallery__dots button[aria-current="true"]{width:72px}
+
+.buy__head h1{font-size:clamp(34px,9vw,44px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+.buy__head .buy__sub{margin-top:6px;font-size:clamp(17px,4.6vw,21px);font-weight:300;color:#4a4a4a;letter-spacing:-.01em}
+.buy__rating{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:10px 0;border-top:1.5px solid #c9c9c9;border-bottom:1.5px solid #c9c9c9;font-size:15px}
+.buy__stars{display:flex;gap:1px;color:var(--pdp-star);font-size:20px}
+.buy__rating b{font-weight:600}
+.buy__rating .sep{width:1px;height:18px;background:#999}
+.buy__lede{margin-top:16px;font-size:clamp(16px,4.2vw,19px);line-height:1.35;color:#1a1a1a;letter-spacing:-.01em}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;list-style:none;text-align:center}
+.benefits i{font-size:clamp(46px,12vw,58px);line-height:1}
+.benefits span{display:block;margin-top:8px;font-size:13.5px;line-height:1.25}
+
+.buy h2,.buy-h2{font-size:clamp(28px,7.6vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.packs-h{margin-top:28px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pack{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 10px 12px 12px;border-radius:16px;background:var(--pdp-off);
+      border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.pack input{position:absolute;opacity:0;pointer-events:none}
+.pack:has(input:checked){background:var(--pdp-beige)}
+.pack:has(input:focus-visible){border-color:var(--ink)}
+.pack__name{font-size:clamp(16px,4.4vw,20px);font-weight:600;line-height:1.05;letter-spacing:-.02em;padding-right:42px}
+.pack__save{position:absolute;top:10px;right:8px;background:var(--ink);color:#fff;border-radius:8px;padding:4px 6px;font-size:11px;font-weight:600;line-height:1.05;text-align:center}
+.pack__meta{margin-top:12px;font-size:11.5px;color:#333}
+.pack__was{margin-top:8px;font-size:12px;color:#7a7a7a;text-decoration:line-through}
+.pack__now{font-size:clamp(17px,4.6vw,21px);font-weight:700;letter-spacing:-.02em}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:22px;border-radius:16px;background:var(--ink);color:#fff;
+     font-size:clamp(19px,5vw,23px);font-weight:600;letter-spacing:-.01em;transition:transform .15s ease,background .2s}
+.cta:hover{background:#222}
+.cta:active{transform:scale(.99)}
+
+/* frequently bought together */
+.fbt-h{margin-top:44px}
+.fbt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;list-style:none}
+.fbt li{display:flex;flex-direction:column;align-items:center}
+.fbt__card{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--pdp-grey);border-radius:20px;padding:12px 8px 14px}
+.fbt__card img{width:58%;mix-blend-mode:multiply}
+.fbt__card b{margin-top:8px;font-size:13px;font-weight:600;line-height:1.1;min-height:2.2em;display:grid;place-items:center}
+.fbt__card hr{width:34%;border:0;border-top:1.5px solid #c6c6c6;margin:8px 0}
+.fbt__card span{font-size:13px}
+.fbt label{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-top:2px;cursor:pointer}
+.fbt input{position:absolute;opacity:0}
+.fbt label i{font-size:28px}
+.fbt label .off{display:none;color:#8a8a8a}
+.fbt input:not(:checked) ~ .on{display:none}
+.fbt input:not(:checked) ~ .off{display:inline}
+.fbt input:focus-visible ~ i{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.fbt li.is-off .fbt__card{opacity:.5}
+.fbt__total{margin-top:6px;text-align:center;font-size:14px;color:var(--muted)}
+
+/* real feedback (sample quotes) */
+.feed-head{display:flex;align-items:center;justify-content:space-between;margin-top:44px}
+.feed-head .arrows{display:flex;gap:14px}
+.feed-head button{display:grid;place-items:center;font-size:26px;padding:2px}
+.feed-head button[disabled]{opacity:.25;cursor:default}
+.feed{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;list-style:none}
+.feed::-webkit-scrollbar{display:none}
+.feed li{flex:0 0 calc((100% - 12px) / 2.1);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+         min-height:290px;padding:24px 14px;background:var(--pdp-grey);border-radius:28px}
+.feed h3{font-size:clamp(19px,5vw,22px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.feed .stars{margin:12px 0 8px;color:#6b6b6b;font-size:14px;letter-spacing:1px}
+.feed p{font-size:13px;line-height:1.3;max-width:15em}
+.feed cite{margin-top:12px;font-style:normal;font-size:12.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px}
+
+/* description tabs: black bar + grey panel */
+.ptabs{margin-top:44px}
+.ptabs__bar{display:flex;overflow-x:auto;scrollbar-width:none;background:#141414;border-radius:24px;padding:6px 8px;position:relative;z-index:1}
+.ptabs__bar::-webkit-scrollbar{display:none}
+.ptabs__bar button{flex:1 0 auto;position:relative;padding:14px 14px;color:#cfcfcf;font-size:15px;font-weight:300;white-space:nowrap}
+.ptabs__bar button + button::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1.5px;background:#7a7a7a}
+.ptabs__bar button[aria-selected="true"]{color:#fff;font-weight:600}
+.ptabs__bar button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
+.ptabs__panel{margin-top:-24px;padding:52px 22px 30px;background:var(--pdp-grey);border-radius:0 0 32px 32px;font-size:16px;line-height:1.38}
+.ptabs__panel[hidden]{display:none}
+.ptabs__panel p + p,.ptabs__panel p + ul,.ptabs__panel ul + p{margin-top:14px}
+.ptabs__panel ul{padding-left:18px}
+.ptabs__panel li + li{margin-top:6px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:26px;padding:0 !important;list-style:none}
+.points li{display:flex;align-items:center;gap:10px;margin:0 !important;font-size:14px;line-height:1.2}
+.points i{flex:none;font-size:30px}
+.ptabs__panel a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* creator videos (thumbnails) */
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;padding:0 2px}
+.reels::-webkit-scrollbar{display:none}
+.reels li{flex:0 0 calc((100% - 28px) / 2.6);scroll-snap-align:start;border-radius:28px;overflow:hidden;aspect-ratio:255/414}
+.reels img{width:100%;height:100%;object-fit:cover}
+
+/* precision banner */
+.banner-bb{position:relative;overflow:hidden;border-radius:var(--radius-lg);background:linear-gradient(100deg,#f5f1ec 0%,#efe8e0 55%,#eee7df 100%);
+           padding:34px 22px 0;min-height:420px}
+.banner-bb__copy{position:relative;z-index:1;max-width:62%}
+.banner-bb__kicker{font-size:clamp(15px,4.2vw,20px);font-weight:400;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase}
+.banner-bb h2{margin-top:6px;font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--pdp-red)}
+.banner-bb__blend{margin-top:12px;font-size:14px}
+.ingredients{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+.ingredients li{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--pdp-red);display:grid;place-items:center;text-align:center;
+                font-size:10.5px;line-height:1.1;font-weight:500;color:var(--pdp-red);padding:4px}
+/* bottle photo: faded on all four sides so its own backdrop melts into the banner */
+.banner-bb img{position:absolute;right:-6%;bottom:0;height:88%;width:auto;max-width:none;
+               -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 92%,transparent 100%);
+               -webkit-mask-composite:source-in;
+               mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 92%,transparent 100%);
+               mask-composite:intersect}
+
+/* must read: diagram card + overlapping text card with tabs */
+.must h2,.vs h2{font-size:clamp(28px,7.6vw,44px);font-weight:300;line-height:1.08;letter-spacing:-.03em;padding:0 var(--pad) 0 calc(var(--pad) + 4px)}
+.must h2 b,.vs h2 b{font-weight:700}
+.must__wrap{margin-top:22px;display:grid}
+.must__fig{background:#f0e6da;border-radius:32px 32px 0 0;padding:18px 18px 40px;display:grid;place-items:center}   /* = the diagram's own background */
+.must__fig img{width:100%;max-width:520px}
+.must__text{background:var(--pdp-off);border-radius:0 0 32px 32px;padding:0 20px 30px}
+.mtabs{display:flex;background:#fff;border-radius:14px;padding:4px 0;margin:-26px 6px 22px;position:relative;box-shadow:0 8px 20px -14px rgba(0,0,0,.25)}
+.mtabs button{flex:1;position:relative;padding:12px 4px;font-size:14px}
+.mtabs button + button::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1.5px;background:var(--ink)}
+.mtabs button[aria-selected="true"]{font-weight:600}
+.mtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:10px}
+.mpanel{font-size:16px;line-height:1.42}
+.mpanel[hidden]{display:none}
+.mpanel p + p{margin-top:16px}
+
+/* gataca vs other brands */
+.vs__card{margin-top:22px;background:var(--pdp-off);border-radius:32px;padding:22px 12px;overflow-x:auto}
+.vs table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:340px}
+.vs th,.vs td{padding:12px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid #e3ded7}
+.vs tbody tr:last-child td{border-bottom:0}
+.vs thead th{font-weight:600;font-size:12.5px}
+.vs thead th small{display:block;font-weight:500;font-size:11px;letter-spacing:.02em}
+.vs thead th span{font-size:15px;font-weight:700}
+.vs .feat{display:flex;align-items:center;gap:8px;font-weight:600}
+.vs .feat i{font-size:20px;font-weight:400}
+.vs .us{background:var(--pdp-beige);font-weight:600}
+.vs thead .us{border-radius:18px 18px 0 0;text-align:left}
+.vs tbody tr:last-child .us{border-radius:0 0 18px 18px}
+.vs .mark{display:flex;align-items:center;gap:8px}
+.vs .mark i{flex:none;font-size:22px}
+.vs .them .mark i{color:#a8a8a8}
+.vs .them{font-weight:600;color:#1a1a1a}
+
+/* phones (below desktop): banner stacks text over bottle; comparison table fits the screen */
+@media (max-width:1023px){
+  .banner-bb{padding:30px 20px 0;min-height:0}
+  .banner-bb__copy{max-width:none}
+  .ingredients{gap:6px;flex-wrap:nowrap}
+  .ingredients li{width:clamp(46px,13vw,60px);height:clamp(46px,13vw,60px);font-size:clamp(8.5px,2.3vw,10px);padding:3px}
+  .banner-bb img{position:relative;display:block;right:auto;margin:10px -20px 0 auto;height:auto;width:78%;max-width:340px}
+  .vs__card{padding:16px 8px;overflow:visible}
+  .vs table{min-width:0;table-layout:fixed;font-size:clamp(10.5px,2.9vw,12.5px)}
+  .vs th,.vs td{padding:10px 5px}
+  .vs thead th:first-child,.vs tbody th{width:31%}
+  .vs .feat{flex-direction:column;align-items:flex-start;gap:4px}
+  .vs .feat i,.vs .mark i{font-size:17px}
+  .vs .mark{gap:5px;align-items:flex-start}
+  .vs thead th span{font-size:13px}
+}
+
+/* FAQ: home page component; desktop puts the heading on the left (see desktop block) */
+.pdp .faq{margin-top:56px}
+
+/* ---- desktop ---- */
+@media (min-width:1024px){
+  .pdp .pdp-sec{margin-top:96px}
+  .crumbs{margin:26px 0 20px;padding-left:calc(var(--pad) + 52px);font-size:16px}
+  .pdp-top{grid-template-columns:minmax(0,40fr) minmax(0,48fr);gap:0 7%;align-items:start}
+  .gallery{position:sticky;top:24px;border-radius:36px;padding-bottom:28px}
+  .gallery__dots button{width:22px;height:22px}
+  .gallery__dots button[aria-current="true"]{width:96px}
+  .buy__head h1{font-size:clamp(44px,3.4vw,58px)}
+  .buy__head .buy__sub{font-size:clamp(22px,1.7vw,30px)}
+  .buy__rating{font-size:clamp(17px,1.25vw,21px);margin-top:20px;padding:14px 0}
+  .buy__stars{font-size:clamp(24px,1.8vw,30px)}
+  .buy__lede{font-size:clamp(19px,1.45vw,24px);margin-top:20px}
+  .benefits{margin-top:28px}
+  .benefits i{font-size:clamp(58px,4.4vw,76px)}
+  .benefits span{font-size:clamp(14px,1.05vw,17px)}
+  .buy h2,.buy-h2{font-size:clamp(32px,2.4vw,40px)}
+  .packs{gap:clamp(14px,3.2vw,56px)}
+  .pack{padding:16px 14px 18px;border-radius:18px}
+  .pack__name{font-size:clamp(18px,1.4vw,22px)}
+  .pack__save{top:12px;right:10px;font-size:12px;padding:5px 7px}
+  .pack__meta{font-size:12.5px}
+  .pack__now{font-size:clamp(20px,1.5vw,24px)}
+  .cta{min-height:58px;font-size:clamp(20px,1.5vw,25px)}
+  .fbt{gap:clamp(14px,3.2vw,56px)}
+  .fbt__card{padding:16px 10px 16px}
+  .fbt__card b{font-size:14px}
+  .feed li{flex-basis:calc((100% - 24px) / 3);min-height:clamp(300px,24vw,400px)}
+  .feed-head{margin-top:56px}
+  .feed-head button{font-size:30px}
+  .ptabs{margin-top:72px}
+  .ptabs__bar{border-radius:30px;padding:10px 12px}
+  .ptabs__bar button{font-size:clamp(16px,1.25vw,20px)}
+  .ptabs__panel{padding:64px clamp(28px,4.4vw,72px) 44px;font-size:clamp(17px,1.3vw,21px);border-radius:0 0 44px 44px}
+  .points li{font-size:clamp(14px,1.05vw,17px)}
+
+  .reels{gap:clamp(16px,3.6vw,60px);padding:0}
+  .reels li{flex-basis:calc((100% - 4 * clamp(16px,3.6vw,60px)) / 5)}
+
+  .banner-bb{min-height:clamp(440px,35vw,620px);padding:0 0 0 clamp(48px,8vw,140px);display:flex;align-items:center;border-radius:48px}
+  .banner-bb__copy{max-width:58%}
+  .banner-bb__kicker{font-size:clamp(28px,2.6vw,44px)}
+  .banner-bb h2{font-size:clamp(52px,5vw,86px);margin-top:4px}
+  .banner-bb__blend{font-size:clamp(20px,1.7vw,28px);margin-top:18px}
+  .ingredients{gap:clamp(14px,1.8vw,30px);margin-top:clamp(24px,2.6vw,44px)}
+  .ingredients li{width:clamp(84px,7vw,116px);height:clamp(84px,7vw,116px);font-size:clamp(12px,.9vw,14px);border-width:2px}
+  .banner-bb img{right:5%;height:100%}
+
+  /* must read: beige diagram card overlaps the larger off-white text card (as in the PDF) */
+  .must__wrap{grid-template-columns:42fr 58fr;margin-top:40px;position:relative}
+  .must__wrap::before{content:"";position:absolute;left:20%;right:0;top:0;bottom:0;background:var(--pdp-off);border-radius:48px;z-index:0}
+  .must__fig{position:relative;z-index:1;align-self:center;margin:38px 0;border-radius:40px;padding:clamp(24px,3vw,48px)}
+  .must__text{position:relative;z-index:1;background:none;border-radius:0;padding:clamp(28px,3vw,44px) clamp(36px,4vw,64px) clamp(36px,3.4vw,52px) clamp(28px,3vw,44px)}
+  .mtabs{margin:0 0 26px;background:var(--pdp-beige);box-shadow:none;border-radius:16px;max-width:600px}
+  .mtabs button{font-size:16px;padding:12px 6px}
+  .mpanel{font-size:clamp(16px,1.2vw,19px);line-height:1.32}
+  .must h2,.vs h2{padding-left:calc(var(--pad) + 4px)}
+
+  .vs__card{margin-top:30px;padding:clamp(28px,3vw,48px) clamp(40px,5vw,84px);border-radius:48px}
+  .vs table{font-size:clamp(15px,1.1vw,18px)}
+  .vs th,.vs td{padding:clamp(14px,1.2vw,20px) clamp(14px,1.8vw,30px)}
+  .vs thead th{font-size:clamp(16px,1.15vw,19px)}
+  .vs thead th small{font-size:14px}
+  .vs thead th span{font-size:clamp(19px,1.4vw,23px)}
+  .vs .feat i{font-size:24px}
+  .vs .mark i{font-size:26px}
+  .vs thead .us{border-radius:24px 24px 0 0}
+  .vs tbody tr:last-child .us{border-radius:0 0 24px 24px}
+
+  .pdp .faq{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:40px;align-items:start;margin-top:72px}
+  .pdp .faq .sec-head h2 br{display:inline}
+  .pdp .faq-list{display:block}
+}
+
+/* =========================================================
+   BUY COLUMN RHYTHM - sizing/spacing pass after the Apple DESIGN.md (awesome-design-md):
+   8px spacing scale (8/12/16/24/32/48), body 17px/1.47, captions 14px, small line icons,
+   compact utility cards (18px radius) with hairlines, tight headline tracking.
+   Gataca's black CTA, beige and Jost stay (no Apple blue).
+   ========================================================= */
+.buy{--gap-block:40px}
+.buy__head h1{letter-spacing:-.03em}
+.buy__head .buy__sub{margin-top:4px}
+.buy__rating{margin-top:16px;padding:12px 0;border-width:1px;border-color:#e0e0e0;font-size:14px;gap:6px 12px}
+.buy__stars{font-size:17px}
+.buy__lede{margin-top:16px;font-size:16px;line-height:1.47;color:#333}
+
+/* benefits: one compact card, three columns with hairline dividers, 32px icons */
+.benefits{margin-top:20px;gap:0;background:var(--pdp-off);border-radius:18px;padding:14px 4px}
+.benefits li{padding:0 8px}
+.benefits li + li{border-left:1px solid #e3ded7}
+.benefits i{font-size:32px}
+.benefits span{margin-top:6px;font-size:12.5px;line-height:1.3;color:#333}
+
+.buy h2,.buy-h2{font-size:clamp(22px,6vw,26px);letter-spacing:-.025em}
+.packs-h{margin-top:32px}
+.packs{gap:8px;margin-top:12px}
+.pack{padding:12px 10px;border-radius:18px;border:1px solid #e6e1da;background:#fff}
+.pack:has(input:checked){background:var(--pdp-beige);border-color:#d9cdbd}
+.pack__name{font-size:15px;line-height:1.15;padding-right:40px}
+.pack__save{top:10px;right:8px;font-size:10.5px;padding:3px 6px;border-radius:7px}
+.pack__meta{margin-top:10px;font-size:11.5px;color:#555}
+.pack__was{margin-top:6px;font-size:11.5px}
+.pack__now{font-size:18px}
+.cta{min-height:52px;margin-top:16px;border-radius:14px;font-size:17px}
+
+.fbt-h{margin-top:var(--gap-block)}
+.fbt{gap:8px;margin-top:12px}
+.fbt__card{padding:12px 8px;border-radius:18px}
+.fbt__card img{width:50%}
+.fbt__card b{margin-top:6px;font-size:12.5px}
+.fbt__card hr{margin:6px 0}
+.fbt__card span{font-size:12.5px}
+.fbt label{width:40px;height:40px}
+.fbt label i{font-size:24px}
+.fbt__total{margin-top:8px;font-size:13px}
+
+.feed-head{margin-top:var(--gap-block)}
+.feed-head button{font-size:22px}
+.feed{gap:8px;margin-top:12px}
+.feed li{flex-basis:calc((100% - 8px) / 2.15);min-height:220px;padding:20px 14px;border-radius:18px}
+.feed h3{font-size:18px}
+.feed .stars{margin:8px 0 6px;font-size:12px}
+.feed p{font-size:13px;line-height:1.4}
+.feed cite{margin-top:10px;font-size:12px}
+
+.ptabs{margin-top:var(--gap-block)}
+.ptabs__bar{border-radius:18px;padding:4px 6px}
+.ptabs__bar button{padding:12px 12px;font-size:14px}
+.ptabs__panel{margin-top:-18px;padding:38px 20px 24px;border-radius:0 0 18px 18px;font-size:15px;line-height:1.47}
+.points{gap:12px;margin-top:20px}
+.points li{font-size:13px}
+.points i{font-size:24px}
+
+@media (min-width:1024px){
+  .pdp-top{grid-template-columns:minmax(0,44fr) minmax(0,46fr);gap:0 6%}
+  .buy{--gap-block:48px;max-width:640px}
+  .buy__head h1{font-size:clamp(40px,3vw,50px)}
+  .buy__head .buy__sub{font-size:clamp(19px,1.35vw,22px)}
+  .buy__rating{font-size:15px}
+  .buy__stars{font-size:19px}
+  .buy__lede{font-size:17px}
+  .benefits{margin-top:24px;padding:16px 8px}
+  .benefits i{font-size:34px}
+  .benefits span{font-size:13.5px}
+  .buy h2,.buy-h2{font-size:28px}
+  .packs-h{margin-top:40px}
+  .packs,.fbt{gap:12px}
+  .pack{padding:14px 12px}
+  .pack__name{font-size:17px}
+  .pack__now{font-size:20px}
+  .cta{min-height:54px;font-size:18px}
+  .fbt__card{padding:14px 10px}
+  .fbt__card b{font-size:13.5px}
+  .feed li{flex-basis:calc((100% - 16px) / 3);min-height:240px}
+  .feed h3{font-size:19px}
+  .ptabs__bar button{font-size:15px;padding:12px 14px}
+  .ptabs__panel{padding:44px 32px 30px;font-size:16px}
+  .points li{font-size:14px}
+}
+
+/* phones/tablets: product photos edge to edge in a tall 2:3 frame (like beminimalist.co's PDP);
+   bottle shots fill the frame, text graphics (how to take, facts, CoA) show whole */
+@media (max-width:1023px){
+  .gallery{margin:0 calc(-1 * var(--wrap-x,12px));border-radius:0;padding-bottom:14px}
+  .gallery__slide{aspect-ratio:2/3}
+  .gallery__slide img{width:100%;height:100%;object-fit:cover}
+  .gallery__slide img.is-graphic{object-fit:contain;padding:0 6px}
+  .gallery__dots{margin-top:2px}
+}
+@media (min-width:768px) and (max-width:1023px){ .gallery{--wrap-x:16px} .gallery__slide{aspect-ratio:4/5} }
+
+/* =========================================================
+   GALLERY LAYOUT (after beminimalist.co's PDP): tall 2:3 main photo; thumbnails 5:6 with a thin border on the
+   active one. Phones: thumbnail row under the photo. Desktop: thumbnail column to the LEFT of the photo.
+   ========================================================= */
+.gallery__dots{display:none}
+.gallery{display:flex;flex-direction:column;gap:10px;background:none;padding-bottom:0}
+.gallery__track{background:var(--pdp-off)}
+.gallery__thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 var(--wrap-x,12px)}
+.gallery__thumbs::-webkit-scrollbar{display:none}
+.gallery__thumbs button{flex:none;width:60px;aspect-ratio:5/6;padding:2px;border-radius:10px;border:1.5px solid transparent;background:none;transition:border-color .2s}
+.gallery__thumbs button[aria-current="true"]{border-color:var(--ink)}
+.gallery__thumbs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gallery__thumbs img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:var(--pdp-off);mix-blend-mode:multiply}
+.gallery__thumbs img.is-graphic{object-fit:contain}
+
+@media (min-width:1024px){
+  /* thumbs column | main photo; the photo keeps 2:3 but never taller than the screen (the gallery is sticky) */
+  .gallery{flex-direction:row-reverse;align-items:flex-start;justify-content:flex-end;gap:14px;border-radius:0}
+  .gallery__track{flex:none;width:min(calc(100% - 86px),calc((100svh - 56px) * 2 / 3));border-radius:20px}
+  .gallery__slide{aspect-ratio:2/3}
+  .gallery__slide img{width:100%;height:100%;object-fit:cover}
+  .gallery__slide img.is-graphic{object-fit:contain;padding:0 14px}
+  .gallery__thumbs{flex-direction:column;flex:none;width:72px;gap:10px;padding:0;overflow:visible}
+  .gallery__thumbs button{width:72px}
+}
+
+/* =========================================================
+   TITLE PLACEMENT: phones show title + tagline ABOVE the photo, so both are on screen on landing;
+   desktop keeps them at the top of the right column (grid areas), gallery spans both rows.
+   ========================================================= */
+.pdp-top{row-gap:0}
+.buy__head{margin-bottom:12px}
+.buy__head h1{font-size:clamp(28px,8vw,36px)}
+.buy__head .buy__sub{font-size:clamp(15px,4.2vw,18px)}
+.pdp-top > .gallery{margin-bottom:20px}
+.buy__rating{margin-top:0}
+@media (max-width:1023px){
+  .crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;margin:14px 0 10px;font-size:12.5px}
+  .crumbs li:last-child{min-width:0;overflow:hidden}
+  .crumbs li:last-child span{overflow:hidden;text-overflow:ellipsis}
+  .buy__head{padding:0 2px}
+}
+@media (min-width:1024px){
+  .pdp-top{grid-template-columns:minmax(0,44fr) minmax(0,46fr);grid-template-areas:"gal head" "gal buy";grid-template-rows:auto 1fr}
+  .pdp-top > .gallery{grid-area:gal;margin-bottom:0}
+  .buy__head{grid-area:head;max-width:640px;margin-bottom:16px}
+  .buy{grid-area:buy}
+  .buy__head h1{font-size:clamp(40px,3vw,50px)}
+  .buy__head .buy__sub{font-size:clamp(19px,1.35vw,22px)}
+}
+
+/* =========================================================
+   PHONES: title + tagline stay BELOW the photo; the photo and thumbnail row are sized from the screen height
+   so the title and tagline are still on screen when the page opens.
+   ~320px = header (~131, banner cropped 26px) + breadcrumb (~41) + thumbnails + gaps (~74) + title/tagline (~64) + breathing room.
+   ========================================================= */
+@media (max-width:1023px){
+  .pdp-top > .gallery{order:-1;margin-bottom:14px}
+  .gallery{gap:8px}
+  .gallery__slide{aspect-ratio:auto;height:clamp(260px,calc(100svh - 324px),563px)}
+  .gallery__thumbs button{width:50px;padding:2px}
+}
+
+/* =========================================================
+   ONE PRIMARY CTA: the pack's black "Add To Cart" is the only filled button.
+   The Frequently Bought Together button is secondary: outlined, shorter, smaller type, price inside the label.
+   ========================================================= */
+.cta--ghost{min-height:44px;margin-top:12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);
+            border-radius:999px;font-size:15px;font-weight:600}
+.cta--ghost:hover{background:var(--ink);color:#fff}
+.cta--ghost[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.cta--ghost[aria-disabled="true"]:hover{background:transparent;color:var(--ink)}
+.cta--ghost span{opacity:.5;margin:0 2px}
+.fbt__total:empty{display:none}
+@media (min-width:1024px){ .cta--ghost{min-height:46px;font-size:16px} }
+
+/* =========================================================
+   FREQUENTLY BOUGHT TOGETHER as one bundle card (after the Apple DESIGN.md buy-bar pattern):
+   products on white tiles inside a soft card; a summary row with the running total on the left and a quiet
+   secondary "Add bundle" button on the right (white, hairline border, same radius as the primary button).
+   The pack's black "Add To Cart" stays the page's only filled button.
+   ========================================================= */
+.cta--ghost{display:none}
+.fbt-box{margin-top:12px;background:var(--pdp-off);border-radius:20px;padding:10px 10px 12px}
+.fbt-box .fbt{margin-top:0}
+.fbt-box .fbt__card{background:#fff}
+.fbt-box .fbt__card img{mix-blend-mode:normal}
+.fbt-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:12px 4px 0 6px;border-top:1px solid #e6e1da}
+.fbt-sum__price{display:flex;flex-direction:column;line-height:1.15}
+.fbt-sum__price small{font-size:12.5px;color:var(--muted)}
+.fbt-sum__price b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.fbt-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;
+         background:#fff;color:var(--ink);border:1px solid #d6d0c7;font-size:15px;font-weight:600;letter-spacing:-.01em;
+         transition:border-color .2s,transform .15s ease}
+.fbt-add i{font-size:16px}
+.fbt-add:hover{border-color:var(--ink)}
+.fbt-add:active{transform:scale(.97)}
+.fbt-add[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.fbt-add[aria-disabled="true"]:hover{border-color:#d6d0c7}
+.fbt-add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (min-width:1024px){
+  .fbt-box{padding:12px 12px 14px}
+  .fbt-sum__price b{font-size:22px}
+  .fbt-add{min-height:46px;padding:0 22px;font-size:16px}
+}
+
+/* =========================================================
+   SIZE SWITCH (30 / 60 capsules) above the pack cards: small segmented pill, beige when selected
+   ========================================================= */
+.sizes{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:999px;background:var(--pdp-off);border:1px solid #e6e1da}
+.size{position:relative;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;cursor:pointer;color:#444;transition:background .2s,color .2s}
+.size input{position:absolute;opacity:0;pointer-events:none}
+.size:has(input:checked){background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.size:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =========================================================
+   STICKY ADD TO CART (redesign, same features as gataca.in): frosted white bar with a beige notice strip on top.
+   Phones: full width at the bottom, two rows (product + price + qty / option + Add To Cart).
+   Desktop: one floating row (product · price · option · qty · Add To Cart).
+   ========================================================= */
+#packs{scroll-margin-top:84px}
+.sticky-atc{position:fixed;z-index:45;left:0;right:0;bottom:0;overflow:hidden;
+            background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+            border-top:1px solid rgba(0,0,0,.08);box-shadow:0 -12px 32px -18px rgba(0,0,0,.28);
+            padding-bottom:env(safe-area-inset-bottom);
+            transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.75,.15,1)}
+.sticky-atc.is-on{transform:none}
+@media (prefers-reduced-motion:reduce){.sticky-atc{transition:none}}
+
+.sticky-atc__notice{position:relative;height:26px;background:var(--pdp-beige);font-size:12px;font-weight:500;color:#2a2a2a}
+.sticky-atc__notice span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;
+                         opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.sticky-atc__notice span.is-active{opacity:1;transform:none}
+.sticky-atc__notice i{font-size:14px}
+
+.sticky-atc__row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"img info qty" "sel sel btn";
+                 align-items:center;gap:8px 10px;padding:10px 12px 12px}
+.sticky-atc__img{grid-area:img;width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--pdp-off);mix-blend-mode:multiply}
+.sticky-atc__info{grid-area:info;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.sticky-atc__name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-atc__price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sticky-atc__price b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.sticky-atc__price s{font-size:12px;color:#8a8a8a}
+.sticky-atc__price em{font-style:normal;font-size:11px;font-weight:600;color:#1f7a4d}
+
+.sticky-atc__select{grid-area:sel;position:relative;display:block;min-width:0}
+.sticky-atc__select select{width:100%;height:44px;padding:0 34px 0 14px;border-radius:12px;border:1px solid #d6d0c7;background:#fff;
+                           font:inherit;font-size:13.5px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.sticky-atc__select i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.sticky-atc__select select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+.qty{grid-area:qty;display:flex;align-items:center;height:36px;border:1px solid #d6d0c7;border-radius:999px;background:#fff}
+.qty button{width:34px;height:100%;display:grid;place-items:center;font-size:14px;border-radius:999px}
+.qty button[disabled]{opacity:.3;cursor:default}
+.qty output{min-width:18px;text-align:center;font-size:14px;font-weight:600}
+.qty button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+
+.sticky-atc__btn{grid-area:btn;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:14px;
+                 background:var(--ink);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .15s ease}
+.sticky-atc__btn:active{transform:scale(.97)}
+.sticky-atc__btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+@media (min-width:1024px){
+  .sticky-atc{left:50%;right:auto;bottom:20px;width:min(1040px,calc(100% - 40px));padding-bottom:0;
+              border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.32);
+              transform:translate(-50%,calc(100% + 40px))}
+  .sticky-atc.is-on{transform:translate(-50%,0)}
+  .sticky-atc__notice{height:28px;font-size:12.5px}
+  .sticky-atc__row{grid-template-columns:52px minmax(0,1fr) 250px auto auto;grid-template-areas:"img info sel qty btn";gap:14px;padding:12px 12px 12px 14px}
+  .sticky-atc__img{width:52px;height:52px}
+  .sticky-atc__name{font-size:16px}
+  .sticky-atc__price b{font-size:18px}
+  .qty{height:46px}
+  .qty button{width:40px}
+  .sticky-atc__select select{height:46px;font-size:14px}
+  .sticky-atc__btn{height:48px;padding:0 30px;font-size:16px}
+}
+
+/* sticky bar photo: show the whole bottle (portrait image fitted inside the square tile, not cropped) */
+.sticky-atc__img{object-fit:contain;padding:6px;background:var(--pdp-off)}   /* same tile size; bottle zoomed out with room around it */
+
+/* =========================================================
+   BENEFITS ROW (per the product page PDFs): the PDF's own line icons, label underneath, no card or dividers
+   ========================================================= */
+.benefits{background:none;border-radius:0;padding:0;margin-top:22px;gap:12px;align-items:start}
+.benefits li{padding:0;display:flex;flex-direction:column;align-items:center}
+.benefits li + li{border-left:0}
+.benefits img{height:48px;width:auto;max-width:100%}
+.benefits span{margin-top:10px;font-size:13px;line-height:1.3;color:#1a1a1a}
+@media (min-width:1024px){
+  .benefits{margin-top:26px;gap:24px}
+  .benefits img{height:58px}
+  .benefits span{font-size:14.5px}
+}
+
+/* =========================================================
+   PRECISION BANNER - matched to the PDFs.
+   Desktop (Product-page Desktop.pdf): tall card, big kicker + red headline + blend line, 4 large empty outlined
+   circles, large bottle with capsules on the right. Phone (Product page mobile.pdf): text and bottle side by side,
+   stacked short lines, circles in a small 2x2 cluster.
+   ========================================================= */
+.ingredients li{padding:0;font-size:0}
+@media (min-width:1024px){
+  .banner-bb{min-height:clamp(520px,44vw,720px);padding:0 0 0 clamp(60px,8.6vw,150px);align-items:center}
+  .banner-bb__copy{max-width:56%}
+  .banner-bb__kicker{font-size:clamp(30px,2.75vw,46px);font-weight:400;letter-spacing:-.025em}
+  .banner-bb h2{font-size:clamp(56px,5.3vw,90px);line-height:1;letter-spacing:-.045em;margin-top:2px}
+  .banner-bb__blend{font-size:clamp(20px,1.85vw,31px);margin-top:clamp(16px,1.6vw,26px)}
+  .ingredients{gap:clamp(18px,2.6vw,44px);margin-top:clamp(26px,2.6vw,44px);flex-wrap:nowrap}
+  .ingredients li{width:clamp(88px,8vw,132px);height:clamp(88px,8vw,132px);border-width:2px}
+  .banner-bb img{right:3%;bottom:5%;height:90%}
+}
+@media (max-width:1023px){
+  .banner-bb{position:relative;min-height:clamp(290px,78vw,420px);padding:26px 0 22px 18px;display:block}
+  .banner-bb__copy{position:relative;z-index:1;max-width:50%}
+  .banner-bb__kicker{font-size:clamp(13px,3.7vw,18px);line-height:1.12;letter-spacing:-.01em}
+  .banner-bb__kicker span,.banner-bb h2 span{display:block}
+  .banner-bb h2{font-size:clamp(28px,8vw,40px);line-height:1;margin-top:4px}
+  .banner-bb__blend{font-size:clamp(11px,3vw,14px);margin-top:10px}
+  .ingredients{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 10px;margin-top:14px}
+  .ingredients li{width:clamp(40px,11vw,56px);height:clamp(40px,11vw,56px)}
+  .ingredients li:nth-child(even){transform:translateY(10px)}   /* gentle zig-zag like the phone PDF cluster */
+  .banner-bb img{position:absolute;margin:0;right:-16%;bottom:0;top:auto;height:92%;width:auto;max-width:none}   /* bottle in the right half, clear of the headline */
+}
+
+/* =========================================================
+   PRECISION BANNER on phones - measured from Product page mobile.pdf and scaled to the card width.
+   --u = 1 PDF unit (card is 351 units wide at 375px). Card ~351x275, light kicker on 3 lines, 2-line red headline,
+   small blend line, 5 circles in a 2-1-2 cluster with a bigger middle one, bottle in the right half.
+   ========================================================= */
+.ingredients .m-only{display:none}
+@media (max-width:1023px){
+  .banner-bb{--u:calc((var(--vw,100vw) - 24px) / 351);min-height:0;aspect-ratio:351/275;padding:calc(var(--u) * 30) 0 0 calc(var(--u) * 37);
+             border-radius:16px}
+  .banner-bb__copy{max-width:calc(var(--u) * 170)}
+  .banner-bb__kicker{font-size:calc(var(--u) * 14);font-weight:300;line-height:1.3;letter-spacing:-.01em}
+  .banner-bb h2{font-size:calc(var(--u) * 21.5);line-height:1.2;letter-spacing:-.035em;margin-top:calc(var(--u) * 9)}
+  .banner-bb__blend{font-size:calc(var(--u) * 10.5);margin-top:calc(var(--u) * 12)}
+  /* 2-1-2 cluster: small | big (middle, lower) | small */
+  .ingredients{display:block;position:relative;width:calc(var(--u) * 108);height:calc(var(--u) * 78);margin-top:calc(var(--u) * 10);gap:0}
+  .ingredients .m-only{display:block}
+  .ingredients li{position:absolute;width:calc(var(--u) * 32);height:calc(var(--u) * 32);border-width:1.5px;transform:none}
+  .ingredients li:nth-child(even){transform:none}
+  .ingredients li:nth-child(1){left:0;top:0}
+  .ingredients li:nth-child(2){left:0;top:calc(var(--u) * 43)}
+  .ingredients li:nth-child(3){left:calc(var(--u) * 33);top:calc(var(--u) * 16);width:calc(var(--u) * 42);height:calc(var(--u) * 42)}
+  .ingredients li:nth-child(4){left:calc(var(--u) * 75);top:0}
+  .ingredients li:nth-child(5){left:calc(var(--u) * 75);top:calc(var(--u) * 43)}
+  .banner-bb img{position:absolute;margin:0;top:auto;right:-9%;bottom:6%;height:89%;width:auto;max-width:none}
+}
+
+/* =========================================================
+   DATA-DRIVEN PRODUCTS (pdp.html?p=<handle>): pieces only other products use
+   ========================================================= */
+.benefits i{font-size:40px;line-height:1}
+.buy__new{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pdp-beige)}
+.use-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:14px;margin-top:22px;padding:0 !important;list-style:none;text-align:center}
+.use-icons li{margin:0 !important;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:1.25}
+.use-icons img{width:54px;height:54px;object-fit:contain;mix-blend-mode:multiply}
+.faq-item .faq-a{padding:0 44px 18px 0;font-size:clamp(13.5px,3.6vw,15px);line-height:1.5;color:var(--muted)}
+.faq-item .faq-a ul{padding-left:18px}
+.faq-more{display:block;margin:18px auto 0;min-height:44px;padding:0 22px;border-radius:14px;border:1px solid #d6d0c7;background:#fff;font-size:15px;font-weight:600}
+.faq-more:hover{border-color:var(--ink)}
+.cta.is-soldout,.sticky-atc__btn.is-soldout{background:#bdbab5;color:#fff;cursor:not-allowed}
+.vs .feat{gap:0}
+[hidden]{display:none !important}
+@media (min-width:1024px){ .pdp .faq-more{grid-column:2;justify-self:start;margin-left:0} .use-icons img{width:64px;height:64px} .use-icons li{font-size:14px} }
