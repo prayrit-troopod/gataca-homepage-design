@@ -50,12 +50,43 @@ section{margin-top:44px}
 .sec-head h2 b{font-weight:600}
 .sec-head .arrow{font-size:22px;flex:none}
 
-/* ---------- Header / hero banner ---------- */
-.banner{position:relative;border-radius:var(--radius-md) var(--radius-md) 0 0;overflow:hidden;margin-top:8px;background:#1b2a3a}
-.banner img{width:100%;aspect-ratio:942/401;object-fit:cover}
-.nav{position:absolute;top:8px;left:11px;right:9px;height:34px;background:#fff;border-radius:10px;
-     display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:20px}
-.nav .right{display:flex;gap:12px}
+/* ---------- HEADER – MOBILE (hidden from 1024px) ---------- */
+/* The tortoise banner belongs to the header, not the hero. The header is pinned to the top of the
+   screen; as you scroll, the banner eases up (slowly, it trails the scroll) and folds into the glass
+   bar (card--glass style) until only the bar is left, with the banner still showing through its
+   frosted glass. The hero scrolls up underneath.
+   .hdr-mobile is an in-page spacer the size of the full banner, so nothing below jumps.
+   JS sets on .hdr-mobile__shell: --h (current height, px), --full (full banner height, px), --p (0 open → 1 folded). */
+:root{--hm-x:12px}                              /* side gap = page gutter; folded height = the bar (52px, in JS) */
+.hdr-mobile{position:relative;margin-top:8px;aspect-ratio:942/401;z-index:40}
+.hdr-mobile__shell{--h:100%;--full:100%;--p:0;
+     position:fixed;top:8px;left:var(--hm-x);right:var(--hm-x);height:var(--h);overflow:hidden;background:#14253a;
+     border-radius:var(--radius-md) var(--radius-md) calc(var(--radius-md) * var(--p)) calc(var(--radius-md) * var(--p));
+     box-shadow:0 14px 32px -16px rgba(0,0,0,calc(.55 * var(--p)))}
+/* banner art: drifts up a little slower than it shrinks, so the GATACA wordmark ends up behind the bar */
+.hdr-mobile__art{position:absolute;left:0;width:100%;height:var(--full);top:calc((var(--h) - var(--full)) * .78);
+     object-fit:cover;transform:scale(calc(1 + .08 * var(--p)));transform-origin:50% 75%}
+/* the art darkens slightly as it tucks in, so white icons stay crisp on the glass */
+.hdr-mobile__shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(10,20,34,calc(.28 * var(--p)))}
+.hdr-mobile__bar{position:absolute;z-index:1;
+     top:calc(8px * (1 - var(--p)));left:calc(11px * (1 - var(--p)));right:calc(9px * (1 - var(--p)));
+     height:calc(44px + 8px * var(--p));
+     display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:22px;color:#fff;
+     border-radius:calc(14px + 6px * var(--p));
+     background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+     /* frost eases off as the banner tucks in, so the tortoise + wordmark still read through the bar */
+     -webkit-backdrop-filter:blur(calc(14px - 10px * var(--p))) saturate(160%);backdrop-filter:blur(calc(14px - 10px * var(--p))) saturate(160%);
+     border:1px solid rgba(255,255,255,.36);
+     box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -14px rgba(0,0,0,.35)}
+.hdr-mobile__menu,.hdr-mobile__right a{display:grid;place-items:center;width:32px;height:32px}
+.hdr-mobile__right{display:flex;gap:6px}
+/* no backdrop-filter support: a solid navy bar so the icons stay readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .hdr-mobile__bar{background:rgba(20,37,58,.88)}
+}
+
+/* ---------- HEADER – DESKTOP (shown from 1024px; styles in the desktop block) ---------- */
+.hdr-desktop{display:none}
 
 .hero{background:linear-gradient(180deg,var(--hero-top) 0%,#d9d2c4 55%,var(--hero-bottom) 100%);
       border-radius:0 0 var(--radius-md) var(--radius-md);overflow:hidden;padding-bottom:28px}
@@ -78,11 +109,18 @@ section{margin-top:44px}
 .goal:nth-child(2) span{left:14%;right:1%}
 
 /* ---------- Products ---------- */
-.products{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 2px}
+/* one swipeable row (also driven by the ← → arrows); ~2.2 cards visible on phones so the next one peeks */
+.products{gap:9px;padding:0 2px 8px}
+.products .product{width:calc((100% - 2 * 9px) / 2.2)}
+/* ← → arrow pair in a section heading; an arrow fades when there is nothing more that way */
+.sec-head .arrows{display:flex;gap:14px;flex:none}
+.sec-head button.arrow{display:grid;place-items:center;padding:2px}
+.sec-head button.arrow[disabled]{opacity:.25;cursor:default}
 .product{position:relative;background:var(--card);border-radius:var(--radius-lg);padding:34px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .product .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:3px 11px;border-radius:999px}
 .product h3{font-size:clamp(15px,4.2vw,20px);font-weight:600;line-height:1.05;letter-spacing:-.02em;min-height:2.1em}
-.product img{width:72%;margin:10px 0 14px}
+.product img{width:72%;margin:10px 0 14px;mix-blend-mode:multiply}   /* photos are on pure white: multiply melts it into the card grey */
+.product.soldout img{opacity:.55}
 .product .shop{background:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:600}
 .product .price{font-size:12px;margin-top:14px;color:var(--muted)}
 /* rating + USP list (as on gataca.in product cards) */
@@ -102,6 +140,8 @@ section{margin-top:44px}
 .stacks h2 em{font-style:italic}
 .stacks h2 b{font-weight:600}
 .sam{width:100%;padding:0 2px}
+.sam-pic{display:block}
+.stack-bg{display:none}
 .stack-card{border-radius:var(--radius-lg);text-align:center;padding:34px 20px 22px;margin-top:20px;overflow:hidden}
 .stack-card.am{background:#fff;box-shadow:0 10px 40px -18px rgba(0,0,0,.18)}
 .stack-card.pm{background:var(--dark);color:#fff}
@@ -119,10 +159,42 @@ section{margin-top:44px}
 /* ---------- Our goal / story ---------- */
 .eyebrow{font-size:16px;padding:0 0 4px calc(var(--pad) + 4px)}
 .eyebrow b{font-weight:600}
-.story-card{background:var(--card);border-radius:var(--radius-lg);overflow:hidden;margin:0 2px}
-.story-card img{width:100%;aspect-ratio:897/660;object-fit:cover;border-radius:var(--radius-lg)}
-.story-card .body{padding:36px 34px 46px;font-size:clamp(13px,3.5vw,16px);color:#222}
-.story-card .body p + p{margin-top:12px}
+/* Same design on every screen (per Home-page Desktop.pdf): bold one-line-ish heading, off-white card,
+   runner photo with the tab's words on it, beige tab bar, copy. Phones stack photo → tabs → copy;
+   desktop puts the photo left and tabs + copy right (see the desktop block). */
+.podcast picture{display:block}
+.our-goal .eyebrow,.our-goal .sec-head .arrow{display:none}
+.our-goal .sec-head h2{font-weight:700;letter-spacing:-.03em}
+.our-goal .sec-head h2 br{display:none}
+/* Phones: the whole section (heading → card bottom) fits one screen under the pinned header (~72px).
+   The section is a screen tall; the photo takes whatever height the text and tabs leave (130px min,
+   its natural shape max). min-height:min-content means it can grow rather than overflow on tiny screens. */
+.our-goal{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:min-content}
+.our-goal .sec-head{flex:none;margin-bottom:12px}
+.story-card{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+            background:#f9f8f4;border-radius:var(--radius-lg);margin:0 2px;padding:6px}
+.story-media{position:relative;flex:1 1 0;min-height:130px;max-height:calc((100vw - 36px) * 506 / 702);
+             border-radius:calc(var(--radius-lg) - 6px);overflow:hidden}
+.story-media picture{position:absolute;inset:0}
+.story-card .story-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+.story-label{position:absolute;left:9%;top:50%;transform:translateY(-50%);margin:0;color:#fff;
+             font-size:clamp(24px,7.4vw,40px);font-weight:300;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.story-label b{font-weight:600}
+.story-card .body{flex:none;padding:12px 10px 14px;font-size:clamp(13.5px,3.6vw,15px);line-height:1.38;color:#1a1a1a}
+.story-tabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;background:#f0e6da;border-radius:12px;margin-bottom:12px;padding:3px 0}
+.story-tabs button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+                   padding:4px 6px;font-size:clamp(12px,3.3vw,14px);line-height:1.15;letter-spacing:-.01em;color:#1a1a1a;position:relative}
+.story-tabs button + button::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1.5px;background:#1a1a1a}
+.story-tabs button[aria-selected="true"]{font-weight:600}
+.story-tabs button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-4px;border-radius:10px}
+.story-card .body p + p{margin-top:.7em}
+/* all three tabs' copy share one cell: the card is as tall as the longest tab, so the photo never resizes on a tab switch */
+.story-panels{display:grid}
+.story-panel{grid-area:1/1}
+.story-panel:not(.is-active){visibility:hidden}
+.story-panel.is-active{animation:story-in .35s ease}
+@keyframes story-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.story-panel.is-active{animation:none}}
 
 /* ---------- Standards ---------- */
 .standard{background:var(--blue);color:#fff;border-radius:var(--radius-lg);overflow:hidden;text-align:center;margin:0 6px}
@@ -144,52 +216,63 @@ section{margin-top:44px}
 .post p{font-size:13px;margin:14px 0 18px;color:var(--muted)}
 .post a{font-size:14px;border-bottom:1px solid currentColor}
 
-/* ---------- Footer: black rounded card, same black as the PM Stack card ---------- */
-.site-foot{margin:56px calc(50% - var(--vw,100vw) / 2 + 8px) 8px;background:var(--dark);color:#fff;border-radius:var(--radius-lg);padding:32px 16px 20px}
+/* ---------- Footer (per Product page mobile.pdf): beige rounded card ---------- */
+.site-foot{margin:56px calc(50% - var(--vw,100vw) / 2 + 12px) 12px;background:#efe6da;color:var(--ink);
+           border-radius:var(--radius-lg);padding:36px 24px 28px}
 .site-foot a{color:inherit}
-.site-foot h3{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
-.site-foot h3 b{font-weight:600}
-.site-foot p{font-size:13px;line-height:1.5;color:#bdbdbd}
-.foot-grid{display:flex;flex-direction:column;gap:30px}
-.foot-logo{display:block;font-size:30px;font-weight:500;letter-spacing:.02em;margin-bottom:22px}
-.foot-sub h3{font-size:clamp(24px,6.6vw,30px);line-height:1.05;letter-spacing:-.02em}
-.foot-form{display:flex;gap:6px;margin-top:18px;background:#1c1c1c;border-radius:999px;padding:5px}
-.foot-form input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:14px;padding:0 14px;outline:none}
-.foot-form input::placeholder{color:#8a8a8a}
-.foot-form button{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px}
-.foot-form:focus-within{box-shadow:0 0 0 1px #fff}
+.foot-sub h3{font-size:clamp(26px,7.4vw,32px);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+.foot-sub > p{margin-top:8px;font-size:13px;line-height:1.4;color:#2a2a2a}
+/* email pill with the round black arrow button joined to its right end */
+.foot-form{display:flex;align-items:stretch;height:46px;margin-top:18px;border:1.5px solid #3a3a3a;border-radius:999px;overflow:hidden}
+.foot-form input{flex:1;min-width:0;background:none;border:0;font:inherit;font-size:15px;color:var(--ink);padding:0 18px;outline:none}
+.foot-form input::placeholder{color:#7a746c}
+.foot-form button{flex:none;width:58px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:20px;border-radius:999px;margin:-1.5px -1.5px -1.5px 0}
+.foot-form:focus-within{box-shadow:0 0 0 2px rgba(0,0,0,.15)}
 .foot-form[hidden]{display:none}
-.foot-ok{margin-top:18px;color:#fff !important;font-size:14px !important}
-.foot-terms{margin-top:12px;font-size:11px !important}
-.foot-terms a{text-decoration:underline;text-underline-offset:2px}
-.foot-about p + p{margin-top:10px}
-.foot-links ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
-.foot-links a{font-size:14px;color:#e6e6e6}
-.foot-links a:hover,.foot-terms a:hover{color:#fff;text-decoration:underline}
-.foot-base{margin-top:30px;padding-top:18px;border-top:1px solid #262626;display:flex;flex-direction:column;gap:10px}
-.foot-base p{font-size:11px;color:#8a8a8a}
+.foot-ok{margin-top:18px;font-size:14px;font-weight:600}
+.foot-terms{margin-top:12px;font-size:11.5px;line-height:1.4;color:#2a2a2a}
+.foot-terms a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* link rows: dark hairlines between, like the PDF */
+.foot-links{margin-top:22px;border-top:1.5px solid #8d877f}
+.foot-quick,.foot-row{border-bottom:1.5px solid #8d877f}
+.foot-quick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.foot-quick summary::-webkit-details-marker{display:none}
+.foot-quick summary i{font-size:20px;transition:transform .25s ease}
+.foot-quick[open] summary i{transform:rotate(45deg)}
+.foot-quick ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:2px 0 18px}
+.foot-quick ul a{font-size:14px}
+.foot-row{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:600}
+.foot-links a:hover,.foot-terms a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-disc{margin-top:22px;font-size:11.5px;line-height:1.45;color:#2a2a2a}
+.foot-copy{margin-top:28px;text-align:center;font-size:clamp(10.5px,3vw,12.5px);font-weight:500;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- FAQ accordion ---------- */
-.faq-list,.faq-col{display:flex;flex-direction:column;gap:10px}
-.faq-list{padding:0 2px}
-.faq-item{background:var(--card);border-radius:var(--radius-md);transition:background .2s}
-.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:16px 16px 16px 20px;font-weight:600;font-size:clamp(14px,3.8vw,17px);letter-spacing:-.01em;line-height:1.25}
+/* Plain list (per Product page mobile.pdf): regular-weight questions, thin + on the right,
+   hairline dividers between questions, no cards. The + turns into × when a question is open. */
+.faq .sec-head h2{font-weight:300}
+.faq .sec-head h2 b{font-weight:700}
+.faq-list,.faq-col{display:flex;flex-direction:column}
+.faq-list{padding:0 var(--pad) 0 calc(var(--pad) + 4px)}
+.faq-item{border-bottom:1px solid #e2e2e2}
+.faq-list > .faq-col:last-child > .faq-item:last-child{border-bottom:0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  min-height:56px;padding:14px 0;font-weight:400;font-size:clamp(15px,4.1vw,17px);letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-icon{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;transition:transform .25s,background .2s,color .2s}
-.faq-item[open] .faq-icon{transform:rotate(45deg);background:var(--ink);color:#fff}
-.faq-item p{padding:0 20px 18px;font-size:clamp(13px,3.5vw,15px);line-height:1.5;color:var(--muted)}
-.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--radius-md)}
+.faq-icon{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:26px;transition:transform .25s ease}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-item p{padding:0 44px 18px 0;font-size:clamp(13.5px,3.6vw,15px);line-height:1.5;color:var(--muted)}
+.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 
 /* =========================================================
    TABLET (768px+) – same mobile design, more room
    ========================================================= */
 @media (min-width:768px){
-  :root{--pad:16px}
+  :root{--pad:16px;--hm-x:16px}
   .wrap{padding:0 16px}
   section{margin-top:64px}
-  .products{grid-template-columns:repeat(4,1fr);gap:14px}
+  .products{gap:14px}
+  .products .product{width:calc((100% - 3 * 14px) / 3.3)}
   .goal,.testi{width:230px}
   .post{width:320px}
   .stack-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -212,19 +295,49 @@ section{margin-top:44px}
   /* header banner: shorter strip, logo kept in view */
   /* banner + hero run edge to edge; --edge lines inner content up with the page content */
   :root{--edge:calc(max(0px,(var(--vw,100vw) - var(--maxw)) / 2) + clamp(20px,2.5vw,40px))}
-  .banner,.hero{margin-left:calc(50% - var(--vw,100vw) / 2);margin-right:calc(50% - var(--vw,100vw) / 2);border-radius:0}
-  .banner{margin-top:0}
-  .banner img{aspect-ratio:auto;height:clamp(340px,26vw,520px);object-position:50% 78%}
-  .nav{top:18px;left:var(--edge);right:var(--edge);height:58px;border-radius:14px;padding:0 24px;font-size:26px}
-  .nav .right{gap:22px}
+  /* Header + hero = one rounded card, inset from the window edge (per Home-page Desktop.pdf).
+     Navy strip on top: tortoise logo left, white search bar, white cart. */
+  :root{--card-inset:clamp(16px,1.5vw,28px);--hdr:clamp(96px,7.3vw,132px)}
+  .hdr-desktop,.hero{margin-left:calc(50% - var(--vw,100vw) / 2 + var(--card-inset));margin-right:calc(50% - var(--vw,100vw) / 2 + var(--card-inset))}
 
-  /* hero: copy left, product shot right */
-  .hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding-bottom:0;
-        background:linear-gradient(180deg,#fdf0dc 0%,#f6e3cb 50%,#fbf4e8 100%)}
-  .hero img{order:2;height:100%;aspect-ratio:auto;min-height:460px}
-  .hero .copy{order:1;margin:0;padding:56px 24px 56px calc(var(--edge) + 24px)}
-  .hero h1{font-size:60px}
-  .hero p{font-size:19px;margin:20px 0 32px}
+  /* ---------- HEADER – DESKTOP ---------- */
+  .hdr-mobile{display:none}
+  .hdr-desktop{display:flex;align-items:center;gap:clamp(24px,2.6vw,48px);height:var(--hdr);margin-top:var(--card-inset);
+               padding-right:clamp(28px,2.6vw,48px);border-radius:40px 40px 0 0;overflow:hidden;color:#fff;
+               /* navy behind the logo, easing into the banner's night sky so the glass search bar has something to frost (as on mobile) */
+               background:linear-gradient(90deg,#14253a 0,#14253a 26%,rgba(20,37,58,.55) 44%,rgba(20,37,58,.25) 100%),
+                          url(images/hero-banner.jpg) center 22%/cover no-repeat #14253a}
+  .hdr-desktop__logo{display:block;height:100%;flex:none}
+  .hdr-desktop__logo img{height:100%;width:auto;max-width:none;
+       -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  /* glass search bar: same card--glass treatment as the mobile header bar */
+  .hdr-desktop__search{flex:1;display:flex;align-items:center;gap:16px;height:clamp(44px,3.4vw,58px);padding:0 18px;
+       color:#fff;border-radius:14px;font-size:30px;
+       background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+       -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+       border:1px solid rgba(255,255,255,.36);
+       box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -14px rgba(0,0,0,.35);
+       transition:background .25s,border-color .25s}
+  .hdr-desktop__search:focus-within{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border-color:rgba(255,255,255,.6)}
+  .hdr-desktop__search button{display:grid;place-items:center}
+  .hdr-desktop__search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:18px;color:#fff}
+  .hdr-desktop__search input::placeholder{color:rgba(255,255,255,.72)}
+  .hdr-desktop__search input::-webkit-search-cancel-button{filter:invert(1)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .hdr-desktop__search{background:rgba(255,255,255,.18)}
+  }
+  .hdr-desktop__cart{display:grid;place-items:center;font-size:40px}
+
+  /* hero: product shot fills the card, copy sits on the open left side */
+  .hero{position:relative;display:flex;align-items:center;padding-bottom:0;border-radius:0 0 40px 40px;
+        /* fit the first screen and leave ~130px so the top of "Explore by goal" peeks in below */
+        height:clamp(440px,calc(100vh - var(--hdr) - var(--card-inset) - 130px),42vw);
+        height:clamp(440px,calc(100svh - var(--hdr) - var(--card-inset) - 130px),42vw);background:linear-gradient(90deg,#f1d9bf 0%,#f6e7d5 30%,#f5ede3 55%)}
+  .hero img{position:absolute;top:0;right:-5%;height:100%;width:auto;max-width:none;aspect-ratio:auto;
+       -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  .hero .copy{position:relative;margin:0;padding:0 24px 0 clamp(48px,7vw,120px);max-width:46%}
+  .hero h1{font-size:clamp(36px,2.9vw,52px);letter-spacing:-.035em;line-height:1.08}
+  .hero p{font-size:clamp(16px,1.25vw,21px);margin:12px 0 22px;max-width:26em}
   .btn{font-size:18px;padding:15px 34px}
 
   .scroller{gap:28px}
@@ -233,7 +346,9 @@ section{margin-top:44px}
   .testi span{font-size:14px;top:16px;left:18px;padding:5px 12px}
 
   /* products: one row of four */
-  .products{gap:20px}
+  .products{gap:20px;scroll-behavior:smooth}
+  .products .product{width:calc((100% - 3 * 20px) / 4.3)}   /* 4 cards + a peek of the 5th, like the goal row */
+  .sec-head .arrows{gap:22px}
   .product{padding:56px 20px 32px}
   .product .tag{top:18px;left:18px;font-size:13px;padding:5px 14px}
   .product h3{font-size:24px}
@@ -245,49 +360,63 @@ section{margin-top:44px}
   .product .usps{font-size:14px;max-height:7.6em;margin-bottom:20px;padding:0 6px}
   .product .usps i{font-size:15px}
 
-  /* Sam's stacks: same pieces as mobile, laid out wide.
-     Left: Sam breaking out of her grey card. Right: AM above PM (mobile order),
-     each card turned landscape – icon/title/Explore left, products right.
-     Rows 1fr/3fr split Sam's photo 25/75, so the cards line up with her grey card. */
-  .stacks{display:grid;grid-template-columns:5.4fr 6.6fr;grid-template-rows:auto 1fr 3fr;gap:0 24px}
-  .stacks h2{grid-column:1/-1;font-size:48px;margin-bottom:12px}
-  .sam{grid-column:1;grid-row:2 / span 2;align-self:end;max-width:none;margin:0}
-  .stack-pair{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:16px}
-  .stack-pair .stack-card{flex:1;margin-top:0;display:flex;align-items:center;gap:24px;padding:16px 40px;min-height:0}
-  .stack-text{flex:1;display:flex;flex-direction:column;align-items:center}
-  .stack-card .icon{font-size:42px}
-  .stack-card h3{font-size:42px;margin:0 0 10px}
-  .stack-card .outline{font-size:18px;padding:7px 22px}
-  .stack-pair .stack-card img{flex:1.3;min-width:0;width:100%;max-height:170px;margin:0;padding:0;object-fit:contain}
-}
-@media (min-width:1024px) and (max-width:1279px){
-  .stack-pair .stack-card{padding:10px 28px;gap:16px}
-  .stack-card .icon{font-size:32px}
-  .stack-card h3{font-size:32px;margin:0 0 8px}
-  .stack-card .outline{font-size:15px;padding:5px 16px}
-  .stack-pair .stack-card img{max-height:120px}
+  /* Sam's stacks (per Home-page Desktop.pdf): one wide grey card; Sam on its left with her head
+     breaking out of the top; heading top-right on one line; square AM (white) + PM (black) cards
+     side by side, PM running past the grey card's right edge.
+     Sam's photo sets the section height; everything else is placed against it. */
+  .stacks{position:relative;padding:0 var(--pad)}
+  .stacks h2{position:absolute;top:9%;right:var(--pad);z-index:2;margin:0;padding:0;font-size:clamp(34px,3vw,52px);white-space:nowrap}
+  .stacks h2 br{display:none}
+  .stacks h2{font-weight:700;letter-spacing:-.03em}
+  .stacks h2 em{font-weight:400}
+  .stacks h2 em b{font-weight:700;font-style:normal}
+  .stacks h2 > b::before{content:" "}
+  .stack-bg{display:block;position:absolute;left:var(--pad);right:calc(var(--pad) + 13%);bottom:0;
+            height:74.7%;background:#f2f2f2;border-radius:clamp(32px,3vw,52px)}   /* 74.7% = card part of Sam's photo, so its top lines up with the photo's */
+  .sam-pic{position:relative;width:45%}
+  .sam{width:100%;max-width:none;margin:0;padding:0;border-bottom-left-radius:clamp(32px,3vw,52px)}
+  .stack-pair{position:absolute;right:var(--pad);bottom:14%;width:59%;display:grid;grid-template-columns:1fr 1fr;gap:6.5%}
+  .stack-pair .stack-card{margin:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;
+       padding:7% 8% 0;border-radius:clamp(28px,2.8vw,48px)}
+  .stack-card.am{box-shadow:0 24px 60px -28px rgba(0,0,0,.28)}
+  .stack-text{display:flex;flex-direction:column;align-items:center}
+  .stack-card .icon{font-size:clamp(30px,2.6vw,48px)}
+  .stack-card h3{font-size:clamp(28px,2.6vw,46px);margin:2px 0 clamp(6px,.7vw,12px)}
+  .stack-card .outline{font-size:clamp(15px,1.2vw,21px);padding:clamp(4px,.4vw,8px) clamp(14px,1.4vw,26px)}
+  .stack-pair .stack-card img{flex:1;min-height:0;width:100%;margin:clamp(8px,1vw,18px) 0 0;padding-bottom:9%;object-fit:contain;object-position:center bottom}
+  .stack-pair .stack-card.pm img{width:100%}
 }
 @media (min-width:1024px){
-  /* our goal: photo left, story right */
-  .eyebrow{font-size:20px}
-  .story-card{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
-  .story-card img{height:100%;aspect-ratio:auto;object-position:left center}
-  .story-card .body{padding:56px 64px;font-size:18px}
-  .story-card .body p + p{margin-top:16px}
+  /* ---- Our goal / Standards / Podcasts (per Home-page Desktop.pdf) ---- */
+  /* headings: all bold, one line */
+  .duo .sec-head h2{font-weight:700;letter-spacing:-.03em}
+  .duo .sec-head h2 br{display:none}
 
-  /* standards + podcast: centred features */
-  /* Standards + Podcasts side by side. Subgrid lines up both headings (row 1)
-     and both cards (row 2), so the blue card matches the podcast thumbnail's height. */
-  .duo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:24px;margin-top:104px}
-  .duo > section{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-top:0}
-  .duo .sec-head{align-self:start}
-  .duo .sec-head h2 br{display:none}   /* both headings on one line, facing each other */
-  .standard{max-width:none;margin:0;display:flex;flex-direction:column}
-  .standard h3{font-size:30px;padding:40px 40px 10px}
-  .standard p{font-size:18px;max-width:22em}
-  .standard img{flex:none;height:auto;margin-top:auto;padding-top:10px}   /* full hand creative, no crop */
-  .podcast{max-width:none;margin:0;align-self:stretch}
-  .podcast img{height:100%;aspect-ratio:auto;object-position:22% center}   /* fills the row; trims a little from the right, keeps the headline */
+  /* Our goal (shared look is in the base styles): photo left, tabs + copy right */
+  .our-goal{display:block;height:auto;min-height:0}
+  .our-goal .sec-head{margin-bottom:28px}
+  .story-card{display:grid;grid-template-columns:45fr 55fr;align-items:stretch;padding:0;
+              border-radius:clamp(36px,3.6vw,64px);margin:0}
+  .story-media{max-height:none;border-radius:clamp(32px,3vw,52px);min-height:clamp(380px,31vw,560px)}
+  .story-card .body{flex:initial}
+  .story-label{left:11%;font-size:clamp(26px,2.3vw,40px)}
+  .story-card .body{padding:clamp(28px,2.4vw,40px) clamp(28px,2.8vw,48px) clamp(32px,2.8vw,48px);font-size:clamp(15px,1.25vw,21px);line-height:1.3}
+  .story-tabs{border-radius:14px;margin-bottom:clamp(20px,1.8vw,32px);padding:6px 0}
+  .story-tabs button{min-height:0;padding:clamp(10px,.9vw,16px) 10px;font-size:clamp(13px,1.05vw,18px)}
+  .story-tabs button + button::before{top:22%;bottom:22%}
+  .story-card .body p + p{margin-top:1.1em}
+
+  /* Standards + Podcasts: full-width cards, one under the other */
+  .duo > section{margin-top:104px}
+  .standard{position:relative;max-width:none;margin:0;text-align:left;display:flex;flex-direction:column;justify-content:center;
+            aspect-ratio:1562/651;padding:0 0 2% 12%;border-radius:clamp(36px,3.6vw,64px);
+            background:#2f6fa0 url(images/standards-sky.jpg) center/cover no-repeat}
+  .standard img{display:none}
+  .standard h3{font-size:clamp(30px,2.6vw,46px);font-weight:700;letter-spacing:-.03em;padding:0 0 clamp(14px,1.2vw,22px)}
+  .standard p{font-size:clamp(22px,2vw,36px);font-weight:300;line-height:1.05;max-width:18em;margin:0;letter-spacing:-.03em}
+  .standard p + p{margin-top:1em}
+  .podcast{max-width:none;margin:0;border-radius:clamp(36px,3.6vw,64px)}
+  .podcast img{aspect-ratio:1562/651;height:auto}
 
   /* two-card rows: heading on the left, cards fill the rest */
   .split{display:grid;grid-template-columns:1fr 2fr;gap:0 40px;align-items:start}
@@ -312,70 +441,121 @@ section{margin-top:44px}
   .blog .post .read{align-self:flex-start}
   .blog .scroller{padding-left:0}
 
-  .hero img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
   .post .read{font-size:13px}
   .post h4{font-size:24px}
   .post p{font-size:15px}
   .post a{font-size:16px}
-  .site-foot{margin:104px calc(50% - var(--vw,100vw) / 2 + 8px) 8px;padding:56px max(32px,calc(var(--edge) - 8px)) 32px;border-radius:32px}
-  .site-foot h3{font-size:22px;margin-bottom:14px}
-  .site-foot p{font-size:15px}
-  .foot-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px}
-  .foot-logo{font-size:40px;margin-bottom:28px}
-  .foot-sub h3{font-size:40px}
-  .foot-form{max-width:460px;margin-top:24px}
-  .foot-form input{font-size:16px}
-  .foot-form button{font-size:15px;padding:12px 22px}
-  .foot-terms{font-size:12px !important}
-  .foot-links a{font-size:16px}
-  .foot-links ul{gap:12px 24px}
-  .foot-base{margin-top:48px;padding-top:22px;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:40px}
-  .foot-base p{font-size:13px}
-  .foot-disc{max-width:640px}
+  /* footer (per Product-page Desktop.pdf, beige kept): subscribe ~55% left; Quick links (+ at the far
+     right, opens) / Refund / Shipping rows right; full-width line; FDA note + © left-aligned below */
+  .site-foot{margin:104px calc(50% - var(--vw,100vw) / 2 + 20px) 20px;padding:52px max(44px,calc(var(--edge) + 12px)) 40px;border-radius:48px}
+  .foot-main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,36fr);justify-content:space-between;gap:7%;align-items:start}
+  .foot-sub h3{font-size:clamp(40px,3.2vw,54px)}
+  .foot-sub > p{font-size:clamp(15px,1.1vw,18px);margin-top:10px}
+  .foot-form{height:clamp(56px,4vw,66px);margin-top:24px}
+  .foot-form input{font-size:clamp(16px,1.15vw,19px);padding:0 24px}
+  .foot-form button{width:clamp(70px,5vw,84px);font-size:24px}
+  .foot-terms{font-size:13px;margin-top:16px}
+  .foot-links{margin-top:0;border-top:0}
+  .foot-quick summary{justify-content:space-between;min-height:clamp(58px,4.2vw,70px);font-size:clamp(20px,1.5vw,25px)}
+  .foot-quick summary i{font-size:clamp(24px,1.8vw,30px)}
+  .foot-quick ul{grid-template-columns:repeat(2,1fr);gap:14px 24px;padding-bottom:22px}
+  .foot-quick ul a{font-size:16px}
+  .foot-row{min-height:clamp(58px,4.2vw,72px);font-size:clamp(17px,1.3vw,22px)}
+  .foot-disc{margin-top:36px;padding-top:28px;border-top:1.5px solid #8d877f;font-size:clamp(13px,.95vw,16px)}
+  .foot-copy{margin-top:22px;text-align:left;font-size:clamp(13px,.95vw,16px)}
 }
 
 /* =========================================================
-   MENU DRAWER (hamburger) - mirrors the gataca.in mobile menu
+   MENU DRAWER (hamburger) - built from the home page's own pieces:
+   tortoise banner + glass button (header), "Explore by goal" photo cards with beige labels,
+   grey product cards with bottles (Research Backed Supplements), FAQ-style hairline list,
+   beige footer block with black pill. White panel, same radii, Jost, same icons.
    ========================================================= */
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:90}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(86vw,376px);background:#fff;z-index:100;transform:translateX(-100%);visibility:hidden;
-        transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;display:flex;flex-direction:column;overflow:hidden}
+.drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,20,34,.45);opacity:0;visibility:hidden;
+     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .35s,visibility .35s}
+.drawer{position:fixed;top:8px;left:8px;bottom:8px;width:min(calc(100vw - 16px),420px);z-index:100;
+        display:flex;flex-direction:column;overflow:hidden;background:var(--page);color:var(--ink);border-radius:var(--radius-lg);
+        box-shadow:0 24px 60px rgba(0,0,0,.22);
+        transform:translateX(calc(-100% - 20px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.75,.15,1),visibility .45s}
 body.menu-open .drawer{transform:none;visibility:visible}
 body.menu-open .drawer-overlay{opacity:1;visibility:visible}
 body.menu-open{overflow:hidden}
-.drawer__head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0 14px}
-.drawer__pill{width:200px;height:50px;border-radius:999px;object-fit:cover}
-.drawer__close{font-size:22px;width:36px;height:36px;display:grid;place-items:center}
-.drawer__panels{position:relative;flex:1;overflow:hidden}
-.panel{position:absolute;inset:0;background:#fff;overflow-y:auto;padding:14px 14px 20px;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
-.panel.sub{transform:translateX(100%)}
-.panel.sub.is-open{transform:none}
-.panel.is-behind{transform:translateX(-24%)}
-.drawer__logo{display:block;font-size:30px;font-weight:500;letter-spacing:.02em;margin:10px 0 12px}
-.drawer ul{list-style:none}
-.drawer li > a,.drawer li > button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:9px 0;font-size:16px;font-weight:500;text-align:left}
-.drawer li > a.strong{font-weight:600}
-.drawer li i{font-size:16px}
-.drawer__back{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;padding:6px 0 14px;border-bottom:1px solid #eee;margin-bottom:8px;width:100%}
-.drawer__foot{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;align-items:center;border-top:1px solid #f2f2f2}
-.drawer__region{display:flex;align-items:center;gap:6px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+
+/* banner: same tortoise art as the header, glass close button like the header bar */
+.drawer__banner{position:relative;flex:none;height:118px;background:#14253a;overflow:hidden}
+.drawer__banner img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.drawer__close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;
+     background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+     -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+     border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.drawer__body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 0 26px}
+
+/* section heads: the home page's "Explore by goal  ->" style, smaller */
+.drawer__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;margin-bottom:12px}
+.drawer__head h2{font-size:24px;font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.drawer__head h2 b{font-weight:600}
+.drawer__head a,.drawer__arrows button{display:grid;place-items:center;width:36px;height:36px;font-size:20px}
+.drawer__arrows{display:flex;gap:4px}
+.drawer__arrows button[disabled]{opacity:.25;cursor:default}
+.drawer__products{scroll-behavior:smooth;scroll-padding-inline:18px}   /* snap to the padded edge, so the row starts at 0 */
+.drawer__sec{margin-top:0}                      /* cancel the page-wide section{margin-top} */
+.drawer__sec + .drawer__sec{margin-top:28px}
+
+/* goal cards: photo + beige label, as on the home page */
+/* 2 x 2 grid that pages sideways (← → in the heading): two rows, columns flow to the right, one page = two columns */
+.drawer__goals{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:calc((100% - 10px) / 2);gap:10px;
+     overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-inline:18px;padding:0 18px;scrollbar-width:none}
+.drawer__goals::-webkit-scrollbar{display:none}
+.drawer__goal{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3.4;scroll-snap-align:start}
+.drawer__goal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.drawer__goal:hover img{transform:scale(1.04)}
+.drawer__goal span{position:absolute;left:8px;right:8px;bottom:8px;min-height:38px;display:grid;place-items:center;text-align:center;
+     background:var(--label);border-radius:10px;font-size:13px;line-height:1.1;padding:4px 6px}
+
+/* product cards: grey card + bottle, swipeable row like "Research Backed Supplements" */
+.drawer__products{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 4px;scrollbar-width:none}
+.drawer__products::-webkit-scrollbar{display:none}
+.drawer__product{flex:none;width:136px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;
+     background:var(--card);border-radius:var(--radius-md);padding:14px 10px 14px}
+.drawer__product img{width:64%;mix-blend-mode:multiply;margin-bottom:8px}
+.drawer__product b{font-size:13.5px;font-weight:600;line-height:1.15;letter-spacing:-.01em;min-height:2.3em;display:grid;place-items:center}
+.drawer__product small{margin-top:4px;font-size:12px;color:var(--muted)}
+.drawer__product--all{justify-content:center;gap:10px;background:var(--ink);color:#fff}
+.drawer__product--all i{font-size:26px}
+.drawer__product--all b{min-height:0}
+
+/* page links: the FAQ list look (hairlines, icon on the right) */
+.drawer__links{list-style:none;padding:0 18px}
+.drawer__links li + li{border-top:1px solid #e2e2e2}
+.drawer__links a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.drawer__links a i{font-size:20px;transition:transform .2s}
+.drawer__links a:hover i{transform:translateX(3px)}
+
+/* foot: the beige footer block, outlined pill + black pill (.btn) */
+.drawer__foot{flex:none;display:flex;align-items:center;gap:10px;padding:14px 14px 16px;background:#efe6da}
+.drawer__region{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid #3a3a3a;font-size:14px;font-weight:500;white-space:nowrap}
 .drawer__region .flag{width:18px;height:12px;border-radius:2px;background:linear-gradient(#f93 0 33%,#fff 33% 66%,#128807 66%)}
-.drawer__account{width:100%;background:#000;color:#fff;border-radius:999px;padding:12px;text-align:center;font-weight:600;font-size:15px}
-/* FAQ on desktop: heading on top as on mobile, questions in two columns */
+.drawer__account{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500}
+.drawer :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
+.drawer__close:focus-visible{outline-color:#fff}
+/* FAQ on desktop: same plain list, split into two columns */
 @media (min-width:1024px){
-  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}
-  .faq-col{gap:14px}
-  .faq-item summary{padding:22px 22px 22px 28px;font-size:19px}
-  .faq-item p{padding:0 28px 24px;font-size:16px}
-  .faq-icon{width:36px;height:36px;font-size:17px}
+  .faq .sec-head h2 br{display:none}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start}
+  .faq-col > .faq-item:last-child{border-bottom:0}
+  .faq-item summary{min-height:72px;padding:20px 0;font-size:20px}
+  .faq-item p{padding:0 56px 24px 0;font-size:16px}
+  .faq-icon{width:32px;height:32px;font-size:30px}
 }
-/* narrow laptops: keep the blue Standards card no taller than the podcast thumbnail */
-@media (min-width:1024px) and (max-width:1279px){
-  .standard h3{font-size:21px;padding:22px 24px 6px}
-  .standard p{font-size:14px}
-  .standard p + p{margin-top:8px}
+@media (min-width:1024px){
+  .drawer{top:16px;left:16px;bottom:16px;width:460px;border-radius:32px}
+  .drawer__banner{height:132px}
+  .drawer__head,.drawer__goals,.drawer__links{padding-left:24px;padding-right:24px}
+  .drawer__goals{scroll-padding-inline:24px}
+  .drawer__products{padding:0 24px 4px;scroll-padding-inline:24px}
+  .drawer__head h2{font-size:26px}
 }
-@media (min-width:1024px){ .drawer{width:400px} .drawer li > a,.drawer li > button,.drawer__back{font-size:17px} }
 
 /* ---------- Edit mode toolbar (not part of the design) ---------- */
 .edit-bar{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;gap:8px}
@@ -394,16 +574,33 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
 <body>
 <main class="wrap" data-editable>
 
-  <!-- ================= HEADER + HERO ================= -->
-  <header class="banner">
-    <img src="images/hero-banner.jpg" alt="Gataca – tortoise illustration">
-    <nav class="nav" aria-label="Main">
-      <button id="menuOpen" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false"><i class="ph ph-list"></i></button>
-      <div class="right">
-        <button aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
-        <a href="#" aria-label="Cart"><i class="ph ph-shopping-cart-simple"></i></a>
-      </div>
-    </nav>
+  <!-- ================= HEADER: MOBILE (below 1024px) =================
+       Tortoise illustration banner with a white bar on top: menu | search, cart.
+       Self-contained: markup here + the "HEADER – MOBILE" CSS block. -->
+  <header class="hdr-mobile">
+    <div class="hdr-mobile__shell">
+      <img class="hdr-mobile__art" src="images/hero-banner.jpg" alt="Gataca – tortoise illustration">
+      <nav class="hdr-mobile__bar" aria-label="Main">
+        <button class="hdr-mobile__menu" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false"><i class="ph ph-list"></i></button>
+        <div class="hdr-mobile__right">
+          <a href="https://gataca.in/search" aria-label="Search"><i class="ph ph-magnifying-glass"></i></a>
+          <a href="https://gataca.in/cart" aria-label="Cart"><i class="ph ph-shopping-cart-simple"></i></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HEADER: DESKTOP (1024px and up) =================
+       Navy strip: tortoise + GATACA logo | white search bar (menu, field, search icon) | cart.
+       Self-contained: markup here + the "HEADER – DESKTOP" CSS block. -->
+  <header class="hdr-desktop">
+    <a class="hdr-desktop__logo" href="https://gataca.in/" aria-label="Gataca home"><img src="images/header-logo.jpg" alt="Gataca"></a>
+    <form class="hdr-desktop__search" action="https://gataca.in/search" role="search">
+      <button type="button" class="hdr-desktop__menu" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false"><i class="ph ph-list"></i></button>
+      <input type="search" name="q" placeholder="Search supplements" aria-label="Search products">
+      <button type="submit" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
+    </form>
+    <a class="hdr-desktop__cart" href="https://gataca.in/cart" aria-label="Cart"><i class="ph ph-shopping-cart-simple"></i></a>
   </header>
 
   <div class="hero">
@@ -411,34 +608,36 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
     <div class="copy">
       <h1>Live Longer Through Peak Performance</h1>
       <p>Research-backed supplements, made at effective doses to help you feel and perform at your best.</p>
-      <a class="btn" href="#">Shop Now</a>
+      <a class="btn" href="https://gataca.in/collections/all">Shop Now</a>
     </div>
   </div>
 
   <!-- ================= EXPLORE BY GOAL ================= -->
   <section class="goals">
-    <div class="sec-head"><h2><b>Explore</b> by goal</h2><a class="arrow" href="#" aria-label="See all goals"><i class="ph ph-arrow-right"></i></a></div>
+    <div class="sec-head"><h2><b>Explore</b> by goal</h2><div class="arrows"><button class="arrow prev" aria-label="Previous goals"><i class="ph ph-arrow-left"></i></button><button class="arrow next" aria-label="More goals"><i class="ph ph-arrow-right"></i></button></div></div>
     <div class="scroller">
-      <a class="goal" href="#"><img src="images/goal-healthy-aging.jpg" alt=""><span>Healthy Aging</span></a>
-      <a class="goal" href="#"><img src="images/goal-metabolism.jpg" alt=""><span>Metabolism<br>&amp; Weight</span></a>
+      <a class="goal" href="https://gataca.in/collections/longevity"><img src="images/goal-healthy-aging.jpg" alt=""><span>Healthy Aging</span></a>
+      <a class="goal" href="https://gataca.in/collections/metabolism"><img src="images/goal-metabolism.jpg" alt=""><span>Metabolism<br>&amp; Weight</span></a>
       <!-- placeholder photos from Pinterest – replace with brand creatives -->
-      <a class="goal" href="#"><img src="images/goal-energy-focus.jpg" alt=""><span>Energy<br>&amp; Focus</span></a>
+      <a class="goal" href="https://gataca.in/collections/congnition"><img src="images/goal-energy-focus.jpg" alt=""><span>Energy<br>&amp; Focus</span></a>
       <a class="goal" href="#"><img src="images/goal-sleep-recovery.jpg" alt=""><span>Sleep<br>&amp; Recovery</span></a>
-      <a class="goal" href="#"><img src="images/goal-strength-performance.jpg" alt=""><span>Strength<br>&amp; Performance</span></a>
+      <a class="goal" href="https://gataca.in/collections/athletic-performance"><img src="images/goal-strength-performance.jpg" alt=""><span>Strength<br>&amp; Performance</span></a>
       <a class="goal" href="#"><img src="images/goal-heart-health.jpg" alt=""><span>Heart Health</span></a>
       <!-- add more goals: copy an <a class="goal"> block -->
     </div>
   </section>
 
   <!-- ================= PRODUCTS ================= -->
-  <section>
-    <div class="sec-head"><h2>Research Backed<br><b>Supplements</b></h2><a class="arrow" href="#" aria-label="See all products"><i class="ph ph-arrow-right"></i></a></div>
-    <div class="products">
+  <section class="products-sec">
+    <div class="sec-head"><h2>Research Backed<br><b>Supplements</b></h2><div class="arrows"><button class="arrow prev" aria-label="Previous products"><i class="ph ph-arrow-left"></i></button><button class="arrow next" aria-label="More products"><i class="ph ph-arrow-right"></i></button></div></div>
+    <div class="products scroller">
+      <!-- All of gataca.in's supplements (Gataca26 Challenge left out). Prices, ratings (Judge.me), stock and USPs
+           from each product page, Dec 2026; in-stock first, sold-out at the end. -->
       <article class="product">
         <span class="tag">Bestseller</span>
         <h3>Bisolve<br>Berberine</h3>
-        <div class="rating"><i class="ph-fill ph-star"></i><b>5.0</b><span class="sep">|</span>19 reviews</div>
-        <img src="images/product-bisolve-berberine.jpg" alt="Bisolve Berberine bottle">
+        <div class="rating"><i class="ph-fill ph-star"></i><b>5.0</b><span class="sep">|</span>26 reviews</div>
+        <img src="images/product-bisolve-berberine.jpg" alt="BioSolve Berberine bottle">
         <ul class="usps">
           <li><i class="ph-fill ph-check-circle"></i>Supports healthy methylation</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports homocysteine metabolism</li>
@@ -446,8 +645,8 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports liver function</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports cellular metabolism</li>
         </ul>
-        <a class="shop" href="#">Shop Now</a>
-        <div class="price">Starting at ₹1499</div>
+        <a class="shop" href="https://gataca.in/products/biosolve-berberine">Shop Now</a>
+        <div class="price">Starting at ₹899</div>
       </article>
       <article class="product">
         <h3>Trimethylglycine<br>(TMG)</h3>
@@ -458,33 +657,121 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
           <li><i class="ph-fill ph-check-circle"></i>Supports your heart, liver &amp; brain health</li>
           <li><i class="ph-fill ph-check-circle"></i>Supports homocysteine levels</li>
         </ul>
-        <a class="shop" href="#">Shop Now</a>
+        <a class="shop" href="https://gataca.in/products/tmg-trimethylglycine">Shop Now</a>
         <div class="price">Starting at ₹899</div>
       </article>
       <article class="product">
         <h3>Super<br>Loop</h3>
         <div class="rating"><span class="new">New</span></div>
         <img src="images/product-super-loop.jpg" alt="Super Loop bottle">
-        <!-- not on gataca.in yet: USPs taken from the bottle label, no reviews shown -->
         <ul class="usps">
-          <li><i class="ph-fill ph-check-circle"></i>Respiratory wellness</li>
-          <li><i class="ph-fill ph-check-circle"></i>Supports clearer and stronger lungs</li>
+          <li><i class="ph-fill ph-check-circle"></i>5-in-1 advanced antioxidant support</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports antioxidant defence</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports protection from oxidative stress</li>
         </ul>
-        <a class="shop" href="#">Shop Now</a>
-        <div class="price">Starting at ₹1499</div>
+        <a class="shop" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support">Shop Now</a>
+        <div class="price">Starting at ₹1999</div>
       </article>
       <article class="product">
-        <span class="tag">Soldout</span>
         <h3>Iron<br>Bisglycinate</h3>
         <div class="rating"><span class="new">New</span></div>
         <img src="images/product-iron-bisglycinate.jpg" alt="Iron Bisglycinate bottle">
-        <!-- not on gataca.in yet: USPs taken from the bottle label, no reviews shown -->
         <ul class="usps">
-          <li><i class="ph-fill ph-check-circle"></i>Supports healthy iron levels</li>
-          <li><i class="ph-fill ph-check-circle"></i>Supports radiant skin</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports healthy hemoglobin</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports red blood cell formation</li>
+          <li><i class="ph-fill ph-check-circle"></i>Helps reduce tiredness &amp; fatigue</li>
+          <li><i class="ph-fill ph-check-circle"></i>Contains liposomal vitamin C to support iron absorption</li>
         </ul>
-        <a class="shop" href="#">Shop Now</a>
-        <div class="price">Starting at ₹949</div>
+        <a class="shop" href="https://gataca.in/products/iron-bisglycinate-not-all-iron-supplements-are-created-equal">Shop Now</a>
+        <div class="price">Starting at ₹999</div>
+      </article>
+      <article class="product">
+        <h3>Liposomal<br>Vitamin C</h3>
+        <div class="rating"><i class="ph-fill ph-star"></i><b>4.67</b><span class="sep">|</span>3 reviews</div>
+        <img src="images/product-liposomal-vitamin-c.jpg" alt="Liposomal Vitamin C bottle">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Boosts immunity, protects against infection</li>
+          <li><i class="ph-fill ph-check-circle"></i>Improves skin health &amp; collagen production</li>
+          <li><i class="ph-fill ph-check-circle"></i>Powerful antioxidant</li>
+          <li><i class="ph-fill ph-check-circle"></i>Improves iron absorption</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/liposomal-vitamin-c">Shop Now</a>
+        <div class="price">Starting at ₹599</div>
+      </article>
+      <article class="product">
+        <h3>Liposomal Trans-<br>Resveratrol</h3>
+        <div class="rating"><i class="ph-fill ph-star"></i><b>4.81</b><span class="sep">|</span>16 reviews</div>
+        <img src="images/product-trans-resveratrol.jpg" alt="Liposomal Trans-Resveratrol bottle">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Liposomal delivery for superior absorption</li>
+          <li><i class="ph-fill ph-check-circle"></i>Protects your DNA health</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports healthy aging</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/trans-resveratrol">Shop Now</a>
+        <div class="price">Starting at ₹999</div>
+      </article>
+      <article class="product">
+        <h3>Magnesium<br>Bisglycinate</h3>
+        <div class="rating"><span class="new">New</span></div>
+        <img src="images/product-magnesium-bisglycinate.jpg" alt="Magnesium Bisglycinate bottle">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Deeper sleep &amp; faster recovery</li>
+          <li><i class="ph-fill ph-check-circle"></i>Fuels 300+ enzymatic reactions your body runs on daily</li>
+          <li><i class="ph-fill ph-check-circle"></i>Albion® TRAACS® – the world’s #1 magnesium chelate</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE">Shop Now</a>
+        <div class="price">Starting at ₹1099</div>
+      </article>
+      <article class="product soldout">
+        <span class="tag">Soldout</span>
+        <h3>Clear Creatine<br>+ Taurine</h3>
+        <div class="rating"><i class="ph-fill ph-star"></i><b>5.0</b><span class="sep">|</span>1 review</div>
+        <img src="images/product-clear-creatine-taurine.jpg" alt="Clear Creatine + Taurine tub">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Great for high intensity</li>
+          <li><i class="ph-fill ph-check-circle"></i>Dual-action formula for strength &amp; endurance</li>
+          <li><i class="ph-fill ph-check-circle"></i>Better ATP regeneration</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/clear-creatine-taurine">View Product</a>
+        <div class="price">Starting at ₹699</div>
+      </article>
+      <article class="product soldout">
+        <span class="tag">Soldout</span>
+        <h3>Creatine<br>Monohydrate</h3>
+        <div class="rating"><i class="ph-fill ph-star"></i><b>5.0</b><span class="sep">|</span>8 reviews</div>
+        <img src="images/product-creatine-monohydrate.jpg" alt="Creatine Monohydrate tub">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Ultra water soluble</li>
+          <li><i class="ph-fill ph-check-circle"></i>Improves muscle strength &amp; recovery</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports brain function &amp; cellular energy</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/creatine">View Product</a>
+        <div class="price">Starting at ₹599</div>
+      </article>
+      <article class="product soldout">
+        <span class="tag">Soldout</span>
+        <h3>Pure Trans-<br>Resveratrol</h3>
+        <div class="rating"><i class="ph-fill ph-star"></i><b>4.8</b><span class="sep">|</span>15 reviews</div>
+        <img src="images/product-pure-trans-resveratrol.jpg" alt="Pure Trans-Resveratrol bottle">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Protects your DNA health</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports healthy aging</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/trans-resveratrol-500">View Product</a>
+        <div class="price">Starting at ₹2499</div>
+      </article>
+      <article class="product soldout">
+        <span class="tag">Soldout</span>
+        <h3>Dear<br>Delhi</h3>
+        <div class="rating"><span class="new">New</span></div>
+        <img src="images/product-dear-delhi.jpg" alt="Dear Delhi box and sachet">
+        <ul class="usps">
+          <li><i class="ph-fill ph-check-circle"></i>Supports healthy respiratory function</li>
+          <li><i class="ph-fill ph-check-circle"></i>Supports mucus clearance &amp; airway comfort</li>
+          <li><i class="ph-fill ph-check-circle"></i>Provides antioxidant defence</li>
+        </ul>
+        <a class="shop" href="https://gataca.in/products/dear-delhi-daily-respiratory-support-gataca">View Product</a>
+        <div class="price">Starting at ₹599</div>
       </article>
     </div>
   </section>
@@ -492,7 +779,12 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   <!-- ================= SAM'S STACKS ================= -->
   <section class="stacks">
     <h2><em>#Do<b>More</b></em> with<br><b>Sam’s Stacks</b></h2>
-    <img class="sam" src="images/sams-stacks.jpg" alt="Sam holding a Gataca bottle">
+    <div class="stack-bg" aria-hidden="true"></div>
+    <picture class="sam-pic">
+      <!-- desktop: cropped just before the photo's own right-hand corner, so it runs into the wide grey card -->
+      <source media="(min-width:1024px)" srcset="images/sams-stacks-wide.jpg">
+      <img class="sam" src="images/sams-stacks.jpg" alt="Sam holding a Gataca bottle">
+    </picture>
     <div class="stack-pair">
       <div class="stack-card am">
         <div class="stack-text">
@@ -515,7 +807,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
 
   <!-- ================= TESTIMONIALS ================= -->
   <section class="testis" id="testimonials">
-    <div class="sec-head"><h2><b>Testimonials</b></h2><a class="arrow" href="#" aria-label="See all testimonials"><i class="ph ph-arrow-right"></i></a></div>
+    <div class="sec-head"><h2><b>Testimonials</b></h2><div class="arrows"><button class="arrow prev" aria-label="Previous testimonials"><i class="ph ph-arrow-left"></i></button><button class="arrow next" aria-label="More testimonials"><i class="ph ph-arrow-right"></i></button></div></div>
     <div class="scroller" style="padding-left:2px">
       <a class="testi" href="#"><img src="images/testimonial-1.jpg" alt=""><span>@preeti_2</span></a>
       <a class="testi" href="#"><img src="images/testimonial-2.jpg" alt=""><span>@juverlya.3</span></a>
@@ -528,19 +820,44 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   </section>
 
   <!-- ================= OUR GOAL ================= -->
-  <section>
+  <section class="our-goal">
     <div class="eyebrow">Our <b>Goal</b></div>
-    <div class="sec-head"><h2><b>Live Longer Through<br>Peak Performance</b></h2><a class="arrow" href="#" aria-label="Read more"><i class="ph ph-arrow-right"></i></a></div>
+    <div class="sec-head"><h2><b>Live Longer Through <br>Peak Performance</b></h2><a class="arrow" href="#" aria-label="Read more"><i class="ph ph-arrow-right"></i></a></div>
     <div class="story-card">
-      <img src="images/peak-performance.jpg" alt="Runner – Performance Matters">
+      <div class="story-media">
+        <picture>
+          <!-- photo without baked-in words; the label below changes with the tab -->
+          <img src="images/goal-runner.jpg" alt="Runner on an open road">
+        </picture>
+        <p class="story-label" aria-hidden="true">Performance<br><b>Matters</b></p>
+      </div>
       <div class="body">
-        <p>Remember that day! You woke up feeling all the energy in the world.</p>
-        <p>You did not procrastinate.</p>
-        <p>You dominated the tasks you set out to do and finally went to bed feeling you made the world a better place.</p>
-        <p>We’re being a bit dramatic, but you know what we are talking about.</p>
-        <p>You performed at your peak!</p>
-        <p>Now imagine a whole week like that, a year or a lifetime like that day!</p>
-        <p>Peak performance matters and the only way to achieve this is by driving your body with the right mix of fuels.</p>
+        <!-- tabs + copy from gataca.in's Our Goal section; tabs show on desktop only -->
+        <div class="story-tabs" role="tablist" aria-label="Our goal">
+          <button role="tab" aria-selected="true" data-tab="0" data-label="Performance<br><b>Matters</b>">Performance Matters</button>
+          <button role="tab" aria-selected="false" data-tab="1" data-label="Longevity<br><b>Matters</b>">Longevity Matters</button>
+          <button role="tab" aria-selected="false" data-tab="2" data-label="Performance For<br><b>Longevity</b>">Performance For Longevity</button>
+        </div>
+        <div class="story-panels">
+          <div class="story-panel is-active" role="tabpanel" data-panel="0">
+            <p>Remember that day! You woke up feeling all the energy in the world.</p>
+            <p>You did not procrastinate.<br>You dominated the tasks you set out to do and finally went to bed feeling you made the world a better place.</p>
+            <p>We’re being a bit dramatic, but you know what we are talking about.</p>
+            <p>You performed at your peak!<br>Now imagine a whole week like that, a year or a lifetime like that day!</p>
+            <p>Peak performance matters and the only way to achieve this is by driving your body with the right mix of fuels.</p>
+          </div>
+          <div class="story-panel" role="tabpanel" data-panel="1">
+            <p>Most Indians find themselves navigating through hospital corridors in the last decade of their lives, depleting hard-earned savings as their quality of life falls dramatically.</p>
+            <p>We’ve seen this, growing up, our parents looking forlorn while they navigated doctors’ opinions, treatments and hospitals. This “hospital-chasing” model of health is inescapable across the globe.</p>
+            <p>But it doesn’t have to be this way! By taking care of your health now, you can live &amp; live well into your 80s &amp; 90s!</p>
+            <p>Longevity isn’t just about adding years to your life—it’s about enhancing the quality of those years.</p>
+          </div>
+          <div class="story-panel" role="tabpanel" data-panel="2">
+            <p>It all starts with a decision to live healthier. Think of your body as a car—your car! You add premium fuel to get around, keep it clean, and never miss service and maintenance dates. But do you treat your body the same way?</p>
+            <p>You wouldn’t add kerosene-laced fuel to your car, but you consume unhealthy foods. You clean your car daily but neglect the inner workings of your body. You never skip a service appointment, but do you have a yearly schedule for preventive health check-ups?</p>
+            <p>Just like your car, your body can be tuned for peak performance, to give you the best mileage, (yearage?)… longevity!</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -549,8 +866,8 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   <div class="duo">
   <!-- ================= STANDARDS ================= -->
   <section>
-    <div class="sec-head"><h2>The <b>Gataca</b> <br>Standards</h2><a class="arrow" href="#" aria-label="Our standards"><i class="ph ph-arrow-right"></i></a></div>
-    <div class="standard">
+    <div class="sec-head"><h2>The <b>Gataca</b> <br>Standards</h2><a class="arrow" href="https://gataca.in/pages/certifications" aria-label="Our standards and certifications"><i class="ph ph-arrow-right"></i></a></div>
+    <div class="standard">   <!-- desktop: wide sky + hand photo (images/standards-sky.jpg) as the background, copy on the left -->
       <h3>Research backed</h3>
       <p>All our supplements are backed by years of research and data.</p>
       <p>We formulate solely with effective dosage and results in mind.</p>
@@ -561,7 +878,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   <!-- ================= PODCASTS ================= -->
   <section>
     <div class="sec-head"><h2><b>Podcasts</b> to know more</h2><a class="arrow" href="#" aria-label="All podcasts"><i class="ph ph-arrow-right"></i></a></div>
-    <a class="podcast" href="#"><img src="images/podcast.jpg" alt="This explains why metabolic health is declining"></a>
+    <a class="podcast" href="#"><picture><source media="(min-width:1024px)" srcset="images/podcast-wide.jpg"><img src="images/podcast.jpg" alt="This explains why metabolic health is declining"></picture></a>
   </section>
   </div>
 
@@ -601,67 +918,62 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
     </div>
   </section>
 
-  <!-- ================= FAQ (copy from gataca.in "For the avidly curious") ================= -->
+  <!-- ================= FAQ (questions from gataca.in "For the avidly curious"; look per Product page mobile.pdf) ================= -->
   <section class="faq">
-    <div class="eyebrow"><b>FAQs</b></div>
-    <div class="sec-head"><h2>For the <b>avidly curious</b></h2></div>
+    <div class="sec-head"><h2><b>Frequently</b> asked <br>questions <b>(FAQ’s)</b></h2></div>
     <div class="faq-list">
       <div class="faq-col">
-          <details class="faq-item"><summary>What is Gataca's Primary Focus?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>Gataca's primary focus is providing innovative performance and longevity supplements to India &amp; Products that support cellular health, energy and healthy aging. Gataca aims to empower individuals to unlock their full potential for a vibrant, long life.</p></details>
-          <details class="faq-item"><summary>How is Gataca different from other brands?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>Unlike many brands, Gataca specializes in high purity performance and longevity supplements. Our unwavering commitment to quality and a holistic approach to well-being sets us apart as a premier supplements company in India</p></details>
-          <details class="faq-item"><summary>Is Gataca India's first longevity company?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>While Gataca may not be the absolute first longevity company in India, they are certainly among the pioneers in offering a thoughtfully curated range of performance and Longevity Products in India.</p></details>
-          <details class="faq-item"><summary>Do NMN supplements really work?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>Yes, NMN supplements have been shown to be effective in various scientific studies. NMN is a precursor to NAD+, an essential coenzyme involved in cellular energy production and metabolism. By increasing NAD+ levels, NMN supplements can support cellular health and healthy aging.</p></details>
-          <details class="faq-item"><summary>Does NMN stop aging?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>While NMN Supplements India does not completely stop the aging process, it has been shown to support healthy aging and longevity through its ability to increase NAD+ levels and promote cellular repair and rejuvenation. By increasing NAD+ levels, NMN can help maintain cellular health, improve mitochondrial function, and potentially slow down certain aspects of aging-related decline.</p></details>
+          <details class="faq-item"><summary>What is Gataca's Primary Focus?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Gataca's primary focus is providing innovative performance and longevity supplements to India &amp; Products that support cellular health, energy and healthy aging. Gataca aims to empower individuals to unlock their full potential for a vibrant, long life.</p></details>
+          <details class="faq-item"><summary>How is Gataca different from other brands?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Unlike many brands, Gataca specializes in high purity performance and longevity supplements. Our unwavering commitment to quality and a holistic approach to well-being sets us apart as a premier supplements company in India</p></details>
+          <details class="faq-item"><summary>Is Gataca India's first longevity company?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>While Gataca may not be the absolute first longevity company in India, they are certainly among the pioneers in offering a thoughtfully curated range of performance and Longevity Products in India.</p></details>
+          <details class="faq-item"><summary>Do NMN supplements really work?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>Yes, NMN supplements have been shown to be effective in various scientific studies. NMN is a precursor to NAD+, an essential coenzyme involved in cellular energy production and metabolism. By increasing NAD+ levels, NMN supplements can support cellular health and healthy aging.</p></details>
+          <details class="faq-item"><summary>Does NMN stop aging?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>While NMN Supplements India does not completely stop the aging process, it has been shown to support healthy aging and longevity through its ability to increase NAD+ levels and promote cellular repair and rejuvenation. By increasing NAD+ levels, NMN can help maintain cellular health, improve mitochondrial function, and potentially slow down certain aspects of aging-related decline.</p></details>
       </div>
       <div class="faq-col">
-          <details class="faq-item"><summary>Can I take NMN products at night?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>It is not recommended that you take NMN at night. Depending on your goals, NMN can be taken at various times during the day. It is not recommended to take NMN in the evenings or at night as it can have a negative influence on your sleep cycle.</p></details>
-          <details class="faq-item"><summary>How to Order Gataca’s supplements?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>To order Gataca's performance &amp; longevity supplements online in India you can visit our official website and buy our collection of products.</p></details>
-          <details class="faq-item"><summary>Can I have these supplements with my medications?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>It's always best to consult with your healthcare specialist before taking any new supplements, if you are currently on medications. Some supplements may interact with certain medications, and your doctor can advise you on the safety and potential interactions based on your specific health condition and medication regimen.</p></details>
-          <details class="faq-item"><summary>How can I achieve healthy aging &amp; longevity?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>To achieve healthy aging and longevity, a multifaceted approach is recommended. This includes maintaining a balanced diet, regular exercise, proper stress management, and supplementing with high-quality products like Gataca's range of products that support performance, cellular health and longevity. Additionally, staying mentally and socially active can contribute to overall well-being and longevity.</p></details>
-          <details class="faq-item"><summary>Is NMN just vitamin B3?<span class="faq-icon"><i class="ph ph-plus"></i></span></summary><p>No, NMN supplements is not the same as vitamin B3 (niacin). While both are related compounds and belong to the vitamin B3 family, NMN is a different form that serves as a direct precursor to NAD+ (nicotinamide adenine dinucleotide), a vital coenzyme involved in numerous cellular processes, including energy production and longevity pathways.</p></details>
+          <details class="faq-item"><summary>Can I take NMN products at night?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It is not recommended that you take NMN at night. Depending on your goals, NMN can be taken at various times during the day. It is not recommended to take NMN in the evenings or at night as it can have a negative influence on your sleep cycle.</p></details>
+          <details class="faq-item"><summary>How to Order Gataca’s supplements?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>To order Gataca's performance &amp; longevity supplements online in India you can visit our official website and buy our collection of products.</p></details>
+          <details class="faq-item"><summary>Can I have these supplements with my medications?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>It's always best to consult with your healthcare specialist before taking any new supplements, if you are currently on medications. Some supplements may interact with certain medications, and your doctor can advise you on the safety and potential interactions based on your specific health condition and medication regimen.</p></details>
+          <details class="faq-item"><summary>How can I achieve healthy aging &amp; longevity?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>To achieve healthy aging and longevity, a multifaceted approach is recommended. This includes maintaining a balanced diet, regular exercise, proper stress management, and supplementing with high-quality products like Gataca's range of products that support performance, cellular health and longevity. Additionally, staying mentally and socially active can contribute to overall well-being and longevity.</p></details>
+          <details class="faq-item"><summary>Is NMN just vitamin B3?<span class="faq-icon"><i class="ph-light ph-plus"></i></span></summary><p>No, NMN supplements is not the same as vitamin B3 (niacin). While both are related compounds and belong to the vitamin B3 family, NMN is a different form that serves as a direct precursor to NAD+ (nicotinamide adenine dinucleotide), a vital coenzyme involved in numerous cellular processes, including energy production and longevity pathways.</p></details>
       </div>
     </div>
   </section>
 
   <!-- ================= FOOTER (copy and links from the gataca.in footer) ================= -->
+  <!-- Look per Product page mobile.pdf: beige card; subscribe, then a "Quick links +" row that opens,
+       then Refund + Shipping rows; FDA note and © line at the bottom. Desktop: subscribe left, links right. -->
   <footer class="site-foot">
-    <div class="foot-grid">
+    <div class="foot-main">
       <div class="foot-sub">
-        <a class="foot-logo" href="https://gataca.in/">GATACA</a>
-        <h3><b>Subscribe</b> to our emails</h3>
+        <h3>Subscribe to our emails</h3>
         <p>Be the first to know about new collections and exclusive offers.</p>
         <!-- design only: the form does not send anywhere yet -->
         <form class="foot-form" id="footSub" novalidate>
           <label class="sr" for="footEmail">Email</label>
           <input id="footEmail" type="email" placeholder="Email" autocomplete="email" required>
-          <button type="submit">Subscribe <i class="ph ph-arrow-right"></i></button>
+          <button type="submit" aria-label="Subscribe"><i class="ph ph-arrow-right"></i></button>
         </form>
         <p class="foot-ok" id="footOk" hidden>Thanks, you're on the list.</p>
-        <p class="foot-terms">By subscribing, you agree to the <a href="https://gataca.in/policies/terms-of-service">Terms of Use</a> &amp; <a href="https://gataca.in/policies/privacy-policy">Privacy Policy</a>.</p>
+        <p class="foot-terms">By subscribing, you agree to the <a href="https://gataca.in/policies/terms-of-service">Terms of Use</a> &amp; <a href="https://gataca.in/policies/privacy-policy">Privacy Policy.</a></p>
       </div>
-      <div class="foot-about">
-        <h3>About</h3>
-        <p>At GATACA, we are committed to empowering individuals across India to lead a healthier, performance focused, and a longer life.</p>
-        <p>To achieve this each of our products are meticulously researched, sourced and tested, to rejuvenate, energize, and support your journey toward a healthier, longer life.</p>
-      </div>
-      <nav class="foot-links" aria-label="Quick links">
-        <h3>Quick links</h3>
-        <ul>
-          <li><a href="https://gataca.in/blogs/news">Blogs</a></li>
-          <li><a href="https://gataca.in/pages/contact">Contact</a></li>
-          <li><a href="https://gataca.in/policies/privacy-policy">Privacy Policy</a></li>
-          <li><a href="https://gataca.in/policies/refund-policy">Refund &amp; Subscription Policy</a></li>
-          <li><a href="https://gataca.in/policies/terms-of-service">Terms of Service</a></li>
-          <li><a href="https://gataca.in/policies/shipping-policy">Shipping Policy</a></li>
-          <li><a href="https://gataca.goaffpro.com">Affiliates</a></li>
-          <li><a href="https://gataca.in/pages/certifications">Certifications</a></li>
-        </ul>
+      <nav class="foot-links" aria-label="Footer">
+        <details class="foot-quick" id="footQuick">
+          <summary>Quick links <i class="ph-light ph-plus"></i></summary>
+          <ul>
+            <li><a href="https://gataca.in/blogs/news">Blogs</a></li>
+            <li><a href="https://gataca.in/pages/contact">Contact</a></li>
+            <li><a href="https://gataca.in/pages/certifications">Certifications</a></li>
+            <li><a href="https://gataca.in/policies/privacy-policy">Privacy Policy</a></li>
+            <li><a href="https://gataca.in/policies/terms-of-service">Terms of Service</a></li>
+            <li><a href="https://gataca.goaffpro.com">Affiliates</a></li>
+          </ul>
+        </details>
+        <a class="foot-row" href="https://gataca.in/policies/refund-policy">Refund &amp; Subscription Policy</a>
+        <a class="foot-row" href="https://gataca.in/policies/shipping-policy">Shipping Policy</a>
       </nav>
     </div>
-    <div class="foot-base">
-      <p class="foot-disc">These statements haven’t been evaluated by the FDA. Everyone’s body is different—your benefits may vary depending on your age, lifestyle, genetics, and health.</p>
-      <p>© 2026 GATACA – Live Longer Through Peak Performance</p>
-    </div>
+    <p class="foot-disc">These statements haven’t been evaluated by the FDA. Everyone’s body is different—your benefits may vary depending on your age, lifestyle, genetics, and health.</p>
+    <p class="foot-copy">© 2026 GATACA - Live Longer Through Peak Performance.</p>
   </footer>
   <script>
   /* footer subscribe: design-only confirmation */
@@ -675,73 +987,120 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
 </main>
 
 <!-- ================= MENU DRAWER (opens from the hamburger) =================
-     Links point at the live gataca.in pages. Edit the lists below to change the menu. -->
+     Built from the home page's own pieces. Links point at the live gataca.in pages. -->
 <div class="drawer-overlay" data-close-menu></div>
 <aside class="drawer" id="menuDrawer" aria-label="Menu" aria-hidden="true">
-  <div class="drawer__head">
-    <img class="drawer__pill" src="images/menu-pill.jpg" alt="">
+  <div class="drawer__banner">
+    <img src="images/hero-banner.jpg" alt="Gataca">
     <button class="drawer__close" data-close-menu aria-label="Close menu"><i class="ph ph-x"></i></button>
   </div>
 
-  <div class="drawer__panels">
-    <!-- main panel -->
-    <nav class="panel" data-panel="main">
-      <a class="drawer__logo" href="https://gataca.in/">GATACA</a>
-      <ul>
-        <li><a href="https://gataca.in/">GATACA</a></li>
-        <li><button data-open-panel="shop">Shop <i class="ph ph-caret-right"></i></button></li>
-        <li><button data-open-panel="more">More <i class="ph ph-caret-right"></i></button></li>
-        <li><a class="strong" href="#testimonials" data-close-menu>What our customers say</a></li>
+  <div class="drawer__body">
+    <section class="drawer__sec" aria-label="Shop by goal">
+      <div class="drawer__head"><h2><b>Explore</b> by goal</h2><div class="drawer__arrows"><button class="prev" aria-label="Previous goals"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More goals"><i class="ph ph-arrow-right"></i></button></div></div>
+      <!-- 2 x 2 grid that pages sideways: cards fill top-then-bottom per column, so the source order is
+           column by column (Healthy / Energy, Metabolism / Strength, Sleep / Heart) -->
+      <div class="drawer__goals">
+        <a class="drawer__goal" href="https://gataca.in/collections/longevity"><img src="images/goal-healthy-aging.jpg" alt=""><span>Healthy Aging</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/congnition"><img src="images/goal-energy-focus.jpg" alt=""><span>Energy &amp; Focus</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/metabolism"><img src="images/goal-metabolism.jpg" alt=""><span>Metabolism &amp; Weight</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/athletic-performance"><img src="images/goal-strength-performance.jpg" alt=""><span>Strength &amp; Performance</span></a>
+        <!-- no store collection for these two: Sleep -> Magnesium Bisglycinate ("Better Sleep, More Recovery"), Heart -> Trans-Resveratrol ("Better Heart") -->
+        <a class="drawer__goal" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/goal-sleep-recovery.jpg" alt=""><span>Sleep &amp; Recovery</span></a>
+        <a class="drawer__goal" href="https://gataca.in/collections/trans-resveratrol"><img src="images/goal-heart-health.jpg" alt=""><span>Heart Health</span></a>
+      </div>
+    </section>
+
+    <section class="drawer__sec" aria-label="Supplements">
+      <div class="drawer__head"><h2><b>Supplements</b></h2><div class="drawer__arrows"><button class="prev" aria-label="Previous supplements"><i class="ph ph-arrow-left"></i></button><button class="next" aria-label="More supplements"><i class="ph ph-arrow-right"></i></button></div></div>
+      <div class="drawer__products">
+        <a class="drawer__product" href="https://gataca.in/products/biosolve-berberine"><img src="images/product-bisolve-berberine.jpg" alt=""><b>BioSolve Berberine</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/tmg-trimethylglycine"><img src="images/product-tmg.jpg" alt=""><b>TMG</b><small>From ₹899</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/super-loop-5-in-1-advanced-antioxidant-support"><img src="images/product-super-loop.jpg" alt=""><b>Super Loop</b><small>From ₹1999</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/iron-bisglycinate-not-all-iron-supplements-are-created-equal"><img src="images/product-iron-bisglycinate.jpg" alt=""><b>Iron Bisglycinate</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/liposomal-vitamin-c"><img src="images/product-liposomal-vitamin-c.jpg" alt=""><b>Liposomal Vitamin C</b><small>From ₹599</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/trans-resveratrol"><img src="images/product-trans-resveratrol.jpg" alt=""><b>Liposomal Trans-Resveratrol</b><small>From ₹999</small></a>
+        <a class="drawer__product" href="https://gataca.in/products/magnesium-bisglycinate-better-sleep-more-recovery-more-life-worlds-1-magnesium-chelate-brand-albion%C2%AE-traacs%C2%AE"><img src="images/product-magnesium-bisglycinate.jpg" alt=""><b>Magnesium Bisglycinate</b><small>From ₹1099</small></a>
+        <a class="drawer__product drawer__product--all" href="https://gataca.in/collections/all"><i class="ph ph-arrow-right"></i><b>Shop all</b></a>
+      </div>
+    </section>
+
+    <nav class="drawer__sec" aria-label="More">
+      <ul class="drawer__links">
+        <li><a href="https://gataca.in/pages/about-us">Our story <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/blogs/news">Blogs <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/pages/certifications">Certifications <i class="ph ph-arrow-right"></i></a></li>
+        <li><a href="https://gataca.in/pages/contact">Contact <i class="ph ph-arrow-right"></i></a></li>
       </ul>
     </nav>
-
-    <!-- Shop submenu -->
-    <div class="panel sub" data-panel="shop">
-      <button class="drawer__back" data-back><i class="ph ph-caret-left"></i> Shop</button>
-      <ul>
-        <li><a href="https://gataca.in/collections/all">Shop all</a></li>
-        <li><a href="https://gataca.in/products/biosolve-berberine">BioSolve Berberine</a></li>
-        <li><a href="https://gataca.in/products/creatine">Clear Creatine</a></li>
-        <li><button data-open-panel="resveratrol">Trans-Resveratrol <i class="ph ph-caret-right"></i></button></li>
-        <li><a href="https://gataca.in/products/clear-creatine-taurine">Clear Creatine Taurine</a></li>
-        <li><a href="https://gataca.in/products/tmg-trimethylglycine">TMG</a></li>
-        <li><a href="https://gataca.in/products/liposomal-vitamin-c">Liposomal Vitamin C</a></li>
-      </ul>
-    </div>
-
-    <!-- Shop > Trans-Resveratrol submenu -->
-    <div class="panel sub" data-panel="resveratrol">
-      <button class="drawer__back" data-back><i class="ph ph-caret-left"></i> Trans-Resveratrol</button>
-      <ul>
-        <li><a href="https://gataca.in/products/trans-resveratrol">Lipo Trans-Resveratrol 375 mg</a></li>
-      </ul>
-    </div>
-
-    <!-- More submenu -->
-    <div class="panel sub" data-panel="more">
-      <button class="drawer__back" data-back><i class="ph ph-caret-left"></i> More</button>
-      <ul>
-        <li><a href="https://gataca.in/pages/about-us">About us</a></li>
-        <li><a href="https://gataca.in/blogs/news">Blogs</a></li>
-      </ul>
-    </div>
   </div>
 
   <div class="drawer__foot">
     <button class="drawer__region"><span class="flag"></span> India (INR &#8377;) <i class="ph ph-caret-down"></i></button>
-    <a class="drawer__account" href="https://gataca.in/account">Account</a>
+    <a class="drawer__account" href="https://gataca.in/account"><i class="ph ph-user"></i> Account</a>
   </div>
 </aside>
 
 <script>
+/* Mobile header: fold the tortoise banner into the glass bar as the page scrolls.
+   The header's height eases toward its target each frame (a slow follow, not a 1:1 snap);
+   with reduced motion it just tracks the scroll. */
+(function(){
+  var spacer = document.querySelector('.hdr-mobile'), shell = document.querySelector('.hdr-mobile__shell');
+  if (!spacer || !shell) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
+      MIN = 52, full = 0, h = -1, target = 0, running = false;
+  function measure(){ full = spacer.offsetHeight; shell.style.setProperty('--full', full + 'px'); }
+  function apply(){
+    var p = full > MIN ? (full - h) / (full - MIN) : 1;
+    shell.style.setProperty('--h', h.toFixed(2) + 'px');
+    shell.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+  }
+  function frame(){
+    var d = target - h;
+    if (calm || Math.abs(d) < 0.3){ h = target; apply(); running = false; return; }
+    h += d * 0.12;                          // ease: closes 12% of the gap per frame
+    apply(); requestAnimationFrame(frame);
+  }
+  function onScroll(){
+    if (!full) return;                      // hidden (desktop)
+    target = Math.max(MIN, full - scrollY);
+    if (h < 0){ h = target; apply(); return; }
+    if (!running){ running = true; requestAnimationFrame(frame); }
+  }
+  function reset(){ measure(); h = -1; onScroll(); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', reset);
+  reset();
+})();
+
 /* Menu drawer: open/close + sliding submenus (Shop, More, Trans-Resveratrol) */
 (function(){
-  var body = document.body, drawer = document.getElementById('menuDrawer'), opener = document.getElementById('menuOpen'), stack = [];
+  /* both headers (mobile + desktop) have a menu button pointing at the drawer */
+  var body = document.body, drawer = document.getElementById('menuDrawer'), stack = [], lastOpener = null,
+      openers = document.querySelectorAll('[aria-controls="menuDrawer"]');
   function panel(n){ return drawer.querySelector('[data-panel="' + n + '"]'); }
   function resetPanels(){ stack = []; drawer.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('is-open', 'is-behind'); }); }
-  function openMenu(){ resetPanels(); body.classList.add('menu-open'); drawer.setAttribute('aria-hidden', 'false'); opener.setAttribute('aria-expanded', 'true'); drawer.querySelector('.drawer__close').focus(); }
-  function closeMenu(){ body.classList.remove('menu-open'); drawer.setAttribute('aria-hidden', 'true'); opener.setAttribute('aria-expanded', 'false'); }
-  opener.addEventListener('click', openMenu);
+  function openMenu(e){ lastOpener = e && e.currentTarget; resetPanels();
+    var sc = drawer.querySelector('.drawer__body'); if (sc) sc.scrollTop = 0;    // always open at the top
+    body.classList.add('menu-open'); drawer.setAttribute('aria-hidden', 'false');
+    openers.forEach(function(o){ o.setAttribute('aria-expanded', 'true'); }); drawer.querySelector('.drawer__close').focus(); }
+  function closeMenu(){ body.classList.remove('menu-open'); drawer.setAttribute('aria-hidden', 'true');
+    openers.forEach(function(o){ o.setAttribute('aria-expanded', 'false'); }); if (lastOpener) lastOpener.focus(); }
+  openers.forEach(function(o){ o.addEventListener('click', openMenu); });
+  /* menu rows ("Explore by goal", "Supplements"): ← → scroll the cards; an arrow fades when there's nothing more that way */
+  drawer.querySelectorAll('.drawer__sec').forEach(function(sec){
+    var row = sec.querySelector('.drawer__goals, .drawer__products'), prev = sec.querySelector('.drawer__arrows .prev'), next = sec.querySelector('.drawer__arrows .next');
+    if (!row || !prev || !next) return;
+    // goals page a full 2-column screen at a time; supplements move ~3/4 of the row
+    function step(){ if (row.classList.contains('drawer__goals')) { var c = row.querySelector('.drawer__goal'); return (c.offsetWidth + 10) * 2; } return row.clientWidth * 0.75; }
+    function update(){ var max = row.scrollWidth - row.clientWidth; prev.disabled = row.scrollLeft <= 4; next.disabled = row.scrollLeft >= max - 4; }
+    prev.addEventListener('click', function(){ row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function(){ row.scrollBy({ left: step(), behavior: 'smooth' }); });
+    row.addEventListener('scroll', update, { passive: true });
+    openers.forEach(function(o){ o.addEventListener('click', function(){ row.scrollLeft = 0; requestAnimationFrame(update); }); });
+    addEventListener('resize', update);
+  });
   document.querySelectorAll('[data-close-menu]').forEach(function(el){ el.addEventListener('click', closeMenu); });
   drawer.addEventListener('click', function(e){
     var o = e.target.closest('[data-open-panel]'), b = e.target.closest('[data-back]');
@@ -761,18 +1120,44 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
 </script>
 
 <script>
-/* Desktop: the arrow next to "Explore by goal" / "Testimonials" scrolls its row (back to the start at the end) */
+/* ← → arrows next to "Explore by goal" / "Research Backed Supplements" / "Testimonials" scroll their row
+   both ways; each arrow fades out when the row can't go further that way. */
 (function(){
-  document.querySelectorAll('.goals, .testis').forEach(function(sec){
-    var arrow = sec.querySelector('.sec-head .arrow'), row = sec.querySelector('.scroller');
-    if(!arrow || !row) return;
-    arrow.addEventListener('click', function(e){
-      if (row.scrollWidth <= row.clientWidth + 2) return;      // nothing to scroll: keep the link
-      e.preventDefault();
-      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + row.clientWidth * 0.75, behavior: 'smooth' });
+  document.querySelectorAll('.goals, .products-sec, .testis').forEach(function(sec){
+    var prev = sec.querySelector('.arrow.prev'), next = sec.querySelector('.arrow.next'), row = sec.querySelector('.scroller');
+    if(!prev || !next || !row) return;
+    function step(){ return row.clientWidth * 0.75; }
+    function update(){
+      var max = row.scrollWidth - row.clientWidth;
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft >= max - 4;
+    }
+    prev.addEventListener('click', function(){ row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function(){ row.scrollBy({ left:  step(), behavior: 'smooth' }); });
+    row.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+})();
+
+/* Our goal tabs (desktop): switch the copy and the words on the runner photo; arrow keys move between tabs */
+(function(){
+  var card = document.querySelector('.our-goal .story-card'); if(!card) return;
+  var tabs = [].slice.call(card.querySelectorAll('.story-tabs [role=tab]')),
+      panels = card.querySelectorAll('.story-panel'), label = card.querySelector('.story-label');
+  function show(i){
+    tabs.forEach(function(t, n){ t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    panels.forEach(function(p, n){ p.classList.toggle('is-active', n === i); p.setAttribute('aria-hidden', n !== i); });
+    label.innerHTML = tabs[i].dataset.label;
+  }
+  tabs.forEach(function(t, n){
+    t.addEventListener('click', function(){ show(n); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d) return;
+      var k = (n + d + tabs.length) % tabs.length; show(k); tabs[k].focus();
     });
   });
+  show(0);
 })();
 </script>
 
