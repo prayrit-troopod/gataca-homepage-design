@@ -659,7 +659,13 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   .products-sec > .goal-pills{gap:8px}
   .goal-pill{font-size:15px;min-height:42px;padding:0 18px;border-radius:12px}
 }
-@media (min-width:1280px) and (max-width:1599px){ .goal-pill{font-size:13.5px;min-height:38px;padding:0 13px} }
+@media (min-width:1280px) and (max-width:1599px){
+  .goal-pill{font-size:12.5px;min-height:36px;padding:0 10px}
+  .products-sec > .goal-pills{gap:6px}
+  .products-sec{grid-template-columns:clamp(270px,20vw,440px) minmax(0,1fr)}
+  /* if the row is still wider than the space, it scrolls; a soft fade on the right shows there is more */
+  .products-sec > .goal-pills{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+}
 /* Desktop: the sideways rows run out to the right edge of the window, so the next card slides in from the
    page edge instead of being cut off at the content column. Card size stays tied to the content column
    (cqw = the section's width); the row's end padding lets the last card stop in line with the arrows. */
@@ -878,6 +884,8 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
          product is in (on Shopify: product.collections, see _build/shopify/README.md). -->
     <div class="goal-pills" role="group" aria-label="Filter by goal">
       <button class="goal-pill" aria-pressed="true" data-goal="all">All</button>
+      <button class="goal-pill" aria-pressed="false" data-goal="best-sellers">Bestsellers</button>
+      <button class="goal-pill" aria-pressed="false" data-goal="new-arrivals">New Arrivals</button>
       <button class="goal-pill" aria-pressed="false" data-goal="longevity">Healthy Aging</button>
       <button class="goal-pill" aria-pressed="false" data-goal="metabolism">Metabolism &amp; Weight</button>
       <button class="goal-pill" aria-pressed="false" data-goal="congnition">Energy &amp; Focus</button>
@@ -888,7 +896,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
     <div class="products scroller">
       <!-- All of gataca.in's supplements (Gataca26 Challenge left out). Prices, ratings (Judge.me), stock and USPs
            from each product page, Dec 2026; in-stock first, sold-out at the end. -->
-      <article class="product" data-goals="">
+      <article class="product" data-goals="best-sellers">
         <span class="tag">Bestseller</span>
         <h3 class="product__name">BioSolve Berberine</h3>
         <p class="product__tagline">Next-gen Berberine</p>
@@ -917,7 +925,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" aria-hidden="true"></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹899</b></span><span class="price__save"><s class="price__was">₹1,200</s> <span class="price__off">25% off</span></span></div><a class="shop" href="pdp.html?p=tmg-trimethylglycine">Shop Now</a></div>
       </article>
-      <article class="product" data-goals="">
+      <article class="product" data-goals="new-arrivals">
         <h3 class="product__name">Super Loop</h3>
         <p class="product__tagline">5-in-1 Advanced Antioxidant Support</p>
         <div class="rating"><span class="new">New</span></div>
@@ -930,7 +938,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" aria-hidden="true"></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹1,999</b></span><span class="price__save"><s class="price__was" hidden></s> <span class="price__off" hidden></span></span></div><a class="shop" href="pdp.html?p=super-loop-5-in-1-advanced-antioxidant-support">Shop Now</a></div>
       </article>
-      <article class="product" data-goals="">
+      <article class="product" data-goals="new-arrivals">
         <h3 class="product__name">Iron Bisglycinate</h3>
         <p class="product__tagline">Not All Iron Supplements Are Created Equal</p>
         <div class="rating"><span class="new">New</span></div>
@@ -971,7 +979,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" role="group" aria-label="Bottle size"><button type="button" aria-pressed="true" data-size="30" data-was="1250" data-price="999">30 caps</button><button type="button" aria-pressed="false" data-size="60" data-was="2500" data-price="1999">60 caps</button></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹999</b></span><span class="price__save"><s class="price__was">₹1,250</s> <span class="price__off">20% off</span></span></div><a class="shop" href="pdp.html?p=trans-resveratrol">Shop Now</a></div>
       </article>
-      <article class="product" data-goals="sleep">
+      <article class="product" data-goals="sleep new-arrivals">
         <h3 class="product__name">Magnesium Bisglycinate</h3>
         <p class="product__tagline">Better Sleep, More Recovery, More Life</p>
         <div class="rating"><span class="new">New</span></div>
@@ -998,7 +1006,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" aria-hidden="true"></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹699</b></span><span class="price__save"><s class="price__was">₹1,199</s> <span class="price__off">42% off</span></span></div><a class="shop" href="pdp.html?p=clear-creatine-taurine">View Product</a></div>
       </article>
-      <article class="product soldout" data-goals="longevity metabolism congnition athletic-performance">
+      <article class="product soldout" data-goals="longevity metabolism congnition athletic-performance best-sellers">
         <span class="tag">Soldout</span>
         <h3 class="product__name">Creatine Monohydrate 200 Mesh</h3>
         <p class="product__tagline">Ultra-Micronized for Maximum Absorption</p>
@@ -1012,7 +1020,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" aria-hidden="true"></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹599</b></span><span class="price__save"><s class="price__was">₹999</s> <span class="price__off">40% off</span></span></div><a class="shop" href="pdp.html?p=creatine">View Product</a></div>
       </article>
-      <article class="product soldout" data-goals="longevity metabolism athletic-performance trans-resveratrol">
+      <article class="product soldout" data-goals="longevity metabolism athletic-performance trans-resveratrol best-sellers">
         <span class="tag">Soldout</span>
         <h3 class="product__name">Pure Trans-Resveratrol</h3>
         <p class="product__tagline">More Repair, Better Heart, More Life</p>
@@ -1025,7 +1033,7 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
         <div class="sizes" role="group" aria-label="Bottle size"><button type="button" aria-pressed="true" data-size="30" data-was="2999" data-price="2499">30 caps</button><button type="button" aria-pressed="false" data-size="60" data-was="2999" data-price="2499">60 caps</button></div>
         <div class="buybar"><div class="price"><span class="price__line"><span class="price__from">From</span> <b class="price__now">₹2,499</b></span><span class="price__save"><s class="price__was">₹2,999</s> <span class="price__off">17% off</span></span></div><a class="shop" href="pdp.html?p=trans-resveratrol-500">View Product</a></div>
       </article>
-      <article class="product soldout" data-goals="">
+      <article class="product soldout" data-goals="new-arrivals">
         <span class="tag">Soldout</span>
         <h3 class="product__name">Dear Delhi</h3>
         <p class="product__tagline">Daily Respiratory &amp; Antioxidant Support</p>

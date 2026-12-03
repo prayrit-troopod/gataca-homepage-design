@@ -660,7 +660,13 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   .products-sec > .goal-pills{gap:8px}
   .goal-pill{font-size:15px;min-height:42px;padding:0 18px;border-radius:12px}
 }
-@media (min-width:1280px) and (max-width:1599px){ .goal-pill{font-size:13.5px;min-height:38px;padding:0 13px} }
+@media (min-width:1280px) and (max-width:1599px){
+  .goal-pill{font-size:12.5px;min-height:36px;padding:0 10px}
+  .products-sec > .goal-pills{gap:6px}
+  .products-sec{grid-template-columns:clamp(270px,20vw,440px) minmax(0,1fr)}
+  /* if the row is still wider than the space, it scrolls; a soft fade on the right shows there is more */
+  .products-sec > .goal-pills{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+}
 /* Desktop: the sideways rows run out to the right edge of the window, so the next card slides in from the
    page edge instead of being cut off at the content column. Card size stays tied to the content column
    (cqw = the section's width); the row's end padding lets the last card stop in line with the arrows. */

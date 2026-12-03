@@ -16,6 +16,8 @@ and give each pill block a collection picker; the pill's key is `{{ block.settin
 
 | Pill | Collection handle | Products in it (3 Dec 2026) |
 |---|---|---|
+| Bestsellers | best-sellers | Creatine Monohydrate, Pure Trans-Resveratrol (both sold out on the store) + BioSolve Berberine (tagged Bestseller in the design; add it to the collection) |
+| New Arrivals | new-arrivals (create it) | Super Loop, Dear Delhi, Iron Bisglycinate, Magnesium Bisglycinate: the 4 newest products (added Jun-Oct 2026), the same ones with the "New" badge |
 | Healthy Aging | longevity | TMG, Liposomal Trans-Resveratrol, Pure Trans-Resveratrol, Creatine Monohydrate, Liposomal Vitamin C |
 | Metabolism & Weight | metabolism | Liposomal Trans-Resveratrol, Pure Trans-Resveratrol, Creatine Monohydrate, Liposomal Vitamin C |
 | Energy & Focus | congnition | TMG, Creatine Monohydrate, Liposomal Vitamin C |
