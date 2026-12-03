@@ -39,7 +39,7 @@
        black see-through tile saying "+N" (N = photos after it) that steps through the rest */
     var imgs = P.images, MAXT = 8, more = Math.max(0, imgs.length - MAXT);
     $('#galTrack').innerHTML = imgs.map(function(s, i){
-      return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
+      return '<div class="gallery__slide"><img' + (i ? ' class="is-graphic" loading="lazy" decoding="async"' : '') + ' src="' + esc(img(s, 1000)) + '" alt="' + esc(P.name) + ' – photo ' + (i + 1) + '"></div>';
     }).join('');
     $('#galThumbs').innerHTML = imgs.slice(0, MAXT).map(function(s, i){
       var last = more && i === MAXT - 1;
@@ -150,9 +150,15 @@
       if (i === lastT && galTotal > thumbs.length) { var c = galPos(); to = c < lastT || c >= galTotal - 1 ? lastT : c + 1; }
       track.scrollTo({ left: to * track.clientWidth, behavior: 'smooth' });
     }); });
+    /* update the thumbnails at most once a frame, and only when the photo actually changes */
+    var shown = 0, ticking = false;
     track.addEventListener('scroll', function(){
-      var i = Math.min(galPos(), lastT);
-      thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var i = Math.min(galPos(), lastT); if (i === shown) return; shown = i;
+        thumbs.forEach(function(d, n){ d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      });
     }, { passive: true });
   }
 
@@ -202,10 +208,10 @@
     packCards.forEach(function(card, i){
       var o = list[i]; card.hidden = !o; if (!o) return;
       card.querySelector('input').checked = (i + 1 === state.pack);
-      card.querySelector('.pack__name').innerHTML = 'Pack of<br>' + packNo(o);
+      card.querySelector('.pack__name').textContent = 'Pack of ' + packNo(o);
       var sv = card.querySelector('.pack__save'), s = save(o);
-      sv.hidden = !s; sv.innerHTML = 'Save<br>' + s + '%';
-      card.querySelector('.pack__meta').textContent = meta(state.size, o, i);
+      sv.hidden = !s; sv.textContent = 'Save ' + s + '%';
+      card.querySelector('.pack__meta').innerHTML = esc(meta(state.size, o, i)).split(' · ').join('<span class="pk-sep"> · </span><br class="pk-br">');   /* phones: capsules / months on two lines; desktop: one line with a dot */
       var was = card.querySelector('.pack__was'); was.hidden = !o.was; was.textContent = o.was ? inr(o.was) : '';
       card.querySelector('.pack__now').textContent = inr(o.price);
     });
@@ -250,6 +256,20 @@
     li.querySelector('.fbt__card img').src = d.card_img;
     li.querySelector('.fbt__card b').textContent = d.name;
     li.querySelector('label').setAttribute('aria-label', 'Include ' + d.name);
+  });
+  /* bundle cards: short name + store tagline under it, same rule as the home page cards (_build/titles.py) */
+  var splitTitle = function(title){
+    var parts = String(title).split('|').map(function(s){ return s.trim(); }).filter(Boolean), name = parts[0] || '';
+    if (name.indexOf(' - ') > -1) name = name.split(' - ')[0];
+    if (name.indexOf('(') > -1) name = name.split('(')[0];
+    return { name: name.trim(), tagline: parts[1] ? parts[1].split('.')[0].trim() : '' };
+  };
+  fbtList.forEach(function(li){
+    var a = li.querySelector('.fbt__card'), m = /[?&]p=([^&]+)|\/products\/([^?#/]+)/.exec(a.getAttribute('href') || ''), h = m && decodeURIComponent(m[1] || m[2]);
+    var d = h && DATA[h]; if (!d) return;
+    var t = splitTitle(d.title_full || d.name), b = a.querySelector('b'), tag = a.querySelector('.fbt__tag');
+    if (!tag) { tag = document.createElement('small'); tag.className = 'fbt__tag'; b.after(tag); }
+    b.textContent = t.name; tag.textContent = t.tagline;
   });
   if (SOLD) { fbtFirst.querySelector('input').checked = false; fbtFirst.querySelector('input').disabled = true; }
 

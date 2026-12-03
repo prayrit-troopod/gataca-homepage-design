@@ -45,3 +45,30 @@ Trans-Resveratrols). Each button carries the lowest price for that size; tapping
     {%- else -%}<div class="sizes" aria-hidden="true"></div>{%- endif -%}
 
 On a real Shopify product page, link with `?variant=<id>` instead of `&size=`.
+
+## Product page: cart
+
+Use the store's **current cart drawer** (the live theme's `sections/cart-drawer.liquid`), not a new one. The design
+prototype has no drawer of its own; on Shopify, wire these to the existing drawer: add via `/cart/add.js`, then
+open the theme's drawer the same way its own Add to cart does.
+
+- Add To Cart (pack selector) and the sticky Add To Cart bar: add the chosen variant + quantity, open the drawer.
+- "+ Add bundle": add every ticked bundle item in one `/cart/add.js` call (`items: [...]`), open the drawer.
+- Header cart icon: opens the drawer, as it does today.
+
+## Product page: Frequently Bought Together, picked per product
+
+The design hardcodes the two extra picks (`PICKS` in `_build/pdp_js.html`). On Shopify the client must be able to choose
+them for each product without code. Best setup:
+
+1. **Product metafield (main way):** create `custom.fbt_products`, type *List of products* (max 2-3), in
+   Settings → Custom data → Products. The client picks the bundle items on each product's admin page.
+2. **Theme editor fallback:** the FBT section gets a `product_list` setting ("Default bundle products", limit 3),
+   used when a product has no metafield set. Also a heading text setting and a "Show section" toggle.
+3. **Last fallback:** Shopify's complementary products from the free *Search & Discovery* app
+   (`recommendations.products` with `intent: 'complementary'`), so the section is never empty.
+
+Liquid order: metafield → section setting → complementary recommendations. Skip sold-out products and the current
+product itself; the current product is always the first card. Each card keeps the design: image, short name +
+tagline (`snippets/card-title.liquid` rule), price, tick box; "+ Add bundle" adds every ticked item in one
+`/cart/add.js` call and opens the store's existing cart drawer (see "Product page: cart").
