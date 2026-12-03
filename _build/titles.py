@@ -2,7 +2,8 @@
 Display only: the Shopify product title is never changed, and the product page shows it in full.
 
   "Liposomal Trans-Resveratrol (50%) - 500 mg | More Repair, Better Heart, More Life"
-   -> name "Liposomal Trans-Resveratrol", spec "50% · 500 mg", tagline "More Repair, Better Heart, More Life"
+   -> name "Liposomal Trans-Resveratrol", tagline "More Repair, Better Heart, More Life"
+   (spec "50% · 500 mg" is worked out too but not shown on the cards)
 
 name    = text before the first "|", without anything after " - " or inside "( )"
 spec    = what was in "( )" and after " - ", joined with " · "

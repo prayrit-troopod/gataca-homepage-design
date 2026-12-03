@@ -178,7 +178,10 @@
   };
   var save = function(v){ return v.was ? Math.round((v.was - v.price) / v.was * 100) : 0; };
   var cartUrl = function(id, q){ return 'https://gataca.in/cart/add?id=' + id + '&quantity=' + q; };
-  var state = { size: (IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0], pack: 1, qty: 1 };
+  /* ?size=30 / ?size=60 from the home card's capsule switch picks that bottle size */
+  var qSize = new URLSearchParams(location.search).get('size');
+  var wantSize = qSize && SIZES.filter(function(s){ return s.indexOf(qSize + ' ') === 0; })[0];
+  var state = { size: wantSize || ((IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0]), pack: 1, qty: 1 };
   var cur = function(){ return V[state.size][Math.min(state.pack, V[state.size].length) - 1]; };
 
   var addPack = $('#addPack'), fbtList = $$('#fbt li'), fbtFirst = fbtList[0],

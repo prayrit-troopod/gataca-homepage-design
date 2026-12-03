@@ -100,6 +100,80 @@ section{margin-top:44px}
 .hero p{font-size:clamp(14px,3.6vw,18px);margin:12px 0 18px;max-width:30ch;color:var(--muted)}
 .btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-weight:500;font-size:16px;letter-spacing:-.01em}
 
+/* Podcasts: one video per slide, swipe or use the arrows; white play button over the thumbnail */
+.podcast-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.podcast-track::-webkit-scrollbar{display:none}
+.podcast-track .podcast{flex:0 0 calc(100% - 12px);scroll-snap-align:center;position:relative;max-width:none;margin:0}
+.podcast-track .podcast + .podcast{margin-left:12px}
+/* play button = the supplied icon: solid black circle, white rounded play triangle (Phosphor play, fill) at
+   ~49% of the circle, sitting a touch right of centre like the reference */
+.podcast__play{--d:58px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--d);height:var(--d);border-radius:50%;
+  display:grid;place-items:center;background:#000;color:#fff;font-size:calc(var(--d) * .49);
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:transform .25s ease}
+.podcast__play i{display:block;line-height:1}
+.podcast:hover .podcast__play{transform:translate(-50%,-50%) scale(1.08)}
+.podcast:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.podcast-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.podcast-dots span{width:6px;height:6px;border-radius:999px;background:#cfcfcf;transition:width .25s ease,background .25s ease}
+.podcast-dots span.is-on{width:18px;background:var(--ink)}
+@media (min-width:1024px){
+  .podcast-track .podcast{flex-basis:100%}
+  .podcast-track .podcast + .podcast{margin-left:20px}
+  .podcast__play{--d:clamp(72px,6vw,104px)}
+  .podcast-dots{margin-top:16px}
+}
+/* Card buy bar: price + Shop Now locked together in one white panel at the foot of the card, so the price
+   is never floating and Shop Now reads as the main action (solid black, like the Bestseller tag).
+   Phones: price centred on top, full-width button under it. Desktop: price left, button right. */
+.product .buybar{width:100%;background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.product .price{display:flex;flex-direction:column;align-items:center;line-height:1.15;color:var(--ink)}
+.product .price__line{display:flex;align-items:baseline;gap:5px}
+.product .price__from{font-size:11px;color:var(--muted)}
+.product .price__now{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.product .price__save{display:flex;align-items:baseline;gap:6px;min-height:15px;font-size:11px}
+.product .price__was{color:#8a8a8a}
+.product .price__off{font-weight:600;color:var(--blue)}
+.product .buybar .shop{margin:0;background:var(--ink);color:#fff;text-align:center;white-space:nowrap;border-radius:999px;padding:10px 8px;font-size:13px;font-weight:600;transition:background .2s}
+.product:hover .buybar .shop{background:#2a2a2a}
+.product .buybar .shop:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (min-width:1024px){
+  .product .buybar{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:22px}
+  .product .price{align-items:flex-start}
+  .product .price__from{font-size:12.5px}
+  .product .price__now{font-size:24px}
+  .product .price__save{font-size:13px;min-height:17px}
+  .product .buybar .shop{flex:none;font-size:15px;padding:13px 24px}
+}
+.product .price__line,.product .price__save{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1599px){   /* narrower laptop cards: keep price + button on one row */
+  .product .buybar{padding-left:14px;gap:8px}
+  .product .price__now{font-size:20px}
+  .product .price__save{font-size:12px}
+  .product .buybar .shop{font-size:14px;padding:12px 16px}
+}
+/* 30 / 60 capsule switch on cards whose product comes in two bottle sizes. Built from the card's own parts:
+   a white capsule like "Shop Now", the chosen size a black capsule like the "Bestseller" tag. Smaller than
+   Shop Now so the button stays the main action. Cards without sizes keep an empty slot so every card lines up. */
+.product .sizes{display:flex;justify-content:center;min-height:30px;margin:auto 0 10px}
+.product .sizes:not(:empty){align-self:center;background:#fff;border-radius:999px;padding:3px;gap:2px}
+.product .sizes button{font:inherit;font-size:11px;font-weight:500;line-height:1;white-space:nowrap;padding:0 10px;min-height:24px;border:0;border-radius:999px;
+  background:transparent;color:var(--muted);cursor:pointer;position:relative;z-index:2;transition:background .2s,color .2s}
+.product .sizes button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.product .sizes button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.product .sizes + .buybar{margin-top:0}
+@media (min-width:1024px){ .product .sizes{min-height:38px;margin:auto 0 14px} .product .sizes:not(:empty){padding:4px} .product .sizes button{font-size:13.5px;min-height:30px;padding:0 16px} }
+/* Goal filter above the product row, in the page's own language: the soft rounded squares of the goal labels
+   and Our Goal tabs, not app-style pills. Off = card grey; on = the beige label colour + semibold, like the
+   selected Our Goal tab. One line that scrolls sideways on phones. */
+.goal-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad) 2px calc(var(--pad) + 4px);margin:-4px 0 16px}
+.goal-pills::-webkit-scrollbar{display:none}
+.goal-pill{flex:none;font:inherit;font-size:13px;font-weight:400;line-height:1.1;letter-spacing:-.005em;min-height:38px;padding:0 14px;
+  border:0;border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transition:background .25s ease}
+.goal-pill:hover{background:#eae6e1}
+.goal-pill[aria-pressed="true"]{background:var(--label);font-weight:600}
+.goal-pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.products .product[hidden]{display:none}
+@media (min-width:1024px){ .goal-pills{gap:10px;margin:-8px 0 28px} .goal-pill{font-size:16px;min-height:48px;padding:0 22px;border-radius:14px} }
 /* ---------- Horizontal scrollers (goals, testimonials, blog) ---------- */
 .scroller{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px 0;scrollbar-width:none}
 .scroller::-webkit-scrollbar{display:none}
@@ -122,18 +196,15 @@ section{margin-top:44px}
 .sec-head button.arrow[disabled]{opacity:.25;cursor:default}
 .product{position:relative;background:var(--card);border-radius:var(--radius-lg);padding:34px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .product .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:3px 11px;border-radius:999px}
-/* Card title block: same three rows on every card, whatever the store title looks like (rule in _build/titles.py).
-   Name: always a 2-line box, bottom-aligned so short names sit on the spec row. Spec: 1 row, blank when none.
-   Tagline: always 2 rows. */
+/* Card title block: same two rows on every card, whatever the store title looks like (rule in _build/titles.py).
+   Name: always a 2-line box, bottom-aligned so short names sit on the tagline. Tagline: always 2 rows. */
 .product h3{font-size:clamp(15px,4.2vw,20px);font-weight:600;line-height:1.1;letter-spacing:-.02em;height:2.2em;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;text-wrap:balance}
-.product__spec{margin-top:5px;height:1.5em;font-size:10.5px;line-height:1.5;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .product img{width:72%;margin:10px 0 14px;mix-blend-mode:multiply}   /* photos are on pure white: multiply melts it into the card grey */
 .product.soldout img{opacity:.55}
 .product .shop{background:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:600}
-.product .price{font-size:12px;margin-top:14px;color:var(--muted)}
 /* rating + USP list (as on gataca.in product cards) */
 /* store tagline under the product name (from the gataca.in product title), max 2 lines */
-.product__tagline{margin-top:2px;font-size:11.5px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.6em;text-wrap:balance}
+.product__tagline{margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.6em;text-wrap:balance}
 .product .rating{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);margin-top:6px;height:18px}   /* same height with stars or the New pill, so bottles line up */
 .product .rating i{color:#f58b3b;font-size:13px}
 .product .rating b{color:var(--ink);font-weight:600}
@@ -365,11 +436,9 @@ section{margin-top:44px}
   .product{padding:56px 20px 32px}
   .product .tag{top:18px;left:18px;font-size:13px;padding:5px 14px}
   .product h3{font-size:24px}
-  .product__spec{font-size:12px;margin-top:6px}
-  .product__tagline{font-size:14px}
+    .product__tagline{font-size:14px}
   .product img{width:62%;margin:18px 0 22px}
   .product .shop{font-size:15px;padding:10px 26px}
-  .product .price{font-size:14px;margin-top:18px}
   .product .rating{font-size:14px;margin-top:10px}
   .product .rating i{font-size:16px}
   .product .usps{font-size:14px;max-height:7.6em;margin-bottom:20px;padding:0 6px}
@@ -462,7 +531,7 @@ section{margin-top:44px}
   .post a{font-size:16px}
   /* footer (per Product-page Desktop.pdf, beige kept): subscribe ~55% left; Quick links (+ at the far
      right, opens) / Refund / Shipping rows right; full-width line; FDA note + © left-aligned below */
-  .site-foot{margin:104px calc(50% - var(--vw,100vw) / 2 + 20px) 20px;padding:52px max(44px,calc(var(--edge) + 12px)) 40px;border-radius:48px}
+  .site-foot{margin:104px calc(50% - var(--vw,100vw) / 2 + var(--card-inset)) 20px;padding:52px max(44px,calc(var(--edge) + 12px)) 40px;border-radius:48px}
   .foot-main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,36fr);justify-content:space-between;gap:7%;align-items:start}
   .foot-sub h3{font-size:clamp(40px,3.2vw,54px)}
   .foot-sub > p{font-size:clamp(15px,1.1vw,18px);margin-top:10px}
@@ -578,6 +647,167 @@ body.menu-open{overflow:hidden}
 .edit-bar button.on{background:#2e7d32}
 body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px}
 @media print{.edit-bar{display:none}}
+/* Desktop: the whole Supplements section (heading, arrows, goal filter, cards) fits one laptop/desktop screen.
+   The goal filter moves up into the heading row, between the title and the arrows; cards get a smaller bottle
+   and tighter spacing. */
+@media (min-width:1280px){
+  .products-sec{display:grid;grid-template-columns:clamp(300px,22vw,440px) minmax(0,1fr)}
+  .products-sec > .sec-head{grid-column:1 / -1;grid-row:1;align-items:flex-end}
+  .products-sec > .goal-pills{grid-column:2;grid-row:1;align-self:end;margin:0 calc(var(--pad) + 120px) 30px 0;padding:0}
+  .products-sec > .goal-pills .goal-pill:first-child{margin-left:auto}
+  .products-sec > .products{grid-column:1 / -1}
+  .products-sec .sec-head .arrows{padding-bottom:6px}
+  .products-sec > .goal-pills{gap:8px}
+  .goal-pill{font-size:15px;min-height:42px;padding:0 18px;border-radius:12px}
+}
+@media (min-width:1280px) and (max-width:1599px){ .goal-pill{font-size:13.5px;min-height:38px;padding:0 13px} }
+/* Desktop: the sideways rows run out to the right edge of the window, so the next card slides in from the
+   page edge instead of being cut off at the content column. Card size stays tied to the content column
+   (cqw = the section's width); the row's end padding lets the last card stop in line with the arrows. */
+@media (min-width:1024px){
+  /* same for every sideways row: goals, products, testimonials */
+  .goals,.products-sec,.testis{container-type:inline-size}
+  .goals .scroller,.products-sec .products,.testis .scroller{margin-right:calc(50% - var(--vw,100vw) / 2);padding-right:calc(var(--vw,100vw) / 2 - 50%)}
+  /* card size stays what it was on a 1680px column; wider screens show more cards instead of bigger ones */
+  .products-sec .products .product{width:calc((min(100cqw, 1600px) - 3 * 20px) / 4.3)}
+  .goals .goal,.testis .testi{flex:0 0 calc((min(100cqw, 1600px) - 4 * 24px) / 4.3)}
+}
+@media (min-width:1024px){
+  .product{padding:36px 20px 24px}
+  .product img{width:50%;margin:12px 0 14px}
+  .product .usps{margin-bottom:12px}
+  .product .sizes{margin:auto 0 12px}
+  .product .rating{margin-top:8px}
+}
+
+/* ---------- Normal laptop / desktop screens (1366x768, 1536x864, 1440x900: about 650-800px visible) ----------
+   Every section fits one screen. Supplements: the bottle size follows the screen height and the fixed parts are
+   tighter, so heading + filter + cards fit. Sam's Stacks: the whole composition (photo, grey card, AM/PM cards)
+   scales from its width, so its width is capped by the screen height and it centres. */
+@media (min-width:1024px){
+  .products-sec .sec-head{margin-bottom:18px}
+  .products-sec .sec-head h2{font-size:clamp(36px,5.6vh,48px)}
+  .product{padding:28px 20px 20px}
+  .product img{width:auto;max-width:72%;height:clamp(110px,calc(100vh - 530px),280px);object-fit:contain;margin:8px 0 10px}
+  .product .usps{max-height:5.4em}
+  .product .sizes{min-height:32px;margin:auto 0 12px}
+  .product .sizes button{min-height:26px}
+  .product .shop{padding:8px 24px}
+  .stacks{max-width:calc((100vh - 70px) * 1.935);margin-left:auto;margin-right:auto}
+}
+
+/* ---------- One page gutter on wide screens ----------
+   The content column used to stop at 1680px, so on a full-HD screen every section sat ~150px in from the window
+   while the header, hero and footer cards sit ~28px in: left and right edges never matched. Now the column runs to
+   the same inset as the header/hero card (--card-inset) on every desktop width, up to very large monitors. */
+@media (min-width:1024px){
+  :root{--maxw:2400px}
+  .wrap{padding:0 var(--card-inset)}
+}
+
+/* Buy bar, docked: it sits 6px in from the card's sides and bottom with corners concentric to the card
+   (card radius - 6px), the same nested-panel pattern as the FAQ box, so it reads as the card's own footer rather
+   than a box dropped inside it. The button is a rounded square concentric with the bar (like the goal tiles),
+   not a loose pill. */
+.product{--cx:12px;padding-bottom:6px}
+.product .buybar{width:calc(100% + 2 * (var(--cx) - 6px));margin:0 calc(6px - var(--cx));border-radius:calc(var(--radius-lg) - 6px);padding:12px 8px 8px;gap:10px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -18px rgba(0,0,0,.25)}
+.product .buybar .shop{border-radius:calc(var(--radius-lg) - 14px);padding:12px 8px;letter-spacing:.01em}
+.product .price__from{text-transform:uppercase;letter-spacing:.08em;font-size:9.5px;font-weight:500}
+@media (min-width:1024px){
+  .product{--cx:20px;padding-bottom:6px}
+  .product .buybar{padding:8px 8px 8px 18px;gap:12px}
+  .product .price__from{font-size:10.5px}
+  .product .buybar .shop{padding:15px 26px}
+}
+@media (min-width:1024px) and (max-width:1599px){
+  .product .buybar{padding-left:14px}
+  .product .buybar .shop{padding:14px 18px}
+}
+
+/* Phones: wider product cards, one main card plus a peek of the next (was ~2.2 per screen, which cramped the
+   copy). The extra width goes to text and the buy bar; the bottle stays about the same size, and the buy bar
+   switches to its row layout (price left, Shop Now right) as on desktop. */
+@media (max-width:767px){
+  .products{gap:12px}
+  .products .product{width:calc((100% - 12px) / 1.38)}
+  .product{padding:30px 18px 6px;--cx:18px}
+  .product h3{font-size:21px}
+  .product__tagline{font-size:12.5px}
+  .product img{width:auto;height:170px;max-width:70%;object-fit:contain;margin:8px 0 12px}
+  .product .usps{font-size:13px;max-height:5.6em}
+  .product .sizes button{font-size:12px;padding:0 14px;min-height:28px}
+  /* compact: same scale as the card's other small parts (size switch, rating, tags) */
+  .product .buybar{flex-direction:row;align-items:center;justify-content:space-between;padding:6px 6px 6px 12px;gap:6px;border-radius:calc(var(--radius-lg) - 8px)}
+  .product .price{align-items:flex-start;min-width:0}
+  .product .price__from{font-size:8.5px}
+  .product .price__now{font-size:16px}
+  .product .price__save{font-size:10px;gap:4px;min-height:12px}
+  .product .buybar .shop{flex:none;padding:9px 12px;font-size:12px;border-radius:calc(var(--radius-lg) - 14px)}
+}
+
+/* ---------- Product card rhythm (phones only): one spacing step (--g) between every block, on every card ----------
+   name + tagline (tight pair) | g | rating | g | bottle | g | benefits | g | size switch | g | buy bar.
+   Every block has a fixed height (benefits box included, with a soft fade where the list continues), so no card
+   gets stretched gaps because it has fewer benefits or no size switch. */
+@media (max-width:767px){
+  .product{--g:12px}
+  .product h3{margin-top:0}
+  .product__tagline{margin-top:4px}
+  .product .rating{margin-top:var(--g)}
+  .product img{margin:var(--g) 0 0}
+  .product .usps{margin:var(--g) 0 0;height:5.4em;max-height:none;
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 1.1em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.1em),transparent)}
+  .product .sizes{margin:var(--g) 0 var(--g)}
+  .product .buybar{margin-top:auto}
+}
+
+/* ---------- Phones: one left edge ----------
+   Section headings (and the goal filter) used to start 28px further in than the cards under them. On phones they
+   now share one 16px edge with the first card of every row. */
+@media (max-width:767px){
+  .sec-head{padding-left:4px;padding-right:4px}
+  .goal-pills{padding-left:4px;padding-right:4px}
+  .stacks h2{padding-left:4px}
+  .stacks .sam{padding:0 4px}
+  .scroller,.products,.blog .scroller{padding-left:4px;scroll-padding-left:4px}
+  .testis .scroller{padding-left:4px !important}   /* overrides an inline 2px */
+  .standard,.podcast-track{margin-left:4px;margin-right:4px}
+  .story-card{margin-left:4px;margin-right:4px}
+  .faq .sec-head{padding-left:28px}                  /* FAQ title stays in line with its questions */
+}
+
+/* Our Goal tabs: every label on two lines on phones (Performance / Matters, Longevity / Matters,
+   Performance / For Longevity); one line from tablet up */
+.story-tabs .m-br{display:none}
+@media (max-width:767px){ .story-tabs .m-br{display:inline} .story-tabs button span{line-height:1.2} }
+
+/* Tablet + desktop: section headings start on the same edge as the cards under them (were 12px further in);
+   the arrows end on the cards' right edge. FAQ keeps its title in line with its questions. */
+@media (min-width:768px){
+  .sec-head{padding-left:0;padding-right:0}
+  .faq .sec-head{padding-left:calc(var(--pad) + 4px)}
+}
+
+/* Our Goal on phones: a little shorter. The section is as tall as its content (it used to be stretched to a
+   full screen) and the photo is a bit lower; the full text of every tab stays visible. Desktop unchanged. */
+@media (max-width:767px){
+  .our-goal{height:auto;min-height:0}
+  .story-card{flex:none}
+  .story-media{flex:none;height:calc((100vw - 36px) * .58);max-height:none;min-height:150px}
+}
+
+/* Standards on phones: a hero card. It fills the screen below the sticky header and its title; copy sits at the
+   top a size up, and the hand-and-capsule photo grows to fill the rest, anchored to the bottom. Desktop unchanged. */
+@media (max-width:767px){
+  .standard{display:flex;flex-direction:column;min-height:calc(100svh - 290px);min-height:max(430px,calc(100svh - 290px))}   /* leaves room for the next section title (Podcasts) below */
+  .standard h3{font-size:clamp(24px,7vw,30px);padding:44px 20px 14px}
+  .standard p{font-size:clamp(15px,4.2vw,18px);line-height:1.25;max-width:18em}
+  .standard picture{flex:1 1 auto;min-height:0;display:flex;margin-top:22px}
+  .standard img{flex:1 1 auto;min-height:0;height:auto;margin-top:0;object-fit:cover;object-position:88% 0;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%);mask-image:linear-gradient(180deg,transparent 0,#000 6%)}   /* short fade so the capsule at the top stays visible */
+}
+
 </style>
 <style>
 /* =========================================================
@@ -1913,7 +2143,10 @@ body.editing [data-editable]:hover{outline:1px dashed #2e7d32;outline-offset:2px
   };
   var save = function(v){ return v.was ? Math.round((v.was - v.price) / v.was * 100) : 0; };
   var cartUrl = function(id, q){ return 'https://gataca.in/cart/add?id=' + id + '&quantity=' + q; };
-  var state = { size: (IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0], pack: 1, qty: 1 };
+  /* ?size=30 / ?size=60 from the home card's capsule switch picks that bottle size */
+  var qSize = new URLSearchParams(location.search).get('size');
+  var wantSize = qSize && SIZES.filter(function(s){ return s.indexOf(qSize + ' ') === 0; })[0];
+  var state = { size: wantSize || ((IS_BB && V['60 capsules']) ? '60 capsules' : SIZES[0]), pack: 1, qty: 1 };
   var cur = function(){ return V[state.size][Math.min(state.pack, V[state.size].length) - 1]; };
 
   var addPack = $('#addPack'), fbtList = $$('#fbt li'), fbtFirst = fbtList[0],
